@@ -109,6 +109,26 @@ analysis. Analyses therefore run with one linear-algebra thread and, on processo
 AVX2 and FMA, one linear-algebra kernel; the suite's own parallel work follows
 `--threads`. See [Methods](analysis/METHODS.md#dense-numerical-backend-and-worker-budgets).
 
+## Agent server
+
+`mcp_server/` is a Model Context Protocol server. Through it an AI assistant lists the
+suite's recipes, reads their parameters, checks a set of inputs, and gets the exact
+command for a run with a manifest of its settings. It does not start runs. The same
+recipes are web forms at `/launchpad/`.
+
+```bash
+python3 -m mcp_server.app                      # HTTP on 127.0.0.1:8875
+python3 -m mcp_server.app --transport stdio    # for a client that starts the server itself
+```
+
+It needs `fastmcp`, `starlette`, `uvicorn` and `pyyaml` (all in `requirements.txt`).
+`multiomics:multiomics-count` is the recipe for one run from an experiment file. The
+other recipes are the runs and reports of this repository's test datasets, and their
+defaults describe the development machine. Checkouts of morphic-recipes, STAR Suite and
+Chromap Suite beside this repository, or at `MORPHIC_RECIPES_ROOT`, `STAR_SUITE_ROOT`
+and `CHROMAP_SUITE_ROOT`, add their recipes to the list. Keep the server on the
+loopback address: the web forms do not ask for a token.
+
 ## Components
 
 | Component | Role |
