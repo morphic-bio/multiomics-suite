@@ -1,0 +1,5 @@
+upstream: https://github.com/LTLA/aarand
+tag: v1.1.0
+commit: e6eb44f7eb136fdc54339c105bdeeb8ef2cc6839
+vendored: 2026-09-26
+paths: include LICENSE

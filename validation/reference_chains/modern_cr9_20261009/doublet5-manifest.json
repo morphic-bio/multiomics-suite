@@ -1,0 +1,63 @@
+{
+  "recorded_utc": "2026-10-09T13:23:10.018159+00:00",
+  "purpose": "Five-run R correction; existing counters/MEX reused",
+  "cloud_root": "/data/cloud_e2e_110_20261006/reference-doublet5-20261009-v2",
+  "files": {
+    "rerun_doublet5.py": "b75e42bd0480a2d524a888fa352afbf6679079f6f44c961bbf40172ca698c713",
+    "audit_corrected_reference.py": "d7bf11c1064233a1947d4763e7b49b6980464b558840d7866bb947067ef5292a",
+    "watch_modern_reference.py": "0df68412bec4ea913120b4aa5e6d5ac9f309d59a4b31fe31c828549b4ed85b13",
+    "run_modern_reference.py": "0727cbf03af78a4bdb63564f63a43d51b9f660883941a8027cc5eface93d4448",
+    "audit_doublet5.py": "30959cb46e4173599ce55f71d9c615843bc5e55717b71e444e207e05bc04c17e",
+    "recover_zhao_reference.py": "effff73efe3d549bf377c20bc0cc56e117298c6f4ab36d43efb4f7fe6f727930",
+    "audit_modern_reference.py": "9a6b5e17ca1bb0c26414edcfad9c785597292d46334dec46a24087729af5cb7f",
+    "check_repeated_scdblfinder.R": "d90d54a0eec46bc3e9d65434333f45139db81312ca332235afe4d8ce60f8e50f",
+    "reference_scripts/pbmc_reference.R": "a3d704387668f96102c7d847ae0a0bf553f9709e5f884f7f4199b636bceb31b5",
+    "reference_scripts/combine_peak_groups.R": "2dccda8860f04cb59029fbab69da8b7fe7cb44f1caeeeb5020ab6e4d314a58c0",
+    "reference_scripts/repeated_scdblfinder.R": "ce7549b7db3666777bdd01264ddea19b1222bd21c5ee45439a7f3bf2d6696936",
+    "reference_scripts/bounded_atac_markers.R": "ce21708e2390345389cbdf97e9de4cf642adad961f837a5e5879f28469d1d8c9",
+    "reference_scripts/chain_preflight.R": "0388e82ef8a98ef4518d218ffcd7c05526f64d9864d545b59f1c32862567dcdb",
+    "reference_scripts/feature_reference.R": "0b0514e315c050cfdfbcd83c6aa54f51b0582fde0f9534bf58a7327f554bbb64",
+    "reference_scripts/single_resolution_clustering.R": "88fd5d17cea6c619427cd36c78fa398165d88cf685c2dc1f917a9a7636b85e8e",
+    "reference_scripts/multiassay_reference.R": "28f2d4350501bf2e1e02386cf59b43403c2f5eb114fb9906946c77896655310d",
+    "reference_scripts/prepare_modern_counts.py": "2f3445f1cdece91574503c1f5a8aa22f246114fe2efd7f3d3c72a446b3907843",
+    "reference_scripts/reference_utils.py": "e5e0f9cb78c2c8eb4b2c6969300042a515c8c1f48b24d8666e19cc80c3398994"
+  },
+  "black_box_check": {
+    "checks": {
+      "passed": true,
+      "actual_R_calls": 5,
+      "seed_preserved": true,
+      "mean_scores_exact": true,
+      "threshold_replay_exact": true,
+      "rejects_four_runs": true,
+      "rejects_reordered_barcodes": true,
+      "rejects_nonfinite": true,
+      "ignores_only_transient_barcode_attributes": true,
+      "rejects_single_run_configuration": true,
+      "threshold": 0.818858696512007,
+      "doublets": 497
+    },
+    "artifact_audit": {
+      "passed": true,
+      "executed_runs": 5,
+      "distinct_seeds": 5,
+      "score_mean_verified": true,
+      "training_majority_verified": true,
+      "downstream_selection_verified": false,
+      "threshold": 0.818858696512007,
+      "input_cells": 6763,
+      "doublets": 497,
+      "run_score_sha256": {
+        "run1.tsv": "5cb31c1419a5e30b4a28424b3da905237114c9d22370644028a5e30bee2bfa65",
+        "run2.tsv": "62145efa60372707a5f2b0a5be39f770448886ca20875014956e3783b48ab160",
+        "run3.tsv": "7657631e9f9204092e6fcf923ef95b92b2e18a52b6bf12691a7a63894181d004",
+        "run4.tsv": "2fbce32d45c94886fc7872119e0834bdc8d5ac16c62ab916dfeed52aa4c6fc4b",
+        "run5.tsv": "3aa291037231faf956c43b3c162f8c0c72e1f6be85297b7828866cabd8925470"
+      }
+    },
+    "helper_sha256": "ce7549b7db3666777bdd01264ddea19b1222bd21c5ee45439a7f3bf2d6696936",
+    "cloud_worker": 1,
+    "failed_v1_barcode_strings_and_order_verified_identical": true
+  },
+  "native_correctness_gate": "hold until all required five-run R chains and audits pass"
+}

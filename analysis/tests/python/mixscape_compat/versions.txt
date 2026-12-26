@@ -1,0 +1,6 @@
+seed 2
+classes_with_components A,B
+Seurat 5.3.0
+mixtools 2.0.0
+irlba 2.3.5.1
+R version 4.5.0 (2025-04-11)

@@ -1,0 +1,4 @@
+star_run/chromap_summary.csv	file	accepted:GM1-20260929-chromap-summary-opt-in-catatac
+star_run/multiomics_runtime.json	option:--chromapAtacSummary	accepted:GM1-20260929-chromap-summary-opt-in-catatac
+RUN_STAR_TRIMODAL_SMOKE.sh	option:--chromapAtacSummary	accepted:GM1-20260929-chromap-summary-opt-in-catatac
+trimodal_verify.json	json-flag:chromap_summary_exists	accepted:GM1-20260929-chromap-summary-opt-in-catatac

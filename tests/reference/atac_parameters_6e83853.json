@@ -1,0 +1,359 @@
+{
+  "repository": "https://github.com/morphic-bio/STAR-suite",
+  "commit": "6e8385375942d59b25b90b3aa9db0a87b9fefc7a",
+  "sources": {
+    "Parameters.cpp": "5afd8cc51134fabf64daa861d4c1ec36d99d12475bcb7623aa894271dc1a9d64",
+    "Parameters.h": "b1f88818d7978c7c8f8c56da4f768f4227f22546189a6ac4a555039482d16d7a",
+    "parametersDefault": "30b8f54388ee6c154898260b47e9859c1778f9b23223befed5dcc55a01a98dba"
+  },
+  "parameters": [
+    {
+      "name": "dynamicThreadTelemetryIntervalSec",
+      "type": "int",
+      "field": "dynamicThreadTelemetryIntervalSec",
+      "default": "10"
+    },
+    {
+      "name": "dynamicThreadAtacFloor",
+      "type": "int",
+      "field": "dynamicThreadAtacFloor",
+      "default": "0"
+    },
+    {
+      "name": "dynamicThreadAtacController",
+      "type": "int",
+      "field": "dynamicThreadAtacController",
+      "default": "0"
+    },
+    {
+      "name": "dynamicThreadAtacWorkEstimate",
+      "type": "uint64",
+      "field": "dynamicThreadAtacWorkEstimate",
+      "default": "0"
+    },
+    {
+      "name": "chromapAtacEnable",
+      "type": "int",
+      "field": "chromapAtac.enabled",
+      "default": "0"
+    },
+    {
+      "name": "chromapAtacReferenceFasta",
+      "type": "string",
+      "field": "chromapAtac.referenceFasta",
+      "default": "-"
+    },
+    {
+      "name": "chromapAtacIndex",
+      "type": "string",
+      "field": "chromapAtac.chromapIndex",
+      "default": "-"
+    },
+    {
+      "name": "chromapAtacInputFormat",
+      "type": "string",
+      "field": "chromapAtac.inputFormat",
+      "default": "fastq"
+    },
+    {
+      "name": "chromapAtacRead1",
+      "type": "string",
+      "field": "chromapAtac.read1Csv",
+      "default": "-"
+    },
+    {
+      "name": "chromapAtacRead2",
+      "type": "string",
+      "field": "chromapAtac.read2Csv",
+      "default": "-"
+    },
+    {
+      "name": "chromapAtacBarcode",
+      "type": "string",
+      "field": "chromapAtac.barcodeCsv",
+      "default": "-"
+    },
+    {
+      "name": "chromapAtacReadPairCbq",
+      "type": "string",
+      "field": "chromapAtac.readPairCbqCsv",
+      "default": "-"
+    },
+    {
+      "name": "chromapAtacBarcodeCbq",
+      "type": "string",
+      "field": "chromapAtac.barcodeCbqCsv",
+      "default": "-"
+    },
+    {
+      "name": "chromapAtacReadFormat",
+      "type": "string",
+      "field": "chromapAtac.readFormat",
+      "default": "-"
+    },
+    {
+      "name": "chromapAtacBarcodeWhitelist",
+      "type": "string",
+      "field": "chromapAtac.barcodeWhitelist",
+      "default": "-"
+    },
+    {
+      "name": "chromapAtacBarcodeSampleLimit",
+      "type": "uint64",
+      "field": "chromapAtac.barcodeSampleLimit",
+      "default": "20000000"
+    },
+    {
+      "name": "chromapAtacBarcodeTranslate",
+      "type": "string",
+      "field": "chromapAtac.barcodeTranslate",
+      "default": "-"
+    },
+    {
+      "name": "chromapAtacBarcodeTranslateFromFirst",
+      "type": "int",
+      "field": "chromapAtac.barcodeTranslateFromFirst",
+      "default": "0"
+    },
+    {
+      "name": "chromapAtacOutputFragments",
+      "type": "string",
+      "field": "chromapAtac.outputFragments",
+      "default": "-"
+    },
+    {
+      "name": "chromapAtacSecondaryFragments",
+      "type": "string",
+      "field": "chromapAtac.secondaryFragments",
+      "default": "-"
+    },
+    {
+      "name": "chromapAtacOutputFormat",
+      "type": "string",
+      "field": "chromapAtac.outputFormat",
+      "default": "BED"
+    },
+    {
+      "name": "chromapAtacSummary",
+      "type": "string",
+      "field": "chromapAtac.summary",
+      "default": "-"
+    },
+    {
+      "name": "chromapAtacTempDir",
+      "type": "string",
+      "field": "chromapAtac.tempDir",
+      "default": "-"
+    },
+    {
+      "name": "chromapAtacThreads",
+      "type": "int",
+      "field": "chromapAtac.threads",
+      "default": "1"
+    },
+    {
+      "name": "chromapAtacHtsThreads",
+      "type": "int",
+      "field": "chromapAtac.htsThreads",
+      "default": "0"
+    },
+    {
+      "name": "chromapAtacSortBam",
+      "type": "int",
+      "field": "chromapAtac.sortBam",
+      "default": "0"
+    },
+    {
+      "name": "chromapAtacWriteIndex",
+      "type": "int",
+      "field": "chromapAtac.writeIndex",
+      "default": "0"
+    },
+    {
+      "name": "chromapAtacSortBamRam",
+      "type": "uint64",
+      "field": "chromapAtac.sortBamRam",
+      "default": "8589934592"
+    },
+    {
+      "name": "chromapAtacEmitNoYBam",
+      "type": "int",
+      "field": "chromapAtac.emitNoYBam",
+      "default": "0"
+    },
+    {
+      "name": "chromapAtacEmitYBam",
+      "type": "int",
+      "field": "chromapAtac.emitYBam",
+      "default": "0"
+    },
+    {
+      "name": "chromapAtacNoYOutput",
+      "type": "string",
+      "field": "chromapAtac.noYOutput",
+      "default": "-"
+    },
+    {
+      "name": "chromapAtacYOutput",
+      "type": "string",
+      "field": "chromapAtac.YOutput",
+      "default": "-"
+    },
+    {
+      "name": "chromapAtacLowMem",
+      "type": "int",
+      "field": "chromapAtac.lowMem",
+      "default": "0"
+    },
+    {
+      "name": "chromapAtacLowMemRam",
+      "type": "uint64",
+      "field": "chromapAtac.lowMemRam",
+      "default": "0"
+    },
+    {
+      "name": "chromapAtacCallMacs3FragPeaks",
+      "type": "int",
+      "field": "chromapAtac.callMacs3FragPeaks",
+      "default": "0"
+    },
+    {
+      "name": "chromapAtacMacs3FragPeaksOutput",
+      "type": "string",
+      "field": "chromapAtac.macs3FragPeaksOutput",
+      "default": "-"
+    },
+    {
+      "name": "chromapAtacMacs3FragSummitsOutput",
+      "type": "string",
+      "field": "chromapAtac.macs3FragSummitsOutput",
+      "default": "-"
+    },
+    {
+      "name": "chromapAtacMacs3FragKeepIntermediates",
+      "type": "string",
+      "field": "chromapAtac.macs3FragKeepIntermediates",
+      "default": "-"
+    },
+    {
+      "name": "chromapAtacMacs3FragPvalue",
+      "type": "double",
+      "field": "chromapAtac.macs3FragPvalue",
+      "default": "1e-5"
+    },
+    {
+      "name": "chromapAtacMacs3FragQvalue",
+      "type": "double",
+      "field": "chromapAtac.macs3FragQvalue",
+      "default": "0"
+    },
+    {
+      "name": "chromapAtacMacs3FragMinLength",
+      "type": "int",
+      "field": "chromapAtac.macs3FragMinLength",
+      "default": "200"
+    },
+    {
+      "name": "chromapAtacMacs3FragMaxGap",
+      "type": "int",
+      "field": "chromapAtac.macs3FragMaxGap",
+      "default": "30"
+    },
+    {
+      "name": "chromapAtacMacs3FragUint8Counts",
+      "type": "int",
+      "field": "chromapAtac.macs3FragUint8Counts",
+      "default": "1"
+    },
+    {
+      "name": "chromapAtacMacs3FragLowMem",
+      "type": "int",
+      "field": "chromapAtac.macs3FragLowMem",
+      "default": "0"
+    },
+    {
+      "name": "chromapAtacEvidenceFromPeaksOutput",
+      "type": "string",
+      "field": "chromapAtac.evidenceFromPeaksOutput",
+      "default": "-"
+    },
+    {
+      "name": "chromapAtacTn5ShiftMode",
+      "type": "string",
+      "field": "chromapAtac.tn5ShiftMode",
+      "default": "classical"
+    },
+    {
+      "name": "chromapAtacStartMode",
+      "type": "string",
+      "field": "chromapAtac.startMode",
+      "default": "postMapping"
+    },
+    {
+      "name": "multiomeAtacPeakMexInline",
+      "type": "string",
+      "field": "multiomeAtacPeakMex.inlineMode",
+      "default": "no"
+    },
+    {
+      "name": "multiomeAtacPeakBarcodeTranslate",
+      "type": "string",
+      "field": "multiomeAtacPeakMex.barcodeTranslate",
+      "default": "-"
+    },
+    {
+      "name": "multiomeAtacPeakBarcodeTranslateFromFirst",
+      "type": "string",
+      "field": "multiomeAtacPeakMex.barcodeTranslateFromFirst",
+      "default": "yes"
+    },
+    {
+      "name": "multiomeAtacPeakMetricsTsv",
+      "type": "string",
+      "field": "multiomeAtacPeakMex.metricsTsv",
+      "default": "-"
+    },
+    {
+      "name": "multiomeAtacPeakMexOutDir",
+      "type": "string",
+      "field": "multiomeAtacPeakMex.mexOutDir",
+      "default": "-"
+    },
+    {
+      "name": "multiomeAtacPeakNarrowPeak",
+      "type": "string",
+      "field": "multiomeAtacPeakMex.narrowPeak",
+      "default": "-"
+    },
+    {
+      "name": "multiomeAtacPeakSummits",
+      "type": "string",
+      "field": "multiomeAtacPeakMex.summits",
+      "default": "-"
+    },
+    {
+      "name": "multiomeAtacPeakCallMode",
+      "type": "string",
+      "field": "multiomeAtacPeakMex.peakCallMode",
+      "default": "frag"
+    },
+    {
+      "name": "multiomeAtacPeakMacsProfile",
+      "type": "string",
+      "field": "multiomeAtacPeakMex.macsProfile",
+      "default": "-"
+    },
+    {
+      "name": "multiomeAtacPeakThreads",
+      "type": "int",
+      "field": "multiomeAtacPeakMex.threads",
+      "default": "0"
+    },
+    {
+      "name": "multiomeAtacPeakMaxBarcodes",
+      "type": "uint64",
+      "field": "multiomeAtacPeakMex.maxBarcodes",
+      "default": "0"
+    }
+  ]
+}

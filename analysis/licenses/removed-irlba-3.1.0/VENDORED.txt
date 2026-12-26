@@ -1,0 +1,5 @@
+upstream: https://github.com/libscran/irlba
+tag: v3.1.0
+commit: 0a4a89fd41c725a6aa3ce5c2b3441edbfd565585
+vendored: 2026-09-26
+paths: include LICENSE

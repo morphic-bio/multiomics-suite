@@ -1,0 +1,5 @@
+upstream: https://github.com/LTLA/subpar
+tag: v0.5.1
+commit: cbcc024b9bb1ba691fae00c545d323c1592cb872
+vendored: 2026-09-26
+paths: include LICENSE

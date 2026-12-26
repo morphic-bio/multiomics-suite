@@ -1,0 +1,13 @@
+# Order-only list for fixture catatac_trimodal_100k (G0, 2026-09-28).
+# Files that differed byte for byte between two runs of the reference binary
+# (c392508f) and were equal after canonical ordering. "<path><TAB><method>";
+# methods: lines (same lines, any order), mex (same header and (feature, barcode,
+# value) entries). Derived with scripts/compare_composition_outputs.py
+# --derive-order-only from /data/single_binary_reference_20260928/catatac_trimodal_100k/run{1,2}.
+star_run/cr_assign/CRISPR_Guide_Capture/catatac_guide_fixture/sample/barcodes.tsv	lines
+star_run/cr_assign/CRISPR_Guide_Capture/catatac_guide_fixture/sample/barcodes.txt	lines
+star_run/cr_assign/CRISPR_Guide_Capture/catatac_guide_fixture/sample/feature_per_cell.csv	lines
+star_run/cr_assign/CRISPR_Guide_Capture/catatac_guide_fixture/sample/filtered/barcodes.tsv	lines
+star_run/cr_assign/CRISPR_Guide_Capture/catatac_guide_fixture/sample/filtered/barcodes.txt	lines
+star_run/cr_assign/CRISPR_Guide_Capture/catatac_guide_fixture/sample/filtered/matrix.mtx	mex
+star_run/cr_assign/CRISPR_Guide_Capture/catatac_guide_fixture/sample/matrix.mtx	mex

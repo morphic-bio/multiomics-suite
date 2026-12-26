@@ -1,0 +1,10 @@
+Seurat 5.3.0
+dsb 2.0.1
+irlba 2.3.5.1
+R version 4.5.0 (2025-04-11)
+proteins decomposed 56
+cells 300
+values at the clip (10) 0
+largest scaled value 4.1663312681790226
+seed.use 3
+npcs 10

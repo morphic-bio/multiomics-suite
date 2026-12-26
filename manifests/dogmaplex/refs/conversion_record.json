@@ -1,0 +1,20 @@
+{
+  "adt": {
+    "source": "GSE309834_ADT_human_feature_reference.csv.gz",
+    "source_sha256": "1c56d507b5594d6c1fe1702504a8d52932a39c638ce89e11c4cc4b7e744a3f99",
+    "output_sha256": "3696991410eedaa2dcd160d93bef3ff6f459e2a4d8bc4098f4c4ffc3465b05e5",
+    "features": 277
+  },
+  "hto": {
+    "source": "GSE309834_HTO_reference.csv.gz",
+    "source_sha256": "4e13742e626d00c368aaddfce94b04f78764052fed8c3c300e4bea4f387d4f37",
+    "output_sha256": "4bbe4f868ed641a774407246f98fa87da99a25816609a7423e71717729e55612",
+    "features": 24
+  },
+  "celltag": {
+    "source": "GSE309834_CT_reference.csv.gz",
+    "source_sha256": "e45e0a4787f88fadb6c11d2f47592dcda1b2b7d9f685f12187daec083836554d",
+    "output_sha256": "ce98cb203ae849bf11af81d1e2f4f8544bf3421955daaa31a88aa4e0e8366eb3",
+    "features": 127
+  }
+}

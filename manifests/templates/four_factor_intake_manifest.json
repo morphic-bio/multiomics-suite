@@ -1,0 +1,77 @@
+{
+  "manifest_version": "1",
+  "sample_id": "SAMPLE_ID",
+  "assay_profile": "catatac_plus_adt",
+  "cell_basis": "finalized_gex_cells",
+  "output_h5mu": "/path/to/output/sample_four_factor.h5mu",
+  "output_prefix": "/path/to/output/sample_four_factor_qc",
+  "filtered_barcodes": "/path/to/finalized_cells.tsv",
+  "rna": {
+    "mex_dir": "/path/to/rna_mex",
+    "h5ad": null,
+    "source": "provenance label for RNA input"
+  },
+  "atac": {
+    "mex_dir": "/path/to/atac_peak_mex",
+    "source": "provenance label for ATAC input",
+    "metrics": null,
+    "metrics_barcode_column": "barcode",
+    "metrics_frip_column": "atac_peak_fraction"
+  },
+  "protein": {
+    "mex_dir": "/path/to/protein_mex",
+    "feature_ref": "/path/to/adt_feature_ref.csv",
+    "source": "provenance label for protein/ADT input",
+    "normalization": "clr"
+  },
+  "identity": {
+    "modality": "guide",
+    "mex_dir": "/path/to/guide_mex",
+    "feature_ref": "/path/to/guide_feature_ref.csv",
+    "source": "provenance label for identity input",
+    "min_umis": 1,
+    "custom_mod": "semantic label when modality is custom; stored as state"
+  },
+  "qc": {
+    "identity_mod": null,
+    "protein_marker": "CD29",
+    "rna_marker": "ITGB1",
+    "frip_column": "atac_peak_fraction",
+    "no_png": true,
+    "output_prefix": null
+  },
+  "build_options": {
+    "strip_barcode_suffix": false,
+    "all_barcodes_are_cells": false,
+    "allow_empty_barcode_intersection": false,
+    "cell_call_source": "unknown"
+  },
+  "components": {
+    "star_suite": {
+      "path": "/data/STAR-suite",
+      "revision": null
+    },
+    "chromap_suite": {
+      "path": "/data/Chromap-suite",
+      "revision": null
+    },
+    "rapidmacs": {
+      "path": "/data/rapidmacs",
+      "library": "librapidmacs",
+      "revision": null
+    }
+  },
+  "expected_biology": {
+    "marker_pairs": [
+      ["ITGB1", "CD29"],
+      ["MS4A1", "CD20"]
+    ],
+    "expected_identity_protein_signals": [
+      {
+        "identity_feature": "CD29",
+        "protein_feature": "CD29",
+        "direction": "loss_on_match"
+      }
+    ]
+  }
+}

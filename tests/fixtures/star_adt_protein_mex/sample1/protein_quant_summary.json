@@ -1,0 +1,7 @@
+{
+  "mode": "adt_mex",
+  "feature_ref_path": "feature_reference.csv",
+  "n_features": 2,
+  "n_barcodes": 3,
+  "n_nonzero": 4
+}

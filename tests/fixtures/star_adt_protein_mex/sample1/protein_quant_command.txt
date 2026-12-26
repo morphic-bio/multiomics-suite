@@ -1,0 +1,1 @@
+assignBarcodes --output-mode adt_mex --featurelist feature_reference.csv sample_fastq_dir

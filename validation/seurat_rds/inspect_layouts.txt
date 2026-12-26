@@ -1,0 +1,67 @@
+SeuratObject 5.1.0  Signac 1.17.1  Matrix 1.7.3 
+
+== Seurat | class: Seurat | typeof: S4 
+   slots: assays, meta.data, active.assay, active.ident, graphs, neighbors, reductions, images, project.name, misc, version, commands, tools 
+   assays: RNA, ATAC, OLD  active.assay: RNA  version class: package_version numeric_version 
+
+== meta.data | class: data.frame | typeof: list 
+   attributes: row.names, names, class 
+
+== active.ident | class: factor | typeof: integer 
+   attributes: levels, class, names 
+   names(active.ident)[1:2]: c1 c2 
+
+== Assay5 | class: Assay5 | typeof: S4 
+   slots: layers, cells, features, default, assay.orig, meta.data, misc, key 
+   layers: counts, data | layer class: dgCMatrix | layer dimnames: TRUE TRUE 
+
+== Assay5@cells (LogMap) | class: LogMap | typeof: logical 
+   slots: .Data 
+   LogMap .Data: typeof logical dim 8 2 dimnames: c1/c2 ; counts/data 
+
+== Assay5@features (LogMap) | class: LogMap | typeof: logical 
+   slots: .Data 
+   dimnames: g1/g2 ; counts/data 
+
+== Assay5@meta.data | class: data.frame | typeof: list 
+   attributes: names, class, row.names 
+
+== ChromatinAssay | class: ChromatinAssay | typeof: S4 
+   slots: ranges, motifs, fragments, seqinfo, annotation, bias, positionEnrichment, links, counts, data, scale.data, assay.orig, var.features, meta.features, misc, key 
+
+== ChromatinAssay@counts | class: dgCMatrix | typeof: S4 
+   slots: i, p, Dim, Dimnames, x, factors 
+
+== ChromatinAssay@data | class: dgCMatrix | typeof: S4 
+   slots: i, p, Dim, Dimnames, x, factors 
+   scale.data dim: 0 0 class matrix array 
+
+== ChromatinAssay@ranges (GRanges) | class: GRanges | typeof: S4 
+   slots: seqnames, ranges, strand, seqinfo, elementMetadata, elementType, metadata 
+
+==   @seqnames (Rle) | class: Rle | typeof: S4 
+   slots: values, lengths, elementMetadata, metadata 
+
+==     @values | class: factor | typeof: integer 
+   attributes: levels, class 
+     lengths typeof: integer 
+
+==   @ranges (IRanges) | class: IRanges | typeof: S4 
+   slots: start, width, NAMES, elementType, elementMetadata, metadata 
+     start/width typeof: integer integer 
+
+==   @strand (Rle) | class: Rle | typeof: S4 
+   slots: values, lengths, elementMetadata, metadata 
+
+== ChromatinAssay@meta.features | class: data.frame | typeof: list 
+   attributes: names, row.names, class 
+
+== Assay (v3) | class: Assay | typeof: S4 
+   slots: counts, data, scale.data, assay.orig, var.features, meta.features, misc, key 
+
+== DimReduc | class: DimReduc | typeof: S4 
+   slots: cell.embeddings, feature.loadings, feature.loadings.projected, assay.used, global, stdev, jackstraw, misc, key 
+   cell.embeddings: typeof double dim 8 2  assay.used: RNA 
+
+S4 slots are stored as attributes of the object: names(attributes(counts dgCMatrix)) = i, p, Dim, Dimnames, x, factors, class 
+class attribute of an S4 object carries the package: Signac 

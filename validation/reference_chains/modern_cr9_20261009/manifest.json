@@ -1,0 +1,94 @@
+{
+  "schema": "modern-reference-control/1",
+  "Cell_Ranger": "9.0.1",
+  "ARC": "2.2.0",
+  "CR_archive_sha256": "99d4d28cbf2949f02fa4ddf9c4faf328fdd5bbd9b65bcc5a5970137899f50edc",
+  "ARC_archive_sha256": "d28f318f77cd12631c1c043bed402af924bfad48887f4d9ae6d2af8c0ed6f56e",
+  "files": {
+    "README.md": "ea25cebf1074e5ea874b4175e6dc2d679509d0af392239b35d6caa4650f98477",
+    "audit_modern_reference.py": "d9ab4e1084ff3904a7c78eec0fa1d4fdc825b0d166aa070c0f9841a8aa67d6c6",
+    "check_peak_groups.R": "41a8e37eeb1bbb80cb741d02d53d1417c4433ce1d0e39ca117a683f752107c75",
+    "peak-merge-check.json": "999dcedaf288427d460412587c352701e7cd77c3de5649c1a376868e15fb7638",
+    "recover_zhao_reference.py": "effff73efe3d549bf377c20bc0cc56e117298c6f4ab36d43efb4f7fe6f727930",
+    "reference_scripts/bounded_atac_markers.R": "ce21708e2390345389cbdf97e9de4cf642adad961f837a5e5879f28469d1d8c9",
+    "reference_scripts/combine_peak_groups.R": "2dccda8860f04cb59029fbab69da8b7fe7cb44f1caeeeb5020ab6e4d314a58c0",
+    "reference_scripts/feature_reference.R": "0b0514e315c050cfdfbcd83c6aa54f51b0582fde0f9534bf58a7327f554bbb64",
+    "reference_scripts/multiassay_reference.R": "28ff3cfa530c1f24f6ab2f6ecb8d71859226b6f2b3d428a7b6777d8ca27b9ab9",
+    "reference_scripts/prepare_modern_counts.py": "2f3445f1cdece91574503c1f5a8aa22f246114fe2efd7f3d3c72a446b3907843",
+    "reference_scripts/reference_utils.py": "e5e0f9cb78c2c8eb4b2c6969300042a515c8c1f48b24d8666e19cc80c3398994",
+    "reference_scripts/single_resolution_clustering.R": "88fd5d17cea6c619427cd36c78fa398165d88cf685c2dc1f917a9a7636b85e8e",
+    "run_modern_reference.py": "79563fbcc0bb98b6501aa9d18e0254acb8a89b484a1db3850fb4c90a5ce94fea",
+    "watch_modern_reference.py": "01df4ca16d5dbdc80eb088316f2cf581e93147f8c6bcd61a3a1585a539e590d0"
+  },
+  "R_origin": "Completed CAT full-parallel16-worker2-v3; bounded marker dependency from other-controls-v3. Equivalent worker3 bounded16-v4 execution; unused future-plan metadata differs.",
+  "status": "CAT 2M passed; full CR running. Zhao counter audit passed; v3 R recovery in progress. DOGMA native peak/MEX generation in progress.",
+  "workers": {
+    "1": [
+      "zhao_CRISPRa"
+    ],
+    "2": [
+      "catatac"
+    ],
+    "3": [
+      "hiv",
+      "dogmaplex"
+    ]
+  },
+  "initial_files": {
+    "audit_modern_reference.py": "d9ab4e1084ff3904a7c78eec0fa1d4fdc825b0d166aa070c0f9841a8aa67d6c6",
+    "reference_scripts/bounded_atac_markers.R": "ce21708e2390345389cbdf97e9de4cf642adad961f837a5e5879f28469d1d8c9",
+    "reference_scripts/feature_reference.R": "0b0514e315c050cfdfbcd83c6aa54f51b0582fde0f9534bf58a7327f554bbb64",
+    "reference_scripts/multiassay_reference.R": "bc5e01ce65491e73edf3cb089bb41a8a0f5766e6d4ff9e9a25cb2988af3ae95c",
+    "reference_scripts/prepare_modern_counts.py": "2f3445f1cdece91574503c1f5a8aa22f246114fe2efd7f3d3c72a446b3907843",
+    "reference_scripts/reference_utils.py": "e5e0f9cb78c2c8eb4b2c6969300042a515c8c1f48b24d8666e19cc80c3398994",
+    "reference_scripts/single_resolution_clustering.R": "88fd5d17cea6c619427cd36c78fa398165d88cf685c2dc1f917a9a7636b85e8e",
+    "run_modern_reference.py": "111ba5ddc6e118592ee59a69950480122b4408d353d66e61e312ed1e459211ac",
+    "watch_modern_reference.py": "8c459e77b4587185aa7d86d00dca32fab36987794987dc506803ce6a001ab158"
+  },
+  "recovery": {
+    "root": "/data/cloud_e2e_110_20261006/reference-modern-cr9-20261009-v3",
+    "scope": "Zhao R retry on validated counters; then fresh full counts and R",
+    "deployed_workers": [
+      1
+    ],
+    "empty_peak_test": {
+      "passed": true,
+      "synthetic_checks": 4,
+      "actual_groups": 15,
+      "empty_groups": [
+        "14_peaks.narrowPeak",
+        "15_peaks.narrowPeak"
+      ],
+      "merged_peaks": 535,
+      "actual_nonempty_union_identical": true,
+      "macs_output_recovery_identical": true,
+      "unexpected_errors_propagate": true
+    },
+    "counter_versions": "CR9.0.1/ARC2.2.0",
+    "counter_umi_floor": 3
+  },
+  "high_moi_scope": {
+    "schema": "benchmark-high-moi-scope/1",
+    "recorded_utc": "2026-10-09T08:32:53.451963+00:00",
+    "authorization": "high MOI sceptre should only be used on Zhao",
+    "applies_to": [
+      "zhao_CRISPRa"
+    ],
+    "not_applicable_to": [
+      "pbmc",
+      "catatac",
+      "hiv",
+      "dogmaplex"
+    ],
+    "canceled_arms": [
+      "zhao_CRISPRi",
+      "zhao_CRISPRko"
+    ],
+    "comparison_sides": [
+      "native high-MOI association",
+      "original R SCEPTRE"
+    ],
+    "timing_policy": "Include the matching high-MOI stages only in Zhao full-comparison totals after measured completion. Other assays do not have an outstanding SCEPTRE stage.",
+    "status": "Scope clarification; does not launch SCEPTRE or alter current counters/R jobs."
+  }
+}

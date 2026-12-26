@@ -1,0 +1,8 @@
+# Generated from the verified sources lock; one archive for all consumers.
+if(NOT TARGET Multiomics::RapidMACS)
+  add_library(Multiomics::RapidMACS STATIC IMPORTED GLOBAL)
+  set_target_properties(Multiomics::RapidMACS PROPERTIES
+    IMPORTED_LOCATION "@RAPIDMACS_DIR@/lib/librapidmacs.a"
+    INTERFACE_INCLUDE_DIRECTORIES "@RAPIDMACS_DIR@/include;@HTSLIB_DIR@"
+    INTERFACE_LINK_LIBRARIES "@HTSLIB_DIR@/libhts.a;z;bz2;lzma;deflate;m;pthread;gomp")
+endif()

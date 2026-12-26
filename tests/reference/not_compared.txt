@@ -1,0 +1,13 @@
+# Files the composition gates do not compare. One "<glob><TAB><reason>" per line.
+# A glob without "/" matches the file name anywhere; a glob with "/" matches the
+# path relative to the run directory. The comparator also builds in Log*.out
+# (design Section 6.3) and BAM indexes (*.bai, *.csi; the BAM itself is compared).
+# Everything listed here is a log, a timing or provenance record, or a copy of an
+# input; none is a result of the binary.
+star.log	lane runner's capture of STAR stdout: timestamps, phase timings, free-memory budgets
+time.log	/usr/bin/time -v resource usage
+input_fastqs/*	lane runner's materialized first-N input records (inputs; checksums in the reference record)
+star.stdout.log	PBMC smoke: STAR stdout (timestamps)
+star.stderr.log	PBMC smoke: Chromap stderr (load and mapping timings) and /usr/bin/time -v output
+logs/*.log	recipe logs (HIV, CAT-ATAC): captured stdout with timestamps, /usr/bin/time -v output
+RUN_RECORD.txt	recipe provenance record: run date, binary and input paths, STAR checkout status

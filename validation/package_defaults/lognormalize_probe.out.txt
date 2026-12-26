@@ -1,0 +1,5 @@
+entries 6189 
+identical to log1p(count / total * scale): 6189 
+identical to log1p(count * (scale / total)): 5433 
+entries where the two expressions differ: 756 
+Seurat 5.3.0 

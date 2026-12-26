@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "command": "run",
+  "dialect": "native",
+  "parameters": {
+    "cell-filter": "none",
+    "doublets": "none",
+    "rna-n-hvg": 500,
+    "rna-n-pcs": 10,
+    "atac-n-comps": 10,
+    "tile-matrix": "no",
+    "markers": "none",
+    "seed": 0
+  }
+}

@@ -1,0 +1,103 @@
+# Generated outputs
+build/
+local_sources.json
+artifacts/
+runs/
+logs/
+tmp/
+scratch/
+tests/*_output*/
+tests/**/outs/
+
+# Large bioinformatics artifacts
+*.fastq
+*.fastq.gz
+*.fq
+*.fq.gz
+*.bam
+*.bai
+*.cram
+*.crai
+*.h5
+*.h5ad
+*.h5mu
+*.mtx
+*.mtx.gz
+*.tsv.gz
+*.bed.gz
+*.fragments.tsv.gz
+*.bin
+*.rds
+
+# Generated reports/figures
+*.html
+!analysis/data/report/template.html
+*.json
+*.png
+*.pdf
+
+# Committed intake manifests (small contracts, not run outputs)
+!manifests/
+!manifests/**/
+!manifests/**/*.json
+!compatibility_manifest.json
+!native/source_provenance.json
+!tests/reference/atac_parameters_6e83853.json
+
+
+# Committed tiny STAR ADT protein MEX fixture only (explicit allowlist)
+!tests/fixtures/star_adt_protein_mex/**/barcodes.tsv
+!tests/fixtures/star_adt_protein_mex/**/barcodes.tsv.gz
+!tests/fixtures/star_adt_protein_mex/**/features.tsv
+!tests/fixtures/star_adt_protein_mex/**/features.tsv.gz
+!tests/fixtures/star_adt_protein_mex/**/matrix.mtx
+!tests/fixtures/star_adt_protein_mex/**/matrix.mtx.gz
+!tests/fixtures/star_adt_protein_mex/**/feature_reference.csv
+!tests/fixtures/star_adt_protein_mex/**/protein_quant_summary.json
+!tests/fixtures/star_adt_protein_mex/**/protein_quant_command.txt
+!tests/fixtures/star_adt_protein_mex/**/guide_feature_ref.csv
+!tests/fixtures/star_adt_protein_mex/**/finalized_cells.tsv
+
+# Keep large artifacts out of tests/fixtures even under allowlisted paths
+tests/fixtures/**/*.fastq
+tests/fixtures/**/*.fastq.gz
+tests/fixtures/**/*.fq
+tests/fixtures/**/*.fq.gz
+tests/fixtures/**/*.bam
+tests/fixtures/**/*.bai
+tests/fixtures/**/*.cram
+tests/fixtures/**/*.crai
+tests/fixtures/**/*.h5
+tests/fixtures/**/*.h5ad
+tests/fixtures/**/*.h5mu
+tests/fixtures/**/*.bed.gz
+tests/fixtures/**/*.fragments.tsv.gz
+tests/fixtures/**/*.bin
+tests/fixtures/**/*.rds
+
+# Python/editor caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+.DS_Store
+.vscode/
+.idea/
+
+# Local agent/editor state
+AGENTS.local.md
+.cursorindexingignore
+.codex/
+.claude/
+.specstory/
+
+
+!tests/reference/compatibility_manifest_v2.json
+
+
+# Versioned compatibility contracts and small example specs.
+!analysis/data/dialects/*.json
+!analysis/specs/*.json

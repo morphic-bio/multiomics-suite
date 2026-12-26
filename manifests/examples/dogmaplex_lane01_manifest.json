@@ -1,0 +1,52 @@
+{
+  "sample_id": "DP01",
+  "assay_profile": "dogmaplex_rna_atac_protein_chemical",
+  "cell_basis": "STAR EmptyDrops is_simple_cell",
+  "rna": {
+    "mex_dir": "/data/dogmaplex_gse309834/runs/lane01/rna_mex",
+    "source": "star_suite_GeneFull"
+  },
+  "atac": {
+    "mex_dir": "/data/dogmaplex_gse309834/runs/lane01/atac/peak_mex",
+    "source": "star_suite_chromap_rapidmacs"
+  },
+  "protein": {
+    "mex_dir": "/data/dogmaplex_gse309834/runs/lane01/protein_mex",
+    "source": "star_suite_adt_mex",
+    "normalization": "clr",
+    "feature_ref": "/data/multiomics-suite/manifests/dogmaplex/refs/adt_feature_ref.csv"
+  },
+  "identity": [
+    {
+      "modality": "hash",
+      "mex_dir": "/data/dogmaplex_gse309834/runs/lane01/hash_mex",
+      "source": "star_suite_process_features",
+      "feature_ref": "/data/multiomics-suite/manifests/dogmaplex/refs/hto_feature_ref.csv"
+    },
+    {
+      "modality": "celltag",
+      "mex_dir": "/data/dogmaplex_gse309834/runs/lane01/celltag_mex",
+      "source": "star_suite_process_features",
+      "feature_ref": "/data/multiomics-suite/manifests/dogmaplex/refs/celltag_feature_ref.csv",
+      "ambient_fdr_dir": "/data/dogmaplex_gse309834/runs/lane01/outs/feature_analysis/celltag_dp01/ambient_fdr"
+    }
+  ],
+  "condition_table": "/data/dogmaplex_gse309834/runs/lane01/conditions.tsv",
+  "hash_pair_table": "/data/multiomics-suite/manifests/dogmaplex/hash_pair_samples.tsv",
+  "celltag_map": "/data/multiomics-suite/manifests/dogmaplex/celltag_compound_map.tsv",
+  "filtered_barcodes": "/data/dogmaplex_gse309834/runs/lane01/simple_cells.tsv",
+  "build_options": {
+    "strip_barcode_suffix": true,
+    "cell_call_source": "STAR EmptyDrops is_simple_cell",
+    "subset_to_filtered_barcodes": true,
+    "cell_join": "filtered"
+  },
+  "output_h5mu": "/data/dogmaplex_gse309834/runs/lane01/DP01.h5mu",
+  "qc": {
+    "condition_obs_column": "compound",
+    "dose_obs_column": "dose",
+    "protein_marker": "surface_A0085_CD25",
+    "rna_marker": "ENSG00000134460",
+    "no_png": true
+  }
+}

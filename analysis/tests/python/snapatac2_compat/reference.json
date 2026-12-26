@@ -1,0 +1,19 @@
+{
+ "snapatac2": "2.8.0",
+ "fragment_lines": 84950,
+ "input_cells": 77,
+ "library_tsse": "28.496012261232366",
+ "frac_overlap_TSS": "0.7721171372354937",
+ "imported": 72,
+ "kept": 64,
+ "tiles": 500,
+ "tiles_selected": 496,
+ "spectral_components": 3,
+ "macs3_calls": {
+  "g1": 18,
+  "g3": 17,
+  "g2": 22
+ },
+ "merged_peaks": 28,
+ "joint_components": 3
+}

@@ -1,0 +1,41 @@
+{
+  "manifest_version": "1",
+  "sample_id": "star_adt_smoke",
+  "assay_profile": "synthetic_four_factor_star_adt",
+  "cell_basis": "finalized_gex_cells",
+  "output_h5mu": "/tmp/star_adt_four_factor/smoke/sample.h5mu",
+  "output_prefix": "/tmp/star_adt_four_factor/smoke/sample_qc",
+  "filtered_barcodes": "tests/fixtures/star_adt_protein_mex/finalized_cells.tsv",
+  "rna": {
+    "mex_dir": "tests/fixtures/star_adt_protein_mex/rna_mex",
+    "source": "synthetic_rna_for_star_adt_smoke"
+  },
+  "atac": {
+    "mex_dir": "tests/fixtures/star_adt_protein_mex/atac_mex",
+    "source": "synthetic_atac_for_star_adt_smoke"
+  },
+  "protein": {
+    "mex_dir": "tests/fixtures/star_adt_protein_mex/sample1",
+    "feature_ref": "tests/fixtures/star_adt_protein_mex/sample1/feature_reference.csv",
+    "source": "star_suite_assignBarcodes_adt_mex smoke fixture",
+    "normalization": "clr"
+  },
+  "identity": {
+    "modality": "guide",
+    "mex_dir": "tests/fixtures/star_adt_protein_mex/guide_mex",
+    "feature_ref": "tests/fixtures/star_adt_protein_mex/guide_feature_ref.csv",
+    "source": "synthetic_guide_for_star_adt_smoke",
+    "min_umis": 1
+  },
+  "qc": {
+    "identity_mod": "guide",
+    "protein_marker": "CD29",
+    "rna_marker": "ITGB1",
+    "no_png": true
+  },
+  "expected_biology": {
+    "marker_pairs": [
+      ["ITGB1", "CD29"]
+    ]
+  }
+}

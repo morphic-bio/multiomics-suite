@@ -1,0 +1,11 @@
+C  The authors of this software are Cleveland, Grosse, and Shyu.
+C  Copyright (c) 1989, 1992 by AT&T.
+C  Permission to use, copy, modify, and distribute this software for any
+C  purpose without fee is hereby granted, provided that this entire notice
+C  is included in all copies of any software which is or includes a copy
+C  or modification of this software and in all copies of the supporting
+C  documentation for such software.
+C  THIS SOFTWARE IS BEING PROVIDED "AS IS", WITHOUT ANY EXPRESS OR IMPLIED
+C  WARRANTY.  IN PARTICULAR, NEITHER THE AUTHORS NOR AT&T MAKE ANY
+C  REPRESENTATION OR WARRANTY OF ANY KIND CONCERNING THE MERCHANTABILITY
+C  OF THIS SOFTWARE OR ITS FITNESS FOR ANY PARTICULAR PURPOSE.

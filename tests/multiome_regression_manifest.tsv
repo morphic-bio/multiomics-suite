@@ -1,0 +1,6 @@
+# module	case	scale	script	requirements	env	description
+# Requirements are semicolon-separated. Supported prefixes: file:, dir:, path:, cmd:, env:, any:alt1|alt2.
+# Env entries are semicolon-separated. Use VAR=value to force an env var, or VAR?=path to set a local fallback only when that path exists.
+# Keep self-converted BINSEQ/CBQ as contract and downsampled E2E coverage; external CBQ fixtures remain optional network smokes.
+multiome	cbq-chromap-adapter	contract	tests/run_cbq_chromap_adapter_smoke.sh	file:build/native/multiomics;file:build/aux/tools.json	-	Chromap CBQ adapter payload parity from paired-read plus barcode CBQ inputs, with tiny mapping smoke when Chromap is available.
+multiome	chromap-macs3-100k	production-100k	tests/run_star_chromap_macs3_lowmem_smoke_100k.sh	dir:/data/atac-seq/benchmarks/pbmc_unsorted_3k_100k;dir:/data/refdata-cellranger-arc-GRCh38-2020-A-2.0.0/star;file:build/native/multiomics	-	Multiome STAR+Chromap+MACS3 low-memory 100K fixture with peak parity against sidecar-native peak/MEX reference.

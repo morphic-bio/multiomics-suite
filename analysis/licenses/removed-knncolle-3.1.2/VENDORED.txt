@@ -1,0 +1,5 @@
+upstream: https://github.com/knncolle/knncolle
+tag: v3.1.2
+commit: bb070f4746bfa9d29d754af6dad2d4fd83bcb0ea
+vendored: 2026-09-26
+paths: include LICENSE

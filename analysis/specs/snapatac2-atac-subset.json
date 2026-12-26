@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "command": "run",
+  "dialect": "snapatac2",
+  "parameters": {
+    "tl.spectral.n_comps": 30,
+    "pp.select_features.n_features": 500000,
+    "pp.knn.n_neighbors": 50,
+    "tl.leiden.resolution": 1.0
+  },
+  "native": {
+    "joint": "none",
+    "rna-reduction": "none",
+    "graph": "knn"
+  }
+}

@@ -1,0 +1,45 @@
+# One serial LinkPeaks call on a small prefix of a saved object's detected
+# annotation genes. Inputs are exported in full for the later complete call.
+a<-commandArgs(TRUE);stopifnot(length(a)==4)
+run<-a[[1]];out<-a[[2]];seed<-as.integer(a[[3]]);limit<-as.integer(a[[4]])
+stopifnot(file.exists(file.path(run,'export','MANIFEST.tsv')),!dir.exists(out))
+dir.create(out,recursive=TRUE)
+suppressPackageStartupMessages({library(Seurat);library(Signac);library(Matrix);library(GenomicRanges);library(Rsamtools);library(jsonlite)})
+stopifnot(grepl('MIT',packageDescription('Signac')$License,fixed=TRUE))
+options(Seurat.object.assay.version='v3')
+cfg<-read_json(file.path(run,'config.json'),simplifyVector=TRUE)
+obj<-readRDS(file.path(run,'reference','reference.rds'))
+DefaultAssay(obj)<-'ATAC';Links(obj[['ATAC']])<-GRanges()
+obj<-RegionStats(obj,genome=FaFile(cfg$fasta),verbose=FALSE)
+genes<-Signac:::CollapseToLongestTranscript(Annotation(obj[['ATAC']]))
+rna<-GetAssayData(obj,assay='RNA',layer='data')
+raw<-GetAssayData(obj,assay='RNA',layer='counts')
+peak<-GetAssayData(obj,assay='ATAC',layer='counts')
+meta<-GetAssayData(obj,assay='ATAC',layer='meta.features')
+meta$count<-as.numeric(rowSums(peak))
+wtsv<-function(x,name)write.table(x,file.path(out,name),sep='\t',quote=FALSE,row.names=FALSE)
+wtsv(data.frame(name=genes$gene_id,symbol=genes$gene_name,chrom=as.character(seqnames(genes)),start=start(genes)-1L,end=end(genes),strand=as.character(strand(genes))),'genes.tsv')
+wtsv(data.frame(peak=rownames(peak),gc_percent=sprintf('%.17g',meta$GC.percent),count=meta$count,length=meta$sequence.length),'peak_meta.tsv')
+writeLines(rownames(rna),file.path(out,'rna_names.txt'));writeLines(colnames(rna),file.path(out,'cells.txt'))
+for(name in c('rna','raw')) {
+ x<-get(name)
+ writeBin(as.integer(dim(x)),file.path(out,paste0(name,'-shape.bin')),endian='little')
+ writeBin(x@p,file.path(out,paste0(name,'-indptr.bin')),endian='little')
+ writeBin(x@i,file.path(out,paste0(name,'-indices.bin')),endian='little')
+ writeBin(x@x,file.path(out,paste0(name,'-data.bin')),endian='little')
+}
+detected<-rownames(rna)[rowSums(rna>0)>10]
+use<-head(genes$gene_id[genes$gene_id %in% detected],limit)
+writeLines(use,file.path(out,'selected_genes.txt'))
+trace('MatchRegionStats',where=asNamespace('Signac'),print=FALSE,exit=quote({
+ gene<-NA_character_
+ for(frame in sys.frames())if(exists('gene.expression',frame,inherits=FALSE))gene<-colnames(get('gene.expression',frame,inherits=FALSE))[1]
+ .GlobalEnv$draws[[length(.GlobalEnv$draws)+1L]]<-list(gene=gene,peak=rownames(query.feature)[1],background=returnValue())
+}))
+draws<-list();set.seed(seed)
+ans<-LinkPeaks(obj,peak.assay='ATAC',expression.assay='RNA',gene.id=TRUE,genes.use=use,pvalue_cutoff=1,verbose=FALSE)
+after<-runif(4)
+wtsv(as.data.frame(Links(ans[['ATAC']])),'tested_pairs.tsv')
+write_json(list(seed=seed,draws=draws,after=sprintf('%.17g',after)),file.path(out,'draws.json'),digits=NA,auto_unbox=TRUE)
+write_json(list(status='complete',seed=seed,genes=use,cells=ncol(rna),peaks=nrow(peak)),file.path(out,'record.json'),auto_unbox=TRUE)
+writeLines(capture.output(sessionInfo()),file.path(out,'session.txt'))

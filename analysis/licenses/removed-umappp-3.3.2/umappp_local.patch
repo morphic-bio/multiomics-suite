@@ -1,0 +1,47 @@
+diff --git a/analysis/third_party/umappp/include/umappp/optimize_layout.hpp b/analysis/third_party/umappp/include/umappp/optimize_layout.hpp
+index ec480ba..1746ebc 100644
+--- a/analysis/third_party/umappp/include/umappp/optimize_layout.hpp
++++ b/analysis/third_party/umappp/include/umappp/optimize_layout.hpp
+@@ -191,6 +191,20 @@ void optimize_layout(
+ #ifndef UMAPPP_NO_PARALLEL_OPTIMIZATION
+ constexpr int skip_ns_sentinel = -1;
+ 
++// [multiomics-suite] A waiting thread checks its flag this many times without giving up the
++// CPU, and after that yields the CPU at every further check. Upstream waits in an empty loop
++// without limit; a thread that holds work but has no CPU then gets one only when the scheduler
++// takes it from a waiting thread at the end of a time slice. See MODIFICATIONS.md.
++constexpr int busy_wait_spin_limit = 4096;
++
++inline void busy_wait_step(int& spins) {
++    if (spins < busy_wait_spin_limit) {
++        ++spins;
++    } else {
++        std::this_thread::yield();
++    }
++}
++
+ template<typename Index_, typename Float_>
+ struct BusyWaiterInput {
+     std::vector<Index_> negative_sample_selections;
+@@ -285,8 +299,9 @@ public:
+     }
+ 
+     void wait() {
++        int spins = 0; // [multiomics-suite] bounded spin, then yield.
+         while (my_sync->ready.load(std::memory_order_acquire)) {
+-            ;
++            busy_wait_step(spins);
+         }
+     }
+ 
+@@ -308,8 +323,9 @@ public:
+             }
+ 
+             while (true) {
++                int spins = 0; // [multiomics-suite] bounded spin, then yield.
+                 while (!sync.ready.load(std::memory_order_acquire)) {
+-                    ;
++                    busy_wait_step(spins);
+                 }
+                 if (sync.finished) {
+                     break;

@@ -1,0 +1,37 @@
+{
+  "checks": {
+    "passed": true,
+    "actual_R_calls": 5,
+    "seed_preserved": true,
+    "mean_scores_exact": true,
+    "threshold_replay_exact": true,
+    "rejects_four_runs": true,
+    "rejects_reordered_barcodes": true,
+    "rejects_nonfinite": true,
+    "ignores_only_transient_barcode_attributes": true,
+    "rejects_single_run_configuration": true,
+    "threshold": 0.818858696512007,
+    "doublets": 497
+  },
+  "artifact_audit": {
+    "passed": true,
+    "executed_runs": 5,
+    "distinct_seeds": 5,
+    "score_mean_verified": true,
+    "training_majority_verified": true,
+    "downstream_selection_verified": false,
+    "threshold": 0.818858696512007,
+    "input_cells": 6763,
+    "doublets": 497,
+    "run_score_sha256": {
+      "run1.tsv": "5cb31c1419a5e30b4a28424b3da905237114c9d22370644028a5e30bee2bfa65",
+      "run2.tsv": "62145efa60372707a5f2b0a5be39f770448886ca20875014956e3783b48ab160",
+      "run3.tsv": "7657631e9f9204092e6fcf923ef95b92b2e18a52b6bf12691a7a63894181d004",
+      "run4.tsv": "2fbce32d45c94886fc7872119e0834bdc8d5ac16c62ab916dfeed52aa4c6fc4b",
+      "run5.tsv": "3aa291037231faf956c43b3c162f8c0c72e1f6be85297b7828866cabd8925470"
+    }
+  },
+  "helper_sha256": "ce7549b7db3666777bdd01264ddea19b1222bd21c5ee45439a7f3bf2d6696936",
+  "cloud_worker": 1,
+  "failed_v1_barcode_strings_and_order_verified_identical": true
+}

@@ -1,0 +1,12 @@
+sources:
+  multiomics:
+    registry: "mcp_server/recipes/native.yaml"
+  recipes:
+    repo_root: "/data/morphic-recipes"
+    catalog: "catalog.yaml"
+  star:
+    repo_root: "/data/STAR-suite"
+    config: "mcp_server/config.yaml"
+  chromap:
+    repo_root: "/data/Chromap-suite"
+    registry: "mcp_server/recipes/registry.yaml"

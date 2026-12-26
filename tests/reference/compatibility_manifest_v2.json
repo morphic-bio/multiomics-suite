@@ -1,0 +1,240 @@
+{
+  "manifest_version": "2",
+  "updated_at": "2026-09-28",
+  "description": "DOGMA-plex development composition: STAR Suite 1.9.5 with native paired hash and per-library ambient-FDR calling, retaining bounded ATAC barcode learning. Not a published release. ATAC output is selectable: the position-sorted BAM plus the AEV1 sidecar (default), or the AEV1 sidecar alone (--chromapAtacOutputFormat sidecar).",
+  "components": {
+    "star_suite": {
+      "path": "/data/STAR-suite-atac-nobam-20260928",
+      "revision": "6e8385375942d59b25b90b3aa9db0a87b9fefc7a",
+      "branch": "feat/atac-sidecar-without-bam",
+      "capabilities": {
+        "process_features_assignBarcodes_adt_mex": {
+          "since_revision": "f69bc74a45a261075c8f81b88b7300bf8a7685f6",
+          "command": "core/features/process_features/assignBarcodes",
+          "output_mode": "adt_mex",
+          "alias_flag": "--adt-mex",
+          "merge_commit_message": "Merge feature/process-features-adt-mex",
+          "output_contract": {
+            "mex_dir_files": [
+              "barcodes.tsv.gz",
+              "features.tsv.gz",
+              "matrix.mtx.gz"
+            ],
+            "provenance_files": [
+              "feature_reference.csv",
+              "protein_quant_summary.json",
+              "protein_quant_command.txt"
+            ],
+            "features_feature_type": "Antibody Capture",
+            "multiomics_intake_fields": {
+              "protein.mex_dir": "sample output directory with gz MEX",
+              "protein.feature_ref": "feature_reference.csv in that directory",
+              "protein.normalization": "clr (applied in Multiomics Suite, not STAR-suite)"
+            }
+          },
+          "star_suite_runbook": "docs/RUNBOOK_PROCESS_FEATURES_ADT_MEX.md"
+        },
+        "multiome_saturation_permit_controller": {
+          "since_revision": "c1c9c52de7a5edd6796dbd600ffd15f544f5a799",
+          "controller_mode": 2,
+          "policy": "saturation-first, remaining-work ETA only when capacity-limited",
+          "floor_semantics": "borrowable reservations",
+          "domains": [
+            "MAP",
+            "FEATURE",
+            "ATAC"
+          ],
+          "completion_semantics": "explicit durable domain completion; transient idle intervals do not complete a domain",
+          "work_estimate_parameters": [
+            "dynamicThreadMapWorkEstimate",
+            "dynamicThreadFeatureWorkEstimate",
+            "dynamicThreadAtacWorkEstimate"
+          ],
+          "contract_test": "tests/test_thread_control_permit_instrumentation.cpp"
+        },
+        "native_fastq_bgzf": {
+          "gex_parameter": "readFilesBgzfMode",
+          "feature_parameter": "crAssignBgzfMode",
+          "modes": [
+            "auto",
+            "off",
+            "range"
+          ],
+          "default": "auto",
+          "detection": "content-based, independently per input path",
+          "atac": "existing libchromap FASTQ reader; no STAR BGZF range claim"
+        },
+        "bgzf_hierarchy": {
+          "available": true,
+          "concurrent_atac_supported": false,
+          "default": 0
+        },
+        "nonflex_emptydrops_floors": {
+          "candidate_umi_min": 500,
+          "primary_umi_min": 1,
+          "since_release": "v1.9.2"
+        },
+        "feature_position_learning": {
+          "explicit_offsets_supported": true,
+          "bootstrap_reads": 100000,
+          "since_release": "v1.9.3"
+        },
+        "atac_barcode_sampling": {
+          "default_exact_whitelist_observations": 20000000,
+          "all_inputs_value": 0,
+          "stop_rule": "end of current batch",
+          "parameter": "chromapAtacBarcodeSampleLimit",
+          "since_revision": "52c1ec862dc43450649c9bd696521d2dc8f26cf1"
+        },
+        "hash_demux_pair": {
+          "since_revision": "7d9d71d732939d23ce076f46bf4f1b5a014426cf",
+          "validation": "synthetic native tests; biological acceptance pending"
+        },
+        "feature_call_ambient_fdr_per_library": {
+          "since_revision": "7d9d71d732939d23ce076f46bf4f1b5a014426cf",
+          "validation": "synthetic native tests; biological acceptance pending"
+        },
+        "atac_sidecar_output": {
+          "since_revision": "6e8385375942d59b25b90b3aa9db0a87b9fefc7a",
+          "parent_revision": "dd14f5ba2191edcf2f4d47c5c014f34b36817b60",
+          "parameter": "chromapAtacOutputFormat",
+          "value": "sidecar",
+          "requires": [
+            "chromapAtacSecondaryFragments"
+          ],
+          "forbids": [
+            "chromapAtacOutputFragments",
+            "chromapAtacSortBam",
+            "chromapAtacWriteIndex",
+            "chromapAtacEmitNoYBam",
+            "chromapAtacEmitYBam"
+          ],
+          "contract": "AEV1 sidecar only; no ATAC BAM, no fragment text rows; sidecar bytes equal the BAM dual mode's for the same input and options",
+          "inline_peak_mex": "unchanged; reads the sidecar",
+          "runner_option": "scripts/run_dogmaplex_lane.py --atac-output sidecar"
+        }
+      },
+      "tree": "a442741d135339f9726e30db98c6283f22c02305",
+      "build": {
+        "WITH_CHROMAP": 1,
+        "portable_release_asset_supported": false
+      },
+      "base_revision": "82ff2a30b72290cb7f68b55cd5c93239d95793d0",
+      "historical_revision": "52c1ec862dc43450649c9bd696521d2dc8f26cf1"
+    },
+    "chromap_suite": {
+      "path": "/data/Chromap-suite-atac-nobam-20260928",
+      "revision": "09b3164f87c30ceac537517f2250a46c923d9702",
+      "capabilities": {
+        "atac_permit_lease_boundaries": {
+          "since_revision": "7a6b89200c74a336accd068cc93325cc36b7418f",
+          "invariant": "ATAC permits are held only during mapping work",
+          "release_boundaries": [
+            "permit batch",
+            "logical mapping task grain",
+            "mapping task group",
+            "parallel-region safety drain"
+          ]
+        },
+        "incremental_raw_atac_spill_compaction": {
+          "since_revision": "84fd60432d93fbedfc5b382f10cb6650f8e74ab9",
+          "format": "ATACMS4",
+          "command": "chromap_atac_spill_materializer --compact-spill-output",
+          "contract": "adjacent ordinal runs compact before global barcode correction and deduplication",
+          "terminal_equivalence_test": "tests/test_atac_mergeable_spill_materializer.cc"
+        },
+        "atac_barcode_sampling": {
+          "default_exact_whitelist_observations": 20000000,
+          "all_inputs_value": 0,
+          "stop_rule": "end of current batch",
+          "parameter": "barcode-sample-limit",
+          "since_revision": "7265546d60b2d051f68678575083d9f141ac43ff"
+        },
+        "atac_sidecar_only_output": {
+          "since_revision": "09b3164f87c30ceac537517f2250a46c923d9702",
+          "parent_revision": "7265546d60b2d051f68678575083d9f141ac43ff",
+          "cli_flag": "--atac-sidecar-only",
+          "parameter": "MappingParameters::atac_sidecar_only",
+          "mapping_path": "paired-end fragment/BED path with AtacSpillRecord and the prefix-only spill schema",
+          "contract": "sidecar, .chroms.tsv and --summary byte-identical to --BAM --atac-fragments --atac-fragment-binary-output",
+          "test": "tests/run_atac_sidecar_only_smoke.sh (make test-atac-sidecar-only-smoke)"
+        }
+      },
+      "historical_revision": "f4a1ffe2d03a9e8a424b7d96fdb1a900e2e19063",
+      "tree": "7d2a5cb36547d61e1ea568ed0d43e63363e46026",
+      "base_revision": "84fd60432d93fbedfc5b382f10cb6650f8e74ab9",
+      "branch": "feat/atac-sidecar-without-bam"
+    },
+    "rapidmacs": {
+      "path": "/data/Chromap-suite-atac-nobam-20260928/third_party/rapidmacs",
+      "library": "librapidmacs",
+      "revision": "34df44818853a1beb59e98b0848813e38a4a8c51",
+      "integration_owner": "chromap_suite",
+      "consumers": [
+        "chromap_suite",
+        "star_suite.core.features.libchromap_contract"
+      ],
+      "tree": "2df0c24fc330bd635b3aa9d3dcd3c0520e2618aa"
+    }
+  },
+  "multiome_permit_composition": {
+    "owner": "star_suite",
+    "atac_engine": "chromap_suite",
+    "input_decomposition_dependency": "none",
+    "required_capabilities": [
+      "components.star_suite.capabilities.multiome_saturation_permit_controller",
+      "components.chromap_suite.capabilities.atac_permit_lease_boundaries"
+    ],
+    "contract": "docs/permit_controller_contract.md",
+    "bgzf_hierarchy": "disabled: STAR 1.9.4 rejects the hierarchy when ATAC is enabled; retain existing shared-pool policy"
+  },
+  "async_materialization_composition": {
+    "owner": "multiomics_suite",
+    "coordinator": "scripts/async_materialization_coordinator.py",
+    "runtime": "Python >=3.6, standard library only",
+    "atac_compactor_owner": "chromap_suite",
+    "peak_caller_owner": "rapidmacs",
+    "gex_finalizer_owner": "star_suite",
+    "required_capabilities": [
+      "components.chromap_suite.capabilities.incremental_raw_atac_spill_compaction"
+    ],
+    "claim_contract": "atomic directory creation",
+    "publication_contract": "fsync plus atomic rename"
+  },
+  "four_factor_protein_intake": {
+    "owner": "multiomics_suite",
+    "raw_quantification_owner": "star_suite",
+    "raw_command": "assignBarcodes --output-mode adt_mex",
+    "downstream_normalization": "clr in scripts/build_multiome_mudata.py",
+    "validator": "scripts/validate_star_adt_protein_mex.py"
+  },
+  "validation": {
+    "status": "small_tests_passed_full_reruns_pending",
+    "base_report": "docs/handoffs/UPDATE_STAR_SUITE_1_9_4_20260915.md",
+    "barcode_sampling_cases": 12,
+    "interface_tests_passed": 25,
+    "mergeable_spill_materializer": "passed",
+    "runbook": "docs/runbooks/RUNBOOK_ATAC_BARCODE_SAMPLING_20260916.md",
+    "star_cli_sampling_modes": 2,
+    "atac_sidecar_output": {
+      "chromap_synthetic_smoke": "17 cases passed (10 byte-identity, 7 rejections), 2026-09-28",
+      "contract_synthetic_check": "BAM dual vs sidecar: sidecar, chroms.tsv and summary byte-identical, 2026-09-28",
+      "lane1_validation": "pending: /data/e2e_bench_20260926/lane01/validate_nobam.sh (runs after the timed ARC job)",
+      "build_record": "provenance/dev/20260928_atac_nobam/build.json"
+    }
+  },
+  "composed_artifact": {
+    "WITH_CHROMAP": 1,
+    "build_recipe": "scripts/build_star_composition.py",
+    "star_version": "1.9.5",
+    "binary_sha256": "c392508ff35eb6b0b30a31c13bfb15f33bc00525e8de76f4e7bf3dfa4c421a4c",
+    "peak_mex_sha256": "59cad7ec45d15e8a18823fcf919c4817e0b67769dd442371e6de653a8dd8f320"
+  },
+  "dogmaplex_validation": {
+    "G0": "passed",
+    "G1_G5": "not_run",
+    "pair_map": "inferred; supplementary confirmation pending",
+    "evidence": "provenance/dev/20260926_dogmaplex/validation.json",
+    "regression_exact_mex": 19
+  }
+}

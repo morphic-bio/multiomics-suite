@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "command": "run",
+  "dialect": "native",
+  "parameters": {
+    "threads": 1,
+    "seed": 42
+  }
+}

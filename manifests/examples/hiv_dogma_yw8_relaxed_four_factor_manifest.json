@@ -1,0 +1,60 @@
+{
+  "manifest_version": "1",
+  "sample_id": "hiv_dogma_yw8_viremic",
+  "assay_profile": "dogma_relaxed_four_factor",
+  "cell_basis": "finalized_gex_cells",
+  "output_h5mu": "/tmp/hiv_dogma_gse239916/smoke/hiv_dogma_yw8_viremic_four_factor_smoke.h5mu",
+  "output_prefix": "/tmp/hiv_dogma_gse239916/smoke/hiv_dogma_yw8_viremic_four_factor_qc",
+  "filtered_barcodes": "/tmp/hiv_dogma_gse239916/smoke/cells.tsv",
+  "rna": {
+    "mex_dir": "/tmp/hiv_dogma_gse239916/mex/YW8_viremic_rna",
+    "source": "HIV DOGMA GSE239909 GSM7677229 YW8 scRNA"
+  },
+  "atac": {
+    "mex_dir": "/tmp/hiv_dogma_gse239916/mex/YW8_viremic_atac",
+    "source": "HIV DOGMA GSE239915 GSM7677378 YW8 scATAC peaks",
+    "metrics": "/tmp/hiv_dogma_gse239916/raw/GSM7677378_YW8_per_barcode_metrics.csv.gz",
+    "metrics_barcode_column": "gex_barcode"
+  },
+  "protein": {
+    "mex_dir": "/tmp/hiv_dogma_gse239916/mex/YW8_viremic_protein",
+    "feature_ref": "/tmp/hiv_dogma_gse239916/refs/YW8_viremic_protein_feature_ref.csv",
+    "source": "HIV DOGMA GSE239916 GSM7677229 YW8 scRNA ADT",
+    "normalization": "clr"
+  },
+  "identity": {
+    "modality": "state",
+    "mex_dir": "/tmp/hiv_dogma_gse239916/mex/YW8_viremic_state",
+    "feature_ref": "/tmp/hiv_dogma_gse239916/refs/YW8_viremic_state_feature_ref.csv",
+    "source": "Wei-et-al-2023 bc_ATAC_HIV.txt + bc_RNA_HIV.txt participant YW8",
+    "min_umis": 1
+  },
+  "qc": {
+    "identity_mod": "state",
+    "protein_marker": "CD4",
+    "rna_marker": "ENSG00000010610",
+    "no_png": true
+  },
+  "build_options": {
+    "cell_call_source": "GEO per_barcode_metrics is_cell intersect RNA/ATAC"
+  },
+  "expected_biology": {
+    "marker_pairs": [
+      ["ENSG00000010610", "CD4"],
+      ["ENSG00000167286", "CD3D"],
+      ["ENSG00000168685", "IL7R"]
+    ],
+    "expected_identity_protein_signals": [
+      {
+        "identity_feature": "HIV_DNA",
+        "protein_feature": "CD4",
+        "direction": "sparse_positive"
+      },
+      {
+        "identity_feature": "HIV_RNA",
+        "protein_feature": "CD4",
+        "direction": "sparse_positive"
+      }
+    ]
+  }
+}

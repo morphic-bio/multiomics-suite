@@ -1,0 +1,6 @@
+upstream: https://github.com/puzzlef/leiden-communities-openmp
+tag: (none; head of main after 1.0.0)
+commit: f741a40717a1b207d53289c5cdda36ce858477a7 (2025-04-08)
+vendored: 2026-09-26
+paths: inc LICENSE CITATION.bib README.md
+local changes: see MODIFICATIONS.md and gve_leiden_local.patch

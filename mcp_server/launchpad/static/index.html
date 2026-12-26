@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Multiomics Launchpad</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <h1>Multiomics Launchpad</h1>
+      <p class="tagline">One registry for native Multiomics, recipes, STAR, and Chromap entry points</p>
+    </header>
+
+    <nav class="launchpad-tabs" aria-label="Launchpad mode">
+      <button type="button" class="tab tab-active">Multiomics recipes</button>
+    </nav>
+
+    <main>
+      <div class="toolbar recipe-toolbar">
+        <label class="field-inline">
+          <span>Recipe</span>
+          <select x-model="workflowId" id="recipe-select"></select>
+        </label>
+        <label class="field-inline recipe-filter">
+          <input type="checkbox" id="component-toggle" checked>
+          <span title="Show lower-level imported STAR and Chromap component entries.">Include component tools</span>
+        </label>
+      </div>
+
+      <div class="recipe-meta-bar" id="recipe-meta"></div>
+
+      <div class="main-grid" id="main-grid" hidden>
+        <section class="panel form-panel">
+          <h2>Parameters</h2>
+          <div id="parameter-groups"></div>
+          <div class="actions">
+            <button type="button" class="btn secondary" id="validate-btn">Validate</button>
+            <button type="button" class="btn primary" id="render-btn">Generate command</button>
+            <button type="button" class="btn secondary" id="manifest-btn">Write dry-run manifest</button>
+          </div>
+        </section>
+
+        <aside class="panel help-panel">
+          <h2>Help</h2>
+          <div class="help-section">
+            <h3 id="help-title">Selected recipe</h3>
+            <p id="help-summary" class="help-desc"></p>
+          </div>
+          <div class="help-section" id="source-section">
+            <h3>Source</h3>
+            <p><code id="source-id"></code></p>
+            <p class="help-meta" id="source-repo"></p>
+          </div>
+        </aside>
+      </div>
+
+      <section class="panel output-panel" id="output-panel" hidden>
+        <h2>Output</h2>
+        <p class="err" id="http-error"></p>
+        <pre class="json-block" id="result-json"></pre>
+        <pre class="cmd-block" id="cmd-block"></pre>
+      </section>
+    </main>
+  </div>
+  <script src="./app.js"></script>
+</body>
+</html>

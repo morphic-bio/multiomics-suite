@@ -1,0 +1,29 @@
+upstream: https://github.com/CWTSLeiden/networkanalysis
+tag: 1.3.0
+commit: 8c79c51b80e906b30f0b7b03cc42b927ea7cbb41 (2023-08-19); the Java sources under src/main are the same at
+        022e8e060b46fd651dc4dc0ecef6087784dbe027 (head of master when read, 2026-10-13)
+licence: MIT (LICENSE in this directory, copied from the repository)
+vendored: 2026-10-13
+form: translated from Java to C++ (leiden_reference.hpp); no Java file is kept here
+translated (package nl.cwts.networkanalysis unless noted):
+  LeidenAlgorithm.improveClusteringOneIteration
+  FastLocalMovingAlgorithm.improveClusteringOneIteration
+  LocalMergingAlgorithm.findClustering
+  IterativeCPMClusteringAlgorithm.improveClustering
+  Network: createSubnetwork (through createSubnetworks), createReducedNetwork, getTotalNodeWeight,
+           getTotalEdgeWeightPerNode
+  Clustering: the singleton constructor, getNNodesPerCluster, getNodesPerCluster, removeEmptyClusters,
+              mergeClusters
+  nl.cwts.util.Arrays: generateRandomPermutation, permuteRandomly
+  nl.cwts.util.FastMath: fastExp
+not translated: the command-line programs, file input and output, the Louvain and other clustering algorithms,
+  the layout algorithms, the normalizations, sorting of clusters by size, removal of small clusters, the quality
+  function calcQuality (the suite computes modularity itself)
+differences from the Java code: arrays of more than 2^31 entries (LargeIntArray, LargeDoubleArray) are plain
+  vectors; the subnetworks of the refinement are built one at a time instead of all at once; the random numbers
+  come through an interface (RandomSource) with java.util.Random, written from the Java SE API specification, as
+  one implementation; fastLocalMoving takes a flag, off by default, that puts the empty cluster after the
+  neighbouring clusters among the candidates (used by --leiden-engine seurat5 only)
+check: with java.util.Random the translation returns the cluster of every vertex that release 1.3.0 of the Java
+  program (Maven Central nl.cwts:networkanalysis:1.3.0) returns, after each of ten iterations, on the unit-test
+  graphs (tests/unit/leiden_reference_fixtures.hpp)

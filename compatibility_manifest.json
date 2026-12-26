@@ -1,0 +1,409 @@
+{
+  "manifest_version": "3",
+  "multiomics_suite": {
+    "version": "1.2.0"
+  },
+  "components": {
+    "star_suite": {
+      "repository": "https://github.com/morphic-bio/STAR-suite",
+      "tag": "v1.15.0",
+      "commit": "c510d9745404ee24a4694a0ec3b99eebc5071316",
+      "tree": "ab46289fd3225a7cd87614b01caf8f38edcd5c6d",
+      "note": "Annotated splice junctions in every index it builds, a new estimate of the number of cells, fitted guide presence, further UMI rules and faster correction of large feature libraries. Built with TRANSCRIPTVB=no.",
+      "contract_version": 1,
+      "capabilities": {
+        "process_features_assignBarcodes_adt_mex": {
+          "since_revision": "f69bc74a45a261075c8f81b88b7300bf8a7685f6",
+          "command": "core/features/process_features/assignBarcodes",
+          "output_mode": "adt_mex",
+          "alias_flag": "--adt-mex",
+          "merge_commit_message": "Merge feature/process-features-adt-mex",
+          "output_contract": {
+            "mex_dir_files": [
+              "barcodes.tsv.gz",
+              "features.tsv.gz",
+              "matrix.mtx.gz"
+            ],
+            "provenance_files": [
+              "feature_reference.csv",
+              "protein_quant_summary.json",
+              "protein_quant_command.txt"
+            ],
+            "features_feature_type": "Antibody Capture",
+            "multiomics_intake_fields": {
+              "protein.mex_dir": "sample output directory with gz MEX",
+              "protein.feature_ref": "feature_reference.csv in that directory",
+              "protein.normalization": "clr (applied in Multiomics Suite, not STAR-suite)"
+            }
+          },
+          "star_suite_runbook": "docs/RUNBOOK_PROCESS_FEATURES_ADT_MEX.md"
+        },
+        "native_fastq_bgzf": {
+          "gex_parameter": "readFilesBgzfMode",
+          "feature_parameter": "crAssignBgzfMode",
+          "modes": [
+            "auto",
+            "off",
+            "range"
+          ],
+          "default": "auto",
+          "detection": "content-based, independently per input path",
+          "atac": "existing libchromap FASTQ reader; no STAR BGZF range claim"
+        },
+        "bgzf_hierarchy": {
+          "available": true,
+          "concurrent_atac_supported": false,
+          "default": 0
+        },
+        "nonflex_emptydrops_floors": {
+          "candidate_umi_min": 500,
+          "primary_umi_min": 1,
+          "since_release": "v1.9.2"
+        },
+        "feature_position_learning": {
+          "explicit_offsets_supported": true,
+          "bootstrap_reads": 100000,
+          "since_release": "v1.9.3"
+        },
+        "hash_demux_pair": {
+          "since_revision": "7d9d71d732939d23ce076f46bf4f1b5a014426cf"
+        },
+        "feature_call_ambient_fdr_per_library": {
+          "since_revision": "7d9d71d732939d23ce076f46bf4f1b5a014426cf"
+        },
+        "input_consumer_pairs": {
+          "parameter": "dynamicThreadInputPairs",
+          "default": 0,
+          "concurrent_atac_supported": true,
+          "allocation": "root chooses parent; queue pressure subassigns within its grant",
+          "contract_test": "tests/test_input_permit_pairs.cpp",
+          "available": false,
+          "note": "Omit dynamicThreadInputPairs with this STAR Suite revision."
+        }
+      },
+      "host_api_version": 1
+    },
+    "chromap_suite": {
+      "repository": "https://github.com/morphic-bio/Chromap-suite",
+      "tag": null,
+      "commit": "0cdd390a5dd992c9e307d4caaa8b8dbd4a02afe0",
+      "tree": "14d9969520db8da7f8c555d150526b35e1f78396",
+      "contract_version": 1,
+      "capabilities": {
+        "atac_permit_lease_boundaries": {
+          "since_revision": "7a6b89200c74a336accd068cc93325cc36b7418f",
+          "invariant": "ATAC permits are held only during mapping work",
+          "release_boundaries": [
+            "permit batch",
+            "logical mapping task grain",
+            "mapping task group",
+            "parallel-region safety drain"
+          ]
+        },
+        "incremental_raw_atac_spill_compaction": {
+          "since_revision": "84fd60432d93fbedfc5b382f10cb6650f8e74ab9",
+          "format": "ATACMS4",
+          "command": "chromap_atac_spill_materializer --compact-spill-output",
+          "contract": "adjacent ordinal runs compact before global barcode correction and deduplication",
+          "terminal_equivalence_test": "tests/test_atac_mergeable_spill_materializer.cc"
+        },
+        "atac_barcode_sampling": {
+          "default_exact_whitelist_observations": 20000000,
+          "all_inputs_value": 0,
+          "stop_rule": "end of current batch",
+          "parameter": "barcode-sample-limit",
+          "since_revision": "7265546d60b2d051f68678575083d9f141ac43ff"
+        },
+        "atac_sidecar_only_output": {
+          "since_revision": "09b3164f87c30ceac537517f2250a46c923d9702",
+          "parent_revision": "7265546d60b2d051f68678575083d9f141ac43ff",
+          "cli_flag": "--atac-sidecar-only",
+          "parameter": "MappingParameters::atac_sidecar_only",
+          "mapping_path": "paired-end fragment/BED path with AtacSpillRecord and the prefix-only spill schema",
+          "contract": "sidecar, .chroms.tsv and --summary byte-identical to --BAM --atac-fragments --atac-fragment-binary-output",
+          "test": "tests/run_atac_sidecar_only_smoke.sh (make test-atac-sidecar-only-smoke)"
+        },
+        "atac_lowmem_parallel_finalize": {
+          "since_revision": "f2f1b9f89a9185b6ed6ad294dd4a511b48c95a4e",
+          "parameter": "MappingParameters::low_mem_finalize_threads",
+          "library_default": 1,
+          "host_parameter": "chromapAtacLowMemFinalizeThreads",
+          "host_default": 0,
+          "semantics": "0 = num_threads, 1 = the serial merge; one task per reference",
+          "permits": "every merge task runs under a host permit (permit_acquire_hook/permit_release_hook)",
+          "contract": "sidecar, .chroms.tsv, BED/TagAlign, summary and in-memory peaks byte-identical to the serial merge",
+          "test": "make test-lowmem-parallel-finalize"
+        }
+      },
+      "note": "Commit on the master branch after v1.2.1; it embeds RapidMACS v1.3.1."
+    },
+    "rapidmacs": {
+      "repository": "https://github.com/morphic-bio/rapidmacs",
+      "tag": "v1.3.1",
+      "commit": "2ff92b6cf3044925073179675167afe279e0c60e",
+      "tree": "5ba45446f5be47f90a72b87a4f7b0cbb04d316da",
+      "contract_version": 1,
+      "provided_by": "chromap_suite:third_party/rapidmacs"
+    }
+  },
+  "analysis_components": {
+    "rapidglm": {
+      "repository": "https://github.com/morphic-bio/rapidglm",
+      "tag": "v1.9.3",
+      "commit": "b43708fe618ddf7afc501e51cf600d4678059acd",
+      "tree": "bee4428ca96333e77ff4279a079cb8c2a026f82e",
+      "contract_version": 2,
+      "linkage": "header-only with optional compiled CUDA backend",
+      "cmake_target": "rapidglm",
+      "contract": "docs/contracts/RAPIDGLM_CONTRACT_20260927.md",
+      "status": "released"
+    },
+    "xgboost": {
+      "repository": "https://github.com/dmlc/xgboost",
+      "tag": "v1.7.6",
+      "commit": "36eb41c960483c8b52b44082663c99e6a0de440a",
+      "tree": "a94cbc69a74d3e8c26dac6b375b46d108a6e154d",
+      "contract_version": 1,
+      "version": "1.7.6",
+      "dmlc_core_revision": "81db539486ce6525b31b971545edffee2754aced",
+      "cmake_target": "xgboost",
+      "linkage": "static, CPU-only",
+      "license": "Apache-2.0; bundled rabit BSD-3-Clause",
+      "contract": "docs/contracts/NATIVE_GEX_DOUBLETS_20260927.md",
+      "status": "independent_method_bounded_validation_recorded",
+      "submodules": {
+        "dmlc-core": {
+          "repository": "https://github.com/dmlc/dmlc-core",
+          "commit": "81db539486ce6525b31b971545edffee2754aced",
+          "tree": "5b40b93271a963e8319cd96d479fa80028b827e6"
+        }
+      }
+    }
+  },
+  "analysis": {
+    "library": "libmsanalysis",
+    "version": "0.1.0",
+    "build_sources": [
+      "analysis/CMakeLists.txt",
+      "analysis/cmake",
+      "analysis/cli",
+      "analysis/include",
+      "analysis/src",
+      "analysis/third_party",
+      "analysis/data"
+    ],
+    "vendored": {
+      "tree": "222944ebf69b5473abdcf6edc2f7a7a67f3547c8",
+      "directory": "analysis/third_party",
+      "record": "analysis/THIRD_PARTY_LICENSES.md"
+    },
+    "data": {
+      "tree": "f799297f987c0557db8b8c0d6bfbe82104dba9f8",
+      "directory": "analysis/data",
+      "embedding": "compiled-in",
+      "runtime_prefix": "embedded:analysis/data",
+      "files": {
+        "dialects/mappings-v1.json": "80780144c9cdeec60fab5eb0e15e54e8e61738c00fa2792022362a5b1dde4bfa",
+        "gene_sets/README.md": "4ce16d6beaba1645a980c2d39ebde8e6d5258663671621f9d6b87c0a93823d25",
+        "gene_sets/cell_cycle_human_seurat_2019.gmt": "5aace9534973ba9e07d105f2e909fc7e0a7a7bee3e33b330c3c92ae85cdec971",
+        "motifs/JASPAR2026_CORE_vertebrates_non-redundant.jaspar": "4005b5449ba07d9b58495f51143186e7e3959efd0ad670770fbddf57bf941e8f",
+        "motifs/JASPAR2026_CORE_vertebrates_untrimmed.jaspar": "cb31c69008215438ee3fe7cb0c784f310138c4671a25837a6a605fafe3507c27",
+        "motifs/JASPAR2026_untrimmed_swaps.json": "9483afa76ab1f245191a2fa513d78a0638fe788fc6c2a27d751259e11222b74d",
+        "motifs/JASPAR_HIC2_MA0738.1.jaspar": "b09906b49282792edb052dd9d0169e9e1819fe04eafd049b6ff402d1ff1cf062",
+        "motifs/README.md": "81ba0bc46edfce6fae9d5f1159810dea7d1ba43e1ead2bc888e334e0cc7f35db",
+        "report/plotly-3.7.0.min.js": "8ef4c6ab1369f0019611cbcd2d5b8aafef23e5d19ef58c39d4b4249831fe2180",
+        "report/template.html": "c629f942c6f33027ca96431058c4536d65ee5c0410de5f45f4eb6a19d68ca2b1"
+      }
+    },
+    "motif_collections": {
+      "default": "jaspar2026-untrimmed",
+      "jaspar2026": {
+        "file": "motifs/JASPAR2026_CORE_vertebrates_non-redundant.jaspar",
+        "sha256": "4005b5449ba07d9b58495f51143186e7e3959efd0ad670770fbddf57bf941e8f"
+      },
+      "jaspar2026-untrimmed": {
+        "file": "motifs/JASPAR2026_CORE_vertebrates_untrimmed.jaspar",
+        "sha256": "cb31c69008215438ee3fe7cb0c784f310138c4671a25837a6a605fafe3507c27",
+        "swap_audit": "motifs/JASPAR2026_untrimmed_swaps.json"
+      }
+    }
+  },
+  "integration": {
+    "atac_contract_version": 1,
+    "atac_parameters": 59,
+    "capabilities": {
+      "multiome_saturation_permit_controller": {
+        "since_revision": "c1c9c52de7a5edd6796dbd600ffd15f544f5a799",
+        "controller_mode": 2,
+        "policy": "saturation-first, remaining-work ETA only when capacity-limited",
+        "floor_semantics": "borrowable reservations",
+        "domains": [
+          "MAP",
+          "FEATURE",
+          "ATAC"
+        ],
+        "completion_semantics": "explicit durable domain completion; transient idle intervals do not complete a domain",
+        "work_estimate_parameters": [
+          "dynamicThreadMapWorkEstimate",
+          "dynamicThreadFeatureWorkEstimate",
+          "dynamicThreadAtacWorkEstimate"
+        ],
+        "contract_test": "tests/test_thread_control_permit_instrumentation.cpp"
+      },
+      "atac_barcode_sampling": {
+        "default_exact_whitelist_observations": 20000000,
+        "all_inputs_value": 0,
+        "stop_rule": "end of current batch",
+        "parameter": "chromapAtacBarcodeSampleLimit",
+        "since_revision": "52c1ec862dc43450649c9bd696521d2dc8f26cf1"
+      },
+      "atac_sidecar_output": {
+        "since_revision": "6e8385375942d59b25b90b3aa9db0a87b9fefc7a",
+        "parent_revision": "dd14f5ba2191edcf2f4d47c5c014f34b36817b60",
+        "parameter": "chromapAtacOutputFormat",
+        "value": "sidecar",
+        "requires": [
+          "chromapAtacSecondaryFragments"
+        ],
+        "forbids": [
+          "chromapAtacOutputFragments",
+          "chromapAtacSortBam",
+          "chromapAtacWriteIndex",
+          "chromapAtacEmitNoYBam",
+          "chromapAtacEmitYBam"
+        ],
+        "contract": "AEV1 sidecar only; no ATAC BAM, no fragment text rows; sidecar bytes equal the BAM dual mode's for the same input and options",
+        "inline_peak_mex": "unchanged; reads the sidecar",
+        "runner_option": "scripts/run_dogmaplex_lane.py --atac-output sidecar"
+      }
+    }
+  },
+  "htslib": {
+    "version": "1.23",
+    "linkage": "static",
+    "tarball_url": "https://github.com/samtools/htslib/releases/download/1.23/htslib-1.23.tar.bz2",
+    "tarball_sha256": "63927199ef9cea03096345b95d96cb600ae10385248b2ef670b0496c2ab7e4cd"
+  },
+  "native_dependencies": {
+    "hdf5": {
+      "version": "1.10.7",
+      "linkage": "static",
+      "tarball_url": "https://support.hdfgroup.org/archive/support/ftp/HDF5/releases/hdf5-1.10/hdf5-1.10.7/src/hdf5-1.10.7.tar.gz",
+      "tarball_sha256": "7a1a0a54371275ce2dfc5cd093775bb025c365846512961e7e5ceaecb437ef15",
+      "note": "the HDF5 release behind all analysis-layer evidence (Ubuntu 22.04 libhdf5-103-1 1.10.7)"
+    },
+    "openblas": {
+      "version": "0.3.20+ds-1",
+      "variant": "pthread",
+      "linkage": "static",
+      "package": "libopenblas-pthread-dev",
+      "package_url": "http://archive.ubuntu.com/ubuntu/pool/universe/o/openblas/libopenblas-pthread-dev_0.3.20+ds-1_amd64.deb",
+      "package_sha256": "47d50a58626f9e2fe2936dd5d1035ccd6d409bf7e2583e3e91c07cf9cd76019e",
+      "archive": "usr/lib/x86_64-linux-gnu/openblas-pthread/libopenblasp-r0.3.20.a",
+      "note": "the OpenBLAS build RapidGLM was validated with (Ubuntu 22.04)"
+    },
+    "lapacke": {
+      "version": "3.10.0-2ubuntu1",
+      "linkage": "static",
+      "package": "liblapacke-dev",
+      "package_url": "http://archive.ubuntu.com/ubuntu/pool/main/l/lapack/liblapacke-dev_3.10.0-2ubuntu1_amd64.deb",
+      "package_sha256": "728598f981ceabf0a867d46c5508d830bd235f0581d53b048e246be6409a8b70",
+      "archive": "usr/lib/x86_64-linux-gnu/liblapacke.a",
+      "headers": "usr/include"
+    },
+    "fortran_runtime": {
+      "linkage": "static",
+      "libraries": [
+        "libgfortran.a"
+      ],
+      "quadmath_stub": "native/src/quadmath_stub.c",
+      "source": "the pinned GCC 12 toolchain (libgfortran-12-dev)"
+    }
+  },
+  "toolchain": {
+    "compiler_version": "g++ (Ubuntu 12.3.0-1ubuntu1~22.04.3) 12.3.0",
+    "container_image_digest": "sha256:602e42f157e1fb8a505b35ae84d264cfe6bae42ec193018682f7c68a04dd636d",
+    "c_compiler_version": "gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0",
+    "boost_version": "1_74"
+  },
+  "build_flags": {
+    "optimization": "-O3",
+    "cxx_standard": {
+      "integration": "c++11",
+      "chromap_suite": "c++11",
+      "rapidmacs": "c++11",
+      "analysis": "c++17",
+      "run": "c++17",
+      "star_suite": "component-defined",
+      "xgboost": "component-defined",
+      "dmlc_core": "component-defined"
+    },
+    "chromap_simd": "-msse4.1",
+    "openmp": true,
+    "date_time_macros": "error",
+    "source_date_epoch_policy": "fixed-zero",
+    "prefix_map_policy": "component-relative-v1",
+    "htslib_configure": [
+      "--disable-libcurl",
+      "--disable-s3",
+      "--disable-gcs",
+      "--disable-plugins"
+    ],
+    "htslib_header_policy": "single-vendored-with-legacy-layout-alias",
+    "htslib_config_vars_policy": "component-relative-v1",
+    "analysis_build_type": "Release",
+    "hdf5_configure": [
+      "--disable-shared",
+      "--enable-static",
+      "--disable-fortran",
+      "--disable-cxx",
+      "--disable-hl",
+      "--disable-java",
+      "--disable-tests",
+      "--disable-tools",
+      "--disable-embedded-libinfo",
+      "--enable-build-mode=production",
+      "--enable-threadsafe",
+      "--with-default-api-version=v18",
+      "--enable-deprecated-symbols",
+      "--with-zlib=yes",
+      "--without-szlib",
+      "--disable-ros3-vfd",
+      "--disable-direct-vfd",
+      "--disable-mirror-vfd",
+      "--disable-parallel"
+    ]
+  },
+  "multiome_permit_composition": {
+    "owner": "multiomics_suite",
+    "atac_engine": "chromap_suite",
+    "input_decomposition_dependency": "none",
+    "required_capabilities": [
+      "integration.capabilities.multiome_saturation_permit_controller",
+      "components.chromap_suite.capabilities.atac_permit_lease_boundaries"
+    ],
+    "contract": "docs/permit_controller_contract.md",
+    "bgzf_hierarchy": "disabled with ATAC; STAR retains ownership of the hierarchy",
+    "allocator_owner": "star_suite"
+  },
+  "async_materialization_composition": {
+    "owner": "multiomics_suite",
+    "coordinator": "scripts/async_materialization_coordinator.py",
+    "runtime": "Python >=3.6, standard library only",
+    "atac_compactor_owner": "chromap_suite",
+    "peak_caller_owner": "rapidmacs",
+    "gex_finalizer_owner": "star_suite",
+    "required_capabilities": [
+      "components.chromap_suite.capabilities.incremental_raw_atac_spill_compaction"
+    ],
+    "claim_contract": "atomic directory creation",
+    "publication_contract": "fsync plus atomic rename"
+  },
+  "four_factor_protein_intake": {
+    "owner": "multiomics_suite",
+    "raw_quantification_owner": "star_suite",
+    "raw_command": "assignBarcodes --output-mode adt_mex",
+    "downstream_normalization": "clr in scripts/build_multiome_mudata.py",
+    "validator": "scripts/validate_star_adt_protein_mex.py"
+  }
+}

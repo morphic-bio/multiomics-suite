@@ -1,0 +1,12 @@
+# Expected-value list for fixture catatac_trimodal_100k.
+# "<path><TAB>json-value:<field>=<A>-><B><TAB>accepted:<id>"; the method is defined in
+# scripts/compare_composition_outputs.py (--expected-value).
+#
+# Author-accepted 2026-09-30 (accepted:GM1-20260930-chromap-1.2.0-serial-merge-permit-catatac),
+# tied to the Chromap Suite v1.2.0 pin (843f3dd). Chromap Suite 1.2.0 runs its low-memory merge
+# under a host permit; this fixture writes an ATAC BAM, which keeps the serial merge, and the
+# serial merge holds one permit for its whole duration. The ATAC permit acquire count that the
+# smoke's verifier copies into trimodal_verify.json therefore moves from 400 to 401. Only this
+# field of this file is covered; permit counts elsewhere are compared as before. Record:
+# tests/reference/accepted_differences.tsv.
+trimodal_verify.json	json-value:atac_permit_acquire_calls=400->401	accepted:GM1-20260930-chromap-1.2.0-serial-merge-permit-catatac

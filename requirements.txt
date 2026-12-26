@@ -1,0 +1,17 @@
+anndata
+fastmcp
+h5py
+kaleido
+mudata
+numpy
+openpyxl
+pandas
+plotly
+playwright
+pydantic
+pyyaml
+scanpy
+scipy
+starlette
+statsmodels
+uvicorn

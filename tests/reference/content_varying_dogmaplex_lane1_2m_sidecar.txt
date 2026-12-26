@@ -1,0 +1,18 @@
+# Content-varying list for fixture dogmaplex_lane1_2m_sidecar (G0, 2026-09-28).
+# These files vary in CONTENT, not only in order, between runs of the reference
+# binary (c392508f). They are findings about the reference, kept apart from the
+# order-only list. The gates compare them with the named field removed and the
+# rows in any order; every other field must match. "<path><TAB><method>".
+#
+# feature_sequences.txt: the "Match Position" field of a mismatched sequence is
+# the position of one example read, and which read it is depends on thread
+# scheduling (run1 vs run2: 8 of 5,624 ADT rows and 2 of 717 HTO rows); rows with
+# equal counts also change order.
+cr_assign/Antibody_Capture/adt_dp01/adt/feature_sequences.txt	feature-sequences
+cr_assign/Multiplexing_Capture/hto_dp01/hto/feature_sequences.txt	feature-sequences
+# EmptyDrops cell_index: an index into an internal barcode order that varies run
+# to run. It was equal in run1 vs run2 here, but differed for 2 of 6 rows (and
+# nothing else did) between runs of the same binary in the accepted 28 Sep lane-1
+# validation (e2e_bench_20260926/lane01/validation/nobam_20260928T134329Z,
+# new_bam vs new_sidecar).
+cr_assign/CellTag/celltag_dp01/ct/EmptyDrops/emptydrops_results.tsv	drop-columns:cell_index

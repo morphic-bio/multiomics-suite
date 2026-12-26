@@ -1,0 +1,67 @@
+{
+  "reference": "R capture_doublets.R and unchanged multiassay_reference.R filter_cells expression",
+  "versions": {
+    "Seurat": {
+      "version": "5.3.0",
+      "license": "MIT + file LICENSE"
+    },
+    "SeuratObject": {
+      "version": "5.2.0",
+      "license": "MIT + file LICENSE"
+    },
+    "DoubletFinder": {
+      "version": "2.0.6",
+      "license": "CC0"
+    },
+    "Signac": {
+      "version": "1.15.0",
+      "license": "MIT + file LICENSE"
+    }
+  },
+  "threads": 1,
+  "seed": 1,
+  "cases": {
+    "multi": {
+      "files_sha256": {
+        "multi_calls.tsv": "fe3cc95efd8cdef70332c14abb3036583ec494c8c3fbd5eaecb9b182ab6cd919",
+        "multi_kept.txt": "84fc99f23ce86dd77ee941df123f2c40d0c260c07db306815f2f5f5a80f44a1d",
+        "multi_doublets.json": "6b3d9f4cbcff7f1a68693036f3e25b165abadcc070b237b78e9bc8f610849436",
+        "multi_limits.json": "efa976e7a86853bd3d51a25cb4e22fa5fcc4bd42dbd785257b33295922a49b70"
+      },
+      "input_files_sha256": {
+        "genes.gtf": "6dbf1c9aa51751dd05a69abe3978e652b77ef2ecbdda9f161a6030b8271b964c",
+        "counts.mtx": "baf6c1bc0cf457a128f31000a83b0292b3e24e196619e994fa4de579e7927e76",
+        "input.h5ad": "02aa5eb5b00e9b52591d507d1118a1fe11989b081606541c8597f41b4ed410af",
+        "cell_metadata.tsv": "f9d56ac2a9d69693a987a0431ee7a6990fd715181825ef0df6d1c49a25e0ac74",
+        "config.json": "db3e7681c0f8bc6f8de9e52981f2c65b5a4338e42adc7ef7b54c99c0a713ca06",
+        "genes.tsv": "c8ac16f64305e6139f46e75ad7d4320f70a4481e732d2934152c62821e5ccfc8"
+      },
+      "cells": 1200,
+      "features": 500
+    },
+    "small": {
+      "files_sha256": {
+        "small_calls.tsv": "28c807285bfa7f8be88677a07010591871abd4bd1132291eed7369a072abe57b",
+        "small_kept.txt": "4fa638e0b7a43b4bbfda5f4b3a34d039574b03fa2dae43b629d21e5aa152fddc",
+        "small_doublets.json": "b44ca1b7fdcdb156c7ee357cfc7b57963f1cd9dd34e1df1783eb341d2cdd26d8",
+        "small_limits.json": "aaa4bf28e94bc5e7b175e8a9037f9b90d70c533419589bdb610935e04fccf285"
+      },
+      "input_files_sha256": {
+        "genes.gtf": "6dbf1c9aa51751dd05a69abe3978e652b77ef2ecbdda9f161a6030b8271b964c",
+        "counts.mtx": "7007cb2ed24dd6f064094f28b38a3af4258383035821acb43743e560bae150f7",
+        "input.h5ad": "b3d239f7473e91cf57577fc3d03acd43619aeab9f28ceaa775c095e6f5ed3d13",
+        "cell_metadata.tsv": "c9002901c70b12d23eb83f24af8f15cfdf17b94d7d562c361c353b56a4e07177",
+        "config.json": "1c32171b1aa2e7fe733e831abbd79c9619379c99ff30d82e8ebce9dd1a6fabb6",
+        "genes.tsv": "c8ac16f64305e6139f46e75ad7d4320f70a4481e732d2934152c62821e5ccfc8"
+      },
+      "cells": 400,
+      "features": 500
+    }
+  },
+  "chain_sha256": {
+    "capture_doublets.R": "cabcb22ae985b1eeb25d0a21d49ba65cc9ee5b9f87178be96b9bbb0b0a766944",
+    "doubletfinder.R": "2877dcc3c329f014bb7877bef4428abab1c04433f3ede9f7baf4f3ec2e6bd062",
+    "doublet_method.R": "75dbffb24f4590b65dbf74b3ac312081ecc0f8688b6f7e3f41b1748b26bb30af",
+    "multiassay_reference.R": "16a5491a1bc8395333eca5bc0b0f876cd6a437a8ff681e32254404285470f1d2"
+  }
+}

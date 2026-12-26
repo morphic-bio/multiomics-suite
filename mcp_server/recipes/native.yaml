@@ -1,0 +1,1851 @@
+registry_version: 1
+recipes:
+  - id: catatac-trimodal-e2e-smoke
+    title: CAT-ATAC trimodal downsample E2E
+    purpose: Run the CAT-ATAC RNA + ATAC + guide downsample smoke with optional Signac-profile peak MEX.
+    kind: multiomics_recipe
+    entry_script: recipes/run_catatac_trimodal_downsample_smoke.sh
+    runtime_class: smoke
+    benchmark_policy: serial_required
+    default_visible: true
+    command_template:
+      - "{entry_script}"
+    parameter_groups:
+      - name: execution
+        title: Execution
+        parameters: [dry_run, dataset_root, star_suite_dir, output_root, run_id]
+      - name: binaries
+        title: Binaries
+        parameters: [star_bin, atac_peak_mex_bin]
+      - name: inputs
+        title: Inputs
+        parameters: [gex_r1, gex_r2, atac_r1, atac_r2, atac_r3, guide_dir, feature_ref, guide_library_id]
+      - name: references
+        title: References
+        parameters: [genome_dir, gex_whitelist, atac_whitelist, atac2gex, chromap_fasta, chromap_index]
+      - name: resources
+        title: Resources
+        parameters: [threads, max_reads, macs3_qvalue, skip_signac_profile]
+      - name: input_decoding
+        title: Input decoding
+        parameters: [read_files_bgzf_mode, feature_bgzf_mode, bgzf_reader_threads, read_files_command]
+    parameters:
+      - name: read_files_bgzf_mode
+        cli_flag: --read-files-bgzf-mode
+        type: enum
+        choices: [auto, "off", range]
+        default: auto
+        description: Content-based GEX BGZF detection; range requires native BGZF input.
+      - name: feature_bgzf_mode
+        cli_flag: --feature-bgzf-mode
+        type: enum
+        choices: [auto, "off", range]
+        default: auto
+        description: Independent feature FASTQ BGZF detection; table libraries are unchanged.
+      - name: bgzf_reader_threads
+        cli_flag: --bgzf-reader-threads
+        type: int
+        default: 0
+        min_value: 0
+        description: GEX/PF inflater pool sizing; 0 derives from the STAR thread budget.
+      - name: read_files_command
+        cli_flag: --read-files-command
+        type: string
+        required: false
+        description: Optional GEX decompressor argv, such as rapidgzip -d -c -P 4.
+      - name: dry_run
+        cli_flag: --dry-run
+        type: bool
+        default: true
+        description: Print resolved commands without running.
+      - name: dataset_root
+        cli_flag: --dataset-root
+        type: directory
+        required: false
+        path_must_exist: true
+        description: Optional generated CAT-ATAC fixture root with fastq/ and contracts/ subdirectories.
+      - name: star_suite_dir
+        cli_flag: --star-suite-dir
+        type: directory
+        default: ""
+        description: STAR-suite checkout.
+      - name: star_bin
+        cli_flag: --star-bin
+        type: file
+        required: false
+        path_must_exist: true
+        advanced: true
+        description: Optional multiomics executable override.
+      - name: atac_peak_mex_bin
+        cli_flag: --atac-peak-mex-bin
+        type: file
+        required: false
+        path_must_exist: true
+        advanced: true
+        description: Optional multiomics executable for the atac-peak-mex subcommand.
+      - name: output_root
+        cli_flag: --output-root
+        type: directory
+        default: /data/catatac_gse288996/full_bench
+        is_output_root: true
+        description: Output root outside this repo.
+      - name: run_id
+        cli_flag: --run-id
+        type: string
+        default: launchpad_catatac_trimodal_smoke
+        description: Output directory name under output-root.
+      - name: threads
+        cli_flag: --threads
+        type: int
+        default: 8
+        min_value: 1
+        description: STAR/Chromap/helper threads.
+      - name: max_reads
+        cli_flag: --max-reads
+        type: int
+        default: 100000
+        min_value: 1
+        description: Downsample read count.
+      - name: macs3_qvalue
+        cli_flag: --macs3-qvalue
+        type: float
+        required: false
+        min_value: 0
+        max_value: 1
+        description: Optional inline FRAG q-value threshold.
+      - name: skip_signac_profile
+        cli_flag: --skip-signac-profile
+        type: bool
+        default: true
+        description: Skip standalone Signac/MACS BED-profile pass for planning/smoke rendering.
+      - name: genome_dir
+        cli_flag: --genome-dir
+        type: directory
+        required: false
+        path_must_exist: true
+        description: STAR genome directory override.
+      - name: gex_r1
+        cli_flag: --gex-r1
+        type: file
+        required: false
+        path_must_exist: true
+        advanced: true
+        description: Exact GEX read 1 FASTQ override.
+      - name: gex_r2
+        cli_flag: --gex-r2
+        type: file
+        required: false
+        path_must_exist: true
+        advanced: true
+        description: Exact GEX read 2 FASTQ override.
+      - name: atac_r1
+        cli_flag: --atac-r1
+        type: file
+        required: false
+        path_must_exist: true
+        advanced: true
+        description: Exact ATAC read 1 FASTQ override.
+      - name: atac_r2
+        cli_flag: --atac-r2
+        type: file
+        required: false
+        path_must_exist: true
+        advanced: true
+        description: Exact ATAC barcode/read 2 FASTQ override.
+      - name: atac_r3
+        cli_flag: --atac-r3
+        type: file
+        required: false
+        path_must_exist: true
+        advanced: true
+        description: Exact ATAC read 3 FASTQ override.
+      - name: guide_dir
+        cli_flag: --guide-dir
+        type: directory
+        required: false
+        path_must_exist: true
+        advanced: true
+        description: Guide FASTQ directory override.
+      - name: feature_ref
+        cli_flag: --feature-ref
+        type: file
+        required: false
+        path_must_exist: true
+        advanced: true
+        description: CRISPR guide capture feature reference CSV.
+      - name: gex_whitelist
+        cli_flag: --gex-whitelist
+        type: file
+        required: false
+        path_must_exist: true
+        advanced: true
+        description: GEX barcode whitelist.
+      - name: atac_whitelist
+        cli_flag: --atac-whitelist
+        type: file
+        required: false
+        path_must_exist: true
+        advanced: true
+        description: ATAC barcode whitelist.
+      - name: atac2gex
+        cli_flag: --atac2gex
+        type: file
+        required: false
+        path_must_exist: true
+        advanced: true
+        description: ATAC-to-GEX barcode translation table.
+      - name: chromap_fasta
+        cli_flag: --chromap-fasta
+        type: file
+        required: false
+        path_must_exist: true
+        description: Chromap reference FASTA.
+      - name: chromap_index
+        cli_flag: --chromap-index
+        type: file
+        required: false
+        path_must_exist: true
+        description: Chromap index.
+      - name: guide_library_id
+        cli_flag: --guide-library-id
+        type: string
+        required: false
+        advanced: true
+        description: Guide library id expected by STAR-suite verification.
+    outputs:
+      - name: star_run
+        artifact_type: directory
+        path_template: "{output_root}/{run_id}/star_run"
+        description: STAR Suite trimodal smoke output directory.
+
+  - id: dogma-hiv-four-arm-e2e-smoke
+    title: DOGMA-HIV four-arm downsample E2E
+    purpose: Run the DOGMA-HIV RNA + ATAC + ADT + HIV-state downsample smoke.
+    kind: multiomics_recipe
+    entry_script: recipes/run_hiv_dogma_four_arm_downsample_smoke.sh
+    runtime_class: smoke
+    benchmark_policy: serial_required
+    default_visible: true
+    command_template:
+      - "{entry_script}"
+    parameter_groups:
+      - name: execution
+        title: Execution
+        parameters: [dry_run, star_suite_dir, full_root, downsample_root, output_root, run_id]
+      - name: resources
+        title: Resources
+        parameters: [threads, max_reads, macs3_qvalue, skip_signac_profile]
+      - name: input_decoding
+        title: Input decoding
+        parameters: [read_files_bgzf_mode, feature_bgzf_mode, bgzf_reader_threads, read_files_command]
+    parameters:
+      - name: read_files_bgzf_mode
+        cli_flag: --read-files-bgzf-mode
+        type: enum
+        choices: [auto, "off", range]
+        default: auto
+        description: Content-based GEX BGZF detection; range requires native BGZF input.
+      - name: feature_bgzf_mode
+        cli_flag: --feature-bgzf-mode
+        type: enum
+        choices: [auto, "off", range]
+        default: auto
+        description: Independent feature FASTQ BGZF detection; table libraries are unchanged.
+      - name: bgzf_reader_threads
+        cli_flag: --bgzf-reader-threads
+        type: int
+        default: 0
+        min_value: 0
+        description: GEX/PF inflater pool sizing; 0 derives from the STAR thread budget.
+      - name: read_files_command
+        cli_flag: --read-files-command
+        type: string
+        required: false
+        description: Optional GEX decompressor argv, such as rapidgzip -d -c -P 4.
+      - name: dry_run
+        cli_flag: --dry-run
+        type: bool
+        default: true
+        description: Print resolved commands without running.
+      - name: star_suite_dir
+        cli_flag: --star-suite-dir
+        type: directory
+        default: ""
+        description: STAR-suite checkout.
+      - name: full_root
+        cli_flag: --full-root
+        type: directory
+        default: /data/hiv_dogma_gse239916/star_four_arm_full
+        description: Full DOGMA local STAR input root.
+      - name: downsample_root
+        cli_flag: --downsample-root
+        type: directory
+        default: /data/hiv_dogma_gse239916/star_four_arm_downsample_inputs_100k
+        description: Compact matched FASTQ fixture root.
+      - name: output_root
+        cli_flag: --output-root
+        type: directory
+        default: /data/hiv_dogma_gse239916
+        is_output_root: true
+        description: Output root outside this repo.
+      - name: run_id
+        cli_flag: --run-id
+        type: string
+        default: launchpad_dogma_hiv_four_arm_smoke
+        description: Output directory name under output-root.
+      - name: threads
+        cli_flag: --threads
+        type: int
+        default: 8
+        min_value: 1
+        description: STAR/Chromap/helper threads.
+      - name: max_reads
+        cli_flag: --max-reads
+        type: int
+        default: 100000
+        min_value: 1
+        description: First-N read count for every FASTQ.
+      - name: macs3_qvalue
+        cli_flag: --macs3-qvalue
+        type: float
+        required: false
+        min_value: 0
+        max_value: 1
+        description: Optional inline FRAG q-value threshold.
+      - name: skip_signac_profile
+        cli_flag: --skip-signac-profile
+        type: bool
+        default: true
+        description: Skip standalone Signac/MACS BED-profile pass for planning/smoke rendering.
+    outputs:
+      - name: star_run
+        artifact_type: directory
+        path_template: "{output_root}/{run_id}"
+        description: STAR Suite four-arm smoke output root.
+
+  - id: dogma-hiv-star-four-arm-gene-benchmark
+    title: DOGMA-HIV full STAR four-arm Gene benchmark
+    purpose: Run the full DOGMA-HIV YW8 RNA + ATAC + ADT + HIV-state STAR-suite benchmark, emitting both Gene and GeneFull RNA count surfaces.
+    kind: multiomics_benchmark
+    entry_script: recipes/run_hiv_dogma_star_four_arm_gene_benchmark.sh
+    runtime_class: benchmark
+    benchmark_policy: serial_required
+    default_visible: true
+    command_template:
+      - "{entry_script}"
+    parameter_groups:
+      - name: execution
+        title: Execution
+        parameters: [dry_run, star_bin, source_fastq, output_root, run_id, force, skip_active_check]
+      - name: resources
+        title: Resources
+        parameters: [threads, macs3_qvalue]
+      - name: references
+        title: References
+        parameters: [genome_dir, gex_whitelist, atac_whitelist, atac2gex, chromap_fasta, chromap_index, dogma_refs, hiv_state_counts]
+      - name: input_decoding
+        title: Input decoding
+        parameters: [read_files_bgzf_mode, feature_bgzf_mode, bgzf_reader_threads, read_files_command, atac_barcode_sample_limit]
+    parameters:
+      - name: atac_barcode_sample_limit
+        cli_flag: --atac-barcode-sample-limit
+        type: int
+        default: 20000000
+        min_value: 0
+        description: Exact whitelist observations for ATAC barcode learning; 0 scans all input.
+      - name: read_files_bgzf_mode
+        cli_flag: --read-files-bgzf-mode
+        type: enum
+        choices: [auto, "off", range]
+        default: auto
+        description: Content-based GEX BGZF detection; range requires native BGZF input.
+      - name: feature_bgzf_mode
+        cli_flag: --feature-bgzf-mode
+        type: enum
+        choices: [auto, "off", range]
+        default: auto
+        description: Independent feature FASTQ BGZF detection; table libraries are unchanged.
+      - name: bgzf_reader_threads
+        cli_flag: --bgzf-reader-threads
+        type: int
+        default: 0
+        min_value: 0
+        description: GEX/PF inflater pool sizing; 0 derives from the STAR thread budget.
+      - name: read_files_command
+        cli_flag: --read-files-command
+        type: string
+        required: false
+        description: Optional GEX decompressor argv, such as rapidgzip -d -c -P 4.
+      - name: dry_run
+        cli_flag: --dry-run
+        type: bool
+        default: true
+        description: Print manifests/config and rendered STAR command without running.
+      - name: star_bin
+        cli_flag: --star-bin
+        type: file
+        default: ""
+        path_must_exist: true
+        description: STAR-suite binary with Chromap/librapidmacs integration.
+      - name: source_fastq
+        cli_flag: --source-fastq
+        type: directory
+        default: /data/hiv_dogma_gse239916/star_four_arm_full/fastq
+        path_must_exist: true
+        description: Directory with full DOGMA GEX, ADT, and ATAC FASTQs.
+      - name: output_root
+        cli_flag: --output-root
+        type: directory
+        default: /data/hiv_dogma_gse239916/star_four_arm_gene_benchmark
+        is_output_root: true
+        description: Benchmark output root outside this repo.
+      - name: run_id
+        cli_flag: --run-id
+        type: string
+        default: launchpad_star_gene_yw8_full
+        description: Output directory name under output-root; use a fresh timestamped value for production reruns.
+      - name: force
+        cli_flag: --force
+        type: bool
+        default: false
+        description: Remove an existing run directory with the same id before launch.
+      - name: skip_active_check
+        cli_flag: --skip-active-check
+        type: bool
+        default: false
+        description: Disable the STAR active-process guard; normally leave false.
+      - name: threads
+        cli_flag: --threads
+        type: int
+        default: 32
+        min_value: 1
+        description: STAR, Chromap, and inline peak-calling threads.
+      - name: macs3_qvalue
+        cli_flag: --macs3-qvalue
+        type: float
+        default: 0.05
+        min_value: 0
+        max_value: 1
+        description: Inline librapidmacs FRAG q-value/FDR threshold for Signac-style compatibility.
+      - name: genome_dir
+        cli_flag: --genome-dir
+        type: directory
+        default: /data/autoindex_98_32/pe_index
+        path_must_exist: true
+        description: STAR genomeDir.
+      - name: gex_whitelist
+        cli_flag: --gex-whitelist
+        type: file
+        default: /data/GEX_whitelist/737K-arc-v1.txt
+        path_must_exist: true
+        description: ARC GEX whitelist.
+      - name: atac_whitelist
+        cli_flag: --atac-whitelist
+        type: file
+        default: /data/atac-seq/benchmarks/pbmc_unsorted_3k_100k/chromap_index/737K-arc-v1_atac.txt
+        path_must_exist: true
+        description: ARC ATAC whitelist.
+      - name: atac2gex
+        cli_flag: --atac2gex
+        type: file
+        default: /data/atac-seq/benchmarks/pbmc_unsorted_3k_100k/chromap_index/atac2gex.tsv
+        path_must_exist: true
+        description: ATAC-to-GEX barcode translation TSV.
+      - name: chromap_fasta
+        cli_flag: --chromap-fasta
+        type: file
+        default: /data/refdata-cellranger-arc-GRCh38-2020-A-2.0.0/fasta/genome.fa
+        path_must_exist: true
+        description: Chromap reference FASTA.
+      - name: chromap_index
+        cli_flag: --chromap-index
+        type: file
+        default: /data/catatac_gse288996/refs/GRCh38-arc.chromap.idx
+        path_must_exist: true
+        description: Chromap index.
+      - name: dogma_refs
+        cli_flag: --dogma-refs
+        type: directory
+        default: /data/hiv_dogma_gse239916/refs
+        path_must_exist: true
+        description: Directory containing DOGMA protein and HIV-state feature refs.
+      - name: hiv_state_counts
+        cli_flag: --hiv-state-counts
+        type: file
+        default: /data/hiv_dogma_gse239916/star_four_arm_full/hiv_state_counts.tsv
+        path_must_exist: true
+        description: Table-backed HIV state count TSV.
+    outputs:
+      - name: run_dir
+        artifact_type: directory
+        path_template: "{output_root}/{run_id}"
+        description: Full STAR-suite four-arm benchmark run directory.
+      - name: run_record
+        artifact_type: text
+        path_template: "{output_root}/{run_id}/RUN_RECORD.txt"
+        description: Component revisions, references, surfaces, and status.
+      - name: rendered_star_command
+        artifact_type: text
+        path_template: "{output_root}/{run_id}/rendered_star_command.txt"
+        description: Exact rendered STAR command.
+      - name: time_log
+        artifact_type: text
+        path_template: "{output_root}/{run_id}/logs/time_star_gene.log"
+        description: GNU time benchmark resource log.
+      - name: gene_filtered_mex
+        artifact_type: mex
+        path_template: "{output_root}/{run_id}/Solo.out/Gene/filtered"
+        description: Exonic Gene count surface for paper-compatible RNA comparisons.
+      - name: genefull_filtered_mex
+        artifact_type: mex
+        path_template: "{output_root}/{run_id}/Solo.out/GeneFull/filtered"
+        description: GeneFull EmptyDrops/cell-calling surface.
+      - name: merged_filtered_feature_mex
+        artifact_type: mex
+        path_template: "{output_root}/{run_id}/outs/filtered_feature_bc_matrix"
+        description: GeneFull-backed merged RNA + ADT + HIV-state feature MEX.
+      - name: atac_peak_mex
+        artifact_type: mex
+        path_template: "{output_root}/{run_id}/atac/peak_mex"
+        description: Inline Chromap/librapidmacs ATAC peak count matrix.
+      - name: atac_peaks
+        artifact_type: narrowPeak
+        path_template: "{output_root}/{run_id}/atac/atac_peaks.narrowPeak"
+        description: Inline librapidmacs called peaks.
+
+  - id: catatac-trimodal-full-benchmark
+    title: CAT-ATAC full trimodal benchmark
+    purpose: Run the full CAT-ATAC DMSO1 RNA + ATAC + CRISPR guide STAR-suite benchmark with ambient-FDR guide calling and inline librapidmacs q-value peak MEX.
+    kind: multiomics_benchmark
+    entry_script: recipes/run_catatac_trimodal_full_benchmark.sh
+    runtime_class: benchmark
+    benchmark_policy: serial_required
+    default_visible: true
+    command_template:
+      - "{entry_script}"
+    parameter_groups:
+      - name: execution
+        title: Execution
+        parameters: [dry_run, star_suite_dir, star_bin, output_root, run_id, force, skip_active_check]
+      - name: resources
+        title: Resources
+        parameters: [threads, macs3_qvalue, run_signac_profile, atac_peak_mex_bin]
+      - name: references
+        title: References
+        parameters: [genome_dir, feature_ref, gex_whitelist, atac_whitelist, atac2gex, chromap_fasta, chromap_index]
+      - name: inputs
+        title: Inputs
+        parameters: [gex_r1, gex_r2, atac_r1, atac_r2, atac_r3, guide_dir]
+      - name: input_decoding
+        title: Input decoding
+        parameters: [read_files_bgzf_mode, feature_bgzf_mode, bgzf_reader_threads, read_files_command, atac_barcode_sample_limit]
+    parameters:
+      - name: atac_barcode_sample_limit
+        cli_flag: --atac-barcode-sample-limit
+        type: int
+        default: 20000000
+        min_value: 0
+        description: Exact whitelist observations for ATAC barcode learning; 0 scans all input.
+      - name: read_files_bgzf_mode
+        cli_flag: --read-files-bgzf-mode
+        type: enum
+        choices: [auto, "off", range]
+        default: auto
+        description: Content-based GEX BGZF detection; range requires native BGZF input.
+      - name: feature_bgzf_mode
+        cli_flag: --feature-bgzf-mode
+        type: enum
+        choices: [auto, "off", range]
+        default: auto
+        description: Independent feature FASTQ BGZF detection; table libraries are unchanged.
+      - name: bgzf_reader_threads
+        cli_flag: --bgzf-reader-threads
+        type: int
+        default: 0
+        min_value: 0
+        description: GEX/PF inflater pool sizing; 0 derives from the STAR thread budget.
+      - name: read_files_command
+        cli_flag: --read-files-command
+        type: string
+        required: false
+        description: Optional GEX decompressor argv, such as rapidgzip -d -c -P 4.
+      - name: dry_run
+        cli_flag: --dry-run
+        type: bool
+        default: true
+        description: Print manifests/config and rendered STAR command without running.
+      - name: star_suite_dir
+        cli_flag: --star-suite-dir
+        type: directory
+        default: ""
+        path_must_exist: true
+        description: STAR-suite checkout.
+      - name: star_bin
+        cli_flag: --star-bin
+        type: file
+        default: ""
+        path_must_exist: true
+        description: STAR-suite binary with Chromap/librapidmacs integration.
+      - name: output_root
+        cli_flag: --output-root
+        type: directory
+        default: /data/catatac_gse288996/full_bench
+        is_output_root: true
+        description: Benchmark output root outside this repo.
+      - name: run_id
+        cli_flag: --run-id
+        type: string
+        default: launchpad_catatac_trimodal_full
+        description: Output directory name under output-root; use a fresh timestamped value for production reruns.
+      - name: force
+        cli_flag: --force
+        type: bool
+        default: false
+        description: Remove an existing run directory with the same id before launch.
+      - name: skip_active_check
+        cli_flag: --skip-active-check
+        type: bool
+        default: false
+        description: Disable the STAR active-process guard; normally leave false.
+      - name: threads
+        cli_flag: --threads
+        type: int
+        default: 16
+        min_value: 1
+        description: STAR, Chromap, and inline peak-calling threads.
+      - name: macs3_qvalue
+        cli_flag: --macs3-qvalue
+        type: float
+        default: 0.05
+        min_value: 0
+        max_value: 1
+        description: Inline librapidmacs FRAG q-value/FDR threshold.
+      - name: run_signac_profile
+        cli_flag: --run-signac-profile
+        type: bool
+        default: false
+        description: Also run the standalone Signac/MACS BED-profile peak-MEX sidecar after STAR.
+      - name: atac_peak_mex_bin
+        cli_flag: --atac-peak-mex-bin
+        type: file
+        default: ""
+        path_must_exist: true
+        description: Standalone peak-MEX helper used only when run-signac-profile is enabled.
+      - name: genome_dir
+        cli_flag: --genome-dir
+        type: directory
+        default: /data/autoindex_98_32/pe_index
+        path_must_exist: true
+        description: STAR genomeDir.
+      - name: feature_ref
+        cli_flag: --feature-ref
+        type: file
+        default: ""
+        path_must_exist: true
+        description: CAT-ATAC guide feature reference.
+      - name: gex_whitelist
+        cli_flag: --gex-whitelist
+        type: file
+        default: /data/GEX_whitelist/737K-arc-v1.txt
+        path_must_exist: true
+        description: ARC GEX whitelist.
+      - name: atac_whitelist
+        cli_flag: --atac-whitelist
+        type: file
+        default: /data/atac-seq/benchmarks/pbmc_unsorted_3k_100k/chromap_index/737K-arc-v1_atac.txt
+        path_must_exist: true
+        description: ARC ATAC whitelist.
+      - name: atac2gex
+        cli_flag: --atac2gex
+        type: file
+        default: /data/atac-seq/benchmarks/pbmc_unsorted_3k_100k/chromap_index/atac2gex.tsv
+        path_must_exist: true
+        description: ATAC-to-GEX barcode translation TSV.
+      - name: chromap_fasta
+        cli_flag: --chromap-fasta
+        type: file
+        default: /data/refdata-cellranger-arc-GRCh38-2020-A-2.0.0/fasta/genome.fa
+        path_must_exist: true
+        description: Chromap reference FASTA.
+      - name: chromap_index
+        cli_flag: --chromap-index
+        type: file
+        default: /data/catatac_gse288996/refs/GRCh38-arc.chromap.idx
+        path_must_exist: true
+        description: Chromap index.
+      - name: gex_r1
+        cli_flag: --gex-r1
+        type: file
+        default: /data/catatac_gse288996/fastq/GEX/SRR32265752_1.fastq.gz
+        path_must_exist: true
+        description: Full DMSO1 GEX barcode/UMI FASTQ.
+      - name: gex_r2
+        cli_flag: --gex-r2
+        type: file
+        default: /data/catatac_gse288996/fastq/GEX/SRR32265752_2.fastq.gz
+        path_must_exist: true
+        description: Full DMSO1 GEX cDNA FASTQ.
+      - name: atac_r1
+        cli_flag: --atac-r1
+        type: file
+        default: /data/catatac_gse288996/fastq/ATAC/SRR32265760_1.fastq.gz
+        path_must_exist: true
+        description: Full DMSO1 ATAC read 1 FASTQ.
+      - name: atac_r2
+        cli_flag: --atac-r2
+        type: file
+        default: /data/catatac_gse288996/fastq/ATAC/SRR32265760_2.fastq.gz
+        path_must_exist: true
+        description: Full DMSO1 ATAC barcode FASTQ.
+      - name: atac_r3
+        cli_flag: --atac-r3
+        type: file
+        default: /data/catatac_gse288996/fastq/ATAC/SRR32265760_3.fastq.gz
+        path_must_exist: true
+        description: Full DMSO1 ATAC read 2 FASTQ.
+      - name: guide_dir
+        cli_flag: --guide-dir
+        type: directory
+        default: /data/catatac_gse288996/guide_redump/full_rnamed
+        path_must_exist: true
+        description: Full DMSO1 guide FASTQ directory.
+    outputs:
+      - name: run_dir
+        artifact_type: directory
+        path_template: "{output_root}/{run_id}"
+        description: Full STAR-suite trimodal benchmark run directory.
+      - name: run_record
+        artifact_type: text
+        path_template: "{output_root}/{run_id}/RUN_RECORD.txt"
+        description: Component revisions, references, cell-universe note, and status.
+      - name: rendered_star_command
+        artifact_type: text
+        path_template: "{output_root}/{run_id}/rendered_star_command.txt"
+        description: Exact rendered STAR command.
+      - name: time_log
+        artifact_type: text
+        path_template: "{output_root}/{run_id}/logs/time_trimodal.log"
+        description: GNU time benchmark resource log.
+      - name: genefull_filtered_mex
+        artifact_type: mex
+        path_template: "{output_root}/{run_id}/star_run/Solo.out/GeneFull/filtered"
+        description: GeneFull EmptyDrops/cell-calling surface.
+      - name: merged_filtered_feature_mex
+        artifact_type: mex
+        path_template: "{output_root}/{run_id}/star_run/outs/filtered_feature_bc_matrix"
+        description: Merged RNA + guide feature MEX.
+      - name: guide_mex
+        artifact_type: mex
+        path_template: "{output_root}/{run_id}/star_run/cr_assign/CRISPR_Guide_Capture/catatac_guide_dmso1/sample"
+        description: Native guide assignment MEX.
+      - name: atac_peak_mex
+        artifact_type: mex
+        path_template: "{output_root}/{run_id}/star_run/atac/peak_mex"
+        description: Inline Chromap/librapidmacs ATAC peak count matrix.
+      - name: trimodal_verify_json
+        artifact_type: json
+        path_template: "{output_root}/{run_id}/trimodal_verify.json"
+        description: STAR/ATAC/guide/MEX verification report.
+
+  - id: trimodal-qc-report
+    title: Trimodal MuData QC report
+    purpose: Render the unified RNA + ATAC + guide QC report from a MuData object.
+    kind: multiomics_report
+    entry_script: scripts/generate_trimodal_qc.py
+    runtime_class: interactive
+    benchmark_policy: not_benchmark
+    default_visible: true
+    command_template:
+      - python3
+      - "{entry_script}"
+    parameter_groups:
+      - name: inputs
+        title: Inputs
+        parameters: [mudata, output_prefix]
+      - name: labels
+        title: Labels
+        parameters: [rna_mod, atac_mod, guide_mod, title]
+      - name: options
+        title: Options
+        parameters: [umap_obsm, no_png]
+    parameters:
+      - name: mudata
+        cli_flag: --mudata
+        type: file
+        required: true
+        description: Input .h5mu with RNA + ATAC (+ guide) modalities.
+      - name: output_prefix
+        cli_flag: --output-prefix
+        type: string
+        required: true
+        is_output_root: true
+        description: Output path prefix; writes html/json/png unless disabled.
+      - name: rna_mod
+        cli_flag: --rna-mod
+        type: string
+        default: rna
+        skip_when_default: true
+        description: RNA/GEX modality name.
+      - name: atac_mod
+        cli_flag: --atac-mod
+        type: string
+        default: atac
+        skip_when_default: true
+        description: ATAC modality name.
+      - name: guide_mod
+        cli_flag: --guide-mod
+        type: string
+        default: guide
+        skip_when_default: true
+        description: CRISPR-guide modality name.
+      - name: umap_obsm
+        cli_flag: --umap-obsm
+        type: string
+        required: false
+        description: Existing RNA obsm embedding to reuse.
+      - name: title
+        cli_flag: --title
+        type: string
+        required: false
+        description: Figure/report title.
+      - name: no_png
+        cli_flag: --no-png
+        type: bool
+        default: true
+        description: Skip static PNG export.
+    outputs:
+      - name: report_html
+        artifact_type: html
+        path_template: "{output_prefix}.html"
+        description: Interactive report.
+      - name: report_json
+        artifact_type: json
+        path_template: "{output_prefix}.json"
+        description: Plotly JSON payload.
+      - name: report_png
+        artifact_type: png
+        path_template: "{output_prefix}.png"
+        description: Static report image when PNG export is enabled.
+    docs:
+      - path: docs/qc/trimodal-qc.md
+        description: Trimodal QC contract.
+
+  - id: four-factor-qc-report
+    title: Four-factor MuData QC report
+    purpose: Render protein-aware RNA + ATAC + protein + identity QC from MuData.
+    kind: multiomics_report
+    entry_script: scripts/generate_four_factor_qc.py
+    runtime_class: interactive
+    benchmark_policy: not_benchmark
+    default_visible: true
+    command_template:
+      - python3
+      - "{entry_script}"
+    parameter_groups:
+      - name: inputs
+        title: Inputs
+        parameters: [mudata, output_prefix]
+      - name: modalities
+        title: Modalities
+        parameters: [rna_mod, atac_mod, protein_mod, identity_mod]
+      - name: options
+        title: Options
+        parameters: [protein_marker, rna_marker, title, no_png]
+    parameters:
+      - name: mudata
+        cli_flag: --mudata
+        type: file
+        required: true
+        description: Input .h5mu.
+      - name: output_prefix
+        cli_flag: --output-prefix
+        type: string
+        required: true
+        is_output_root: true
+        description: Output path prefix.
+      - name: rna_mod
+        cli_flag: --rna-mod
+        type: string
+        default: rna
+        skip_when_default: true
+        description: RNA/GEX modality name.
+      - name: atac_mod
+        cli_flag: --atac-mod
+        type: string
+        default: atac
+        skip_when_default: true
+        description: ATAC modality name.
+      - name: protein_mod
+        cli_flag: --protein-mod
+        type: string
+        default: protein
+        skip_when_default: true
+        description: Protein/ADT modality name.
+      - name: identity_mod
+        cli_flag: --identity-mod
+        type: string_list
+        required: false
+        description: Identity modalities to summarize; comma-separated or repeated list.
+      - name: protein_marker
+        cli_flag: --protein-marker
+        type: string
+        required: false
+        description: Protein/ADT marker to show on UMAP.
+      - name: rna_marker
+        cli_flag: --rna-marker
+        type: string
+        required: false
+        description: RNA gene to compare with selected protein marker.
+      - name: title
+        cli_flag: --title
+        type: string
+        required: false
+        description: Figure/report title.
+      - name: no_png
+        cli_flag: --no-png
+        type: bool
+        default: true
+        description: Skip static PNG export.
+    outputs:
+      - name: report_html
+        artifact_type: html
+        path_template: "{output_prefix}.html"
+        description: Interactive report.
+      - name: report_json
+        artifact_type: json
+        path_template: "{output_prefix}.json"
+        description: Plotly JSON payload.
+      - name: report_png
+        artifact_type: png
+        path_template: "{output_prefix}.png"
+        description: Static report image when PNG export is enabled.
+    docs:
+      - path: docs/qc/four-factor-qc.md
+        description: Four-factor QC contract.
+
+  - id: multiome-mudata-builder
+    title: Multiome MuData builder
+    purpose: Assemble RNA, ATAC, and optional protein/identity MEX inputs into a MuData object.
+    kind: multiomics_builder
+    entry_script: scripts/build_multiome_mudata.py
+    runtime_class: interactive
+    benchmark_policy: not_benchmark
+    default_visible: true
+    command_template:
+      - python3
+      - "{entry_script}"
+    parameter_groups:
+      - name: required
+        title: Required Inputs
+        parameters: [rna_mex_dir, atac_mex_dir, output_h5mu]
+      - name: optional_modalities
+        title: Optional Modalities
+        parameters: [protein_mex_dir, guide_mex_dir, hash_mex_dir, state_mex_dir]
+      - name: options
+        title: Options
+        parameters: [all_barcodes_are_cells, subset_to_filtered_barcodes, strip_barcode_suffix]
+    parameters:
+      - name: rna_mex_dir
+        cli_flag: --rna-mex-dir
+        type: directory
+        required: true
+        description: RNA 10x-style MEX directory.
+      - name: atac_mex_dir
+        cli_flag: --atac-mex-dir
+        type: directory
+        required: true
+        description: ATAC peak 10x-style MEX directory.
+      - name: output_h5mu
+        cli_flag: --output-h5mu
+        type: file
+        required: true
+        is_output_root: true
+        description: Output .h5mu path.
+      - name: protein_mex_dir
+        cli_flag: --protein-mex-dir
+        type: directory
+        required: false
+        description: Optional protein/ADT MEX directory.
+      - name: guide_mex_dir
+        cli_flag: --guide-mex-dir
+        type: directory
+        required: false
+        description: Optional CRISPR guide/GDO MEX directory.
+      - name: hash_mex_dir
+        cli_flag: --hash-mex-dir
+        type: directory
+        required: false
+        description: Optional HTO/hash MEX directory.
+      - name: state_mex_dir
+        cli_flag: --state-mex-dir
+        type: directory
+        required: false
+        description: Optional viral/LARRY/custom state MEX directory.
+      - name: all_barcodes_are_cells
+        cli_flag: --all-barcodes-are-cells
+        type: bool
+        default: false
+        description: Mark all joined barcodes as cells.
+      - name: subset_to_filtered_barcodes
+        cli_flag: --subset-to-filtered-barcodes
+        type: bool
+        default: false
+        description: Restrict MuData to filtered barcodes when provided.
+      - name: strip_barcode_suffix
+        cli_flag: --strip-barcode-suffix
+        type: bool
+        default: false
+        description: Strip trailing -1 from barcode names before joining.
+    outputs:
+      - name: mudata
+        artifact_type: h5mu
+        path_template: "{output_h5mu}"
+        description: Joined MuData object.
+
+  - id: catatac-dmso1-biological-parity-report
+    title: CAT-ATAC DMSO1 biological parity report
+    purpose: Render the completed CAT-ATAC DMSO1 paper-vs-suite biological parity sub-report, including the biological scatter diagnostic.
+    kind: multiomics_report
+    entry_script: scripts/catatac_dmso1_biological_parity.py
+    runtime_class: interactive
+    benchmark_policy: not_benchmark
+    default_visible: true
+    command_template:
+      - python3
+      - "{entry_script}"
+    parameter_groups:
+      - name: inputs
+        title: Inputs
+        parameters: [suite_h5mu, suite_atac_mex, paper_arc_h5, paper_signac_mex, paper_guide_calls, guide_ref, gtf]
+      - name: options
+        title: Options
+        parameters: [window_bp, effect_min_rel_change]
+      - name: outputs
+        title: Outputs
+        parameters: [output_dir]
+    parameters:
+      - name: suite_h5mu
+        cli_flag: --suite-h5mu
+        type: file
+        default: /data/catatac_gse288996/qc_endpoint/catatac_dmso1_trimodal_fdr.h5mu
+        description: Completed suite trimodal MuData endpoint on the finalized DMSO1 cell universe.
+      - name: suite_atac_mex
+        cli_flag: --suite-atac-mex
+        type: directory
+        required: false
+        description: Optional alternate suite ATAC peak MEX; omitted by default so ATAC is read from suite-h5mu.
+      - name: paper_arc_h5
+        cli_flag: --paper-arc-h5
+        type: file
+        default: /data/catatac_gse288996/full_bench/arc201_clean_out/arc201_dmso_rep1/outs/filtered_feature_bc_matrix.h5
+        description: Completed Cell Ranger ARC DMSO1 filtered feature matrix from the full paper-side run.
+      - name: paper_signac_mex
+        cli_flag: --paper-signac-mex
+        type: directory
+        default: /data/catatac_gse288996/biological_parity/dmso1_20260616/paper_signac_peak_mex
+        description: Prebuilt paper-side Signac/MACS2 peak MEX consumed by the report.
+      - name: paper_guide_calls
+        cli_flag: --paper-guide-calls
+        type: file
+        default: /data/catatac_gse288996/guide_ref/guide_caller_calls/DMSO1/DMSO1_calls.rds
+        description: Released DMSO1 guide-caller calls.
+      - name: guide_ref
+        cli_flag: --guide-ref
+        type: file
+        default: /data/catatac_gse288996/guide_ref/ps_ref_crispri.tsv
+        description: CAT-ATAC CRISPRi guide-to-target reference.
+      - name: gtf
+        cli_flag: --gtf
+        type: file
+        default: /data/refdata-cellranger-arc-GRCh38-2020-A-2.0.0/genes/genes.gtf.gz
+        description: Gene annotation used to build target-locus windows.
+      - name: window_bp
+        cli_flag: --window-bp
+        type: int
+        default: 50000
+        min_value: 1
+        description: Half-width around target genes for accessibility summaries.
+      - name: effect_min_rel_change
+        cli_flag: --effect-min-rel-change
+        type: float
+        default: 0.10
+        min_value: 0
+        description: Minimum absolute relative change for effect-gated direction summaries.
+      - name: output_dir
+        cli_flag: --output-dir
+        type: directory
+        default: /data/catatac_gse288996/biological_parity/dmso1_20260616
+        is_output_root: true
+        description: Biological parity output directory.
+    outputs:
+      - name: report_markdown
+        artifact_type: markdown
+        path_template: "{output_dir}/catatac_dmso1_biological_parity_report.md"
+        description: Narrative CAT-ATAC DMSO1 biological parity report.
+      - name: provenance_json
+        artifact_type: json
+        path_template: "{output_dir}/provenance.json"
+        description: Report input and option provenance.
+      - name: biological_scatter_html
+        artifact_type: html
+        path_template: "{output_dir}/biological_scatter.html"
+        description: Paper-vs-suite biological scatter diagnostic.
+      - name: biological_scatter_png
+        artifact_type: png
+        path_template: "{output_dir}/biological_scatter.png"
+        description: Static paper-vs-suite biological scatter diagnostic.
+      - name: summary_metrics_tsv
+        artifact_type: tsv
+        path_template: "{output_dir}/summary_metrics.tsv"
+        description: Top-level parity metrics.
+      - name: peak_overlap_summary_tsv
+        artifact_type: tsv
+        path_template: "{output_dir}/peak_overlap_summary.tsv"
+        description: Reciprocal peak-overlap summary.
+      - name: guide_concordance_tsv
+        artifact_type: tsv
+        path_template: "{output_dir}/guide_concordance.tsv"
+        description: Guide-call concordance summary.
+      - name: guide_count_by_feature_tsv
+        artifact_type: tsv
+        path_template: "{output_dir}/guide_count_by_feature.tsv"
+        description: Per-guide paper and suite called-cell counts.
+      - name: target_gene_expression_knockdown_tsv
+        artifact_type: tsv
+        path_template: "{output_dir}/target_gene_expression_knockdown.tsv"
+        description: Target-gene expression knockdown parity table.
+      - name: target_locus_accessibility_summary_tsv
+        artifact_type: tsv
+        path_template: "{output_dir}/target_locus_accessibility_summary.tsv"
+        description: Target-locus accessibility parity table.
+      - name: shared_expression_cells_tsv
+        artifact_type: tsv
+        path_template: "{output_dir}/shared_expression_cells.tsv"
+        description: Shared expression-cell barcode universe.
+      - name: shared_chromatin_cells_tsv
+        artifact_type: tsv
+        path_template: "{output_dir}/shared_chromatin_cells.tsv"
+        description: Shared chromatin-cell barcode universe.
+      - name: shared_guide_call_cells_tsv
+        artifact_type: tsv
+        path_template: "{output_dir}/shared_guide_call_cells.tsv"
+        description: Shared guide-call cell barcode universe.
+
+  - id: dogma-hiv-yw8-biological-parity-report
+    title: DOGMA-HIV YW8 biological parity report
+    purpose: Render the completed DOGMA-HIV YW8 expression, protein, and HIV-state biological parity sub-report.
+    kind: multiomics_report
+    entry_script: scripts/hiv_dogma_yw8_biological_parity.py
+    runtime_class: interactive
+    benchmark_policy: not_benchmark
+    default_visible: true
+    command_template:
+      - python3
+      - "{entry_script}"
+    parameter_groups:
+      - name: inputs
+        title: Inputs
+        parameters: [paper_cr5_mex, paper_cells, star_rna_mex, star_protein_mex, star_state_mex, star_singlet_barcodes, hiv_dna_table, hiv_rna_table]
+      - name: labels
+        title: Labels
+        parameters: [sample_id]
+      - name: outputs
+        title: Outputs
+        parameters: [output_dir]
+    parameters:
+      - name: paper_cr5_mex
+        cli_flag: --paper-cr5-mex
+        type: directory
+        default: /data/hiv_dogma_gse239916/cr5_feature_benchmark/cr5_yw8_arcv1_full_20260615T1748Z/cr5_yw8_gex_adt_hto_arcv1_full/outs/filtered_feature_bc_matrix
+        description: Completed paper-style Cell Ranger 5 GEX/ADT/HTO MEX.
+      - name: paper_cells
+        cli_flag: --paper-cells
+        type: file
+        default: /data/hiv_dogma_gse239916/paper_baseline_downstream/downstream_docker_20260615T1953Z/cr5_cells_after_hto_rna_atac_qc.tsv
+        description: Paper-style downstream YW8 cells after HTO, RNA, and available ATAC QC.
+      - name: star_rna_mex
+        cli_flag: --star-rna-mex
+        type: directory
+        default: /data/hiv_dogma_gse239916/star_four_arm_full/mudata_hash_demux_smoke/split_mex/rna
+        description: Completed STAR four-arm RNA MEX split from the full output.
+      - name: star_protein_mex
+        cli_flag: --star-protein-mex
+        type: directory
+        default: /data/hiv_dogma_gse239916/star_four_arm_full/mudata_hash_demux_smoke/hash_demux/protein
+        description: Completed STAR ADT/protein MEX after hash demultiplexing.
+      - name: star_state_mex
+        cli_flag: --star-state-mex
+        type: directory
+        default: /data/hiv_dogma_gse239916/star_four_arm_full/mudata_hash_demux_smoke/split_mex/state
+        description: Completed STAR table-backed HIV-state MEX split from the full output.
+      - name: star_singlet_barcodes
+        cli_flag: --star-singlet-barcodes
+        type: file
+        default: /data/hiv_dogma_gse239916/star_four_arm_full/mudata_hash_demux_smoke/hash_demux/singlet_barcodes.tsv
+        description: STAR hash-demux singlet barcode list.
+      - name: hiv_dna_table
+        cli_flag: --hiv-dna-table
+        type: file
+        default: /data/hiv_dogma_gse239916/refs/bc_ATAC_HIV.txt
+        description: Published YW8 HIV DNA barcode table.
+      - name: hiv_rna_table
+        cli_flag: --hiv-rna-table
+        type: file
+        default: /data/hiv_dogma_gse239916/refs/bc_RNA_HIV.txt
+        description: Published YW8 HIV RNA barcode table.
+      - name: sample_id
+        cli_flag: --sample-id
+        type: string
+        default: YW8
+        description: Sample prefix used in the published HIV tables.
+      - name: output_dir
+        cli_flag: --output-dir
+        type: directory
+        default: /data/hiv_dogma_gse239916/biological_parity/yw8_20260616
+        is_output_root: true
+        description: Biological parity output directory.
+    outputs:
+      - name: report_markdown
+        artifact_type: markdown
+        path_template: "{output_dir}/biological_parity_report.md"
+        description: Narrative DOGMA-HIV YW8 expression/protein/state biological parity report.
+      - name: biological_scatter_html
+        artifact_type: html
+        path_template: "{output_dir}/biological_scatter.html"
+        description: RNA/protein paper-vs-STAR HIV-any delta scatter diagnostic.
+      - name: biological_scatter_png
+        artifact_type: png
+        path_template: "{output_dir}/biological_scatter.png"
+        description: Static RNA/protein paper-vs-STAR HIV-any delta scatter diagnostic.
+      - name: inputs_json
+        artifact_type: json
+        path_template: "{output_dir}/inputs.json"
+        description: Report input provenance.
+      - name: summary_tsv
+        artifact_type: tsv
+        path_template: "{output_dir}/summary.tsv"
+        description: Top-level shared-cell and parity summary.
+      - name: shared_cells_tsv
+        artifact_type: tsv
+        path_template: "{output_dir}/shared_cells.tsv"
+        description: Shared biological parity cell barcodes.
+      - name: hiv_state_counts_tsv
+        artifact_type: tsv
+        path_template: "{output_dir}/hiv_state_counts.tsv"
+        description: HIV-state cell-count summary.
+      - name: hiv_state_parity_tsv
+        artifact_type: tsv
+        path_template: "{output_dir}/hiv_state_parity.tsv"
+        description: Paper-vs-STAR table-backed HIV count parity.
+      - name: rna_program_summary_tsv
+        artifact_type: tsv
+        path_template: "{output_dir}/rna_program_summary.tsv"
+        description: RNA program parity summary.
+      - name: rna_marker_summary_tsv
+        artifact_type: tsv
+        path_template: "{output_dir}/rna_marker_summary.tsv"
+        description: RNA marker parity summary.
+      - name: protein_marker_summary_tsv
+        artifact_type: tsv
+        path_template: "{output_dir}/protein_marker_summary.tsv"
+        description: ADT/protein marker parity summary.
+
+  - id: dogma-hiv-yw8-chromatin-regulator-parity-report
+    title: DOGMA-HIV YW8 chromatin regulator parity report
+    purpose: Render the completed DOGMA-HIV YW8 chromatin regulator-locus biological parity sub-report and PNG scatter diagnostic.
+    kind: multiomics_report
+    entry_script: scripts/hiv_dogma_yw8_chromatin_regulator_parity.R
+    runtime_class: interactive
+    benchmark_policy: not_benchmark
+    default_visible: true
+    command_template:
+      - Rscript
+      - "{entry_script}"
+    parameter_groups:
+      - name: inputs
+        title: Inputs
+        parameters: [paper_macs3_matrix, paper_macs3_peaks, star_atac_mex, star_singlets, hiv_dna_table, hiv_rna_table, gtf]
+      - name: labels
+        title: Labels
+        parameters: [sample_id]
+      - name: options
+        title: Options
+        parameters: [window_bp, effect_min_rel_change]
+      - name: outputs
+        title: Outputs
+        parameters: [output_dir]
+    parameters:
+      - name: paper_macs3_matrix
+        cli_flag: --paper-macs3-matrix
+        type: file
+        default: /data/hiv_dogma_gse239916/paper_baseline_downstream/downstream_docker_20260615T1953Z/macs3_peak_matrix_on_cr5_cells.rds
+        description: Completed paper-style MACS3 peak matrix on CR5 downstream cells.
+      - name: paper_macs3_peaks
+        cli_flag: --paper-macs3-peaks
+        type: file
+        default: /data/hiv_dogma_gse239916/paper_baseline_downstream/downstream_docker_20260615T1953Z/macs3_recalled_peaks.bed
+        description: Completed paper-style MACS3 recalled peak intervals.
+      - name: star_atac_mex
+        cli_flag: --star-atac-mex
+        type: directory
+        default: /data/hiv_dogma_gse239916/star_four_arm_full/star_run_20260615_001327/atac/peak_mex
+        description: Completed STAR-suite/Chromap MACS peak MEX.
+      - name: star_singlets
+        cli_flag: --star-singlets
+        type: file
+        default: /data/hiv_dogma_gse239916/star_four_arm_full/mudata_hash_demux_smoke/hash_demux/singlet_barcodes.tsv
+        description: STAR hash-demux singlet barcode list.
+      - name: hiv_dna_table
+        cli_flag: --hiv-dna-table
+        type: file
+        default: /data/hiv_dogma_gse239916/refs/bc_ATAC_HIV.txt
+        description: Published YW8 HIV DNA barcode table.
+      - name: hiv_rna_table
+        cli_flag: --hiv-rna-table
+        type: file
+        default: /data/hiv_dogma_gse239916/refs/bc_RNA_HIV.txt
+        description: Published YW8 HIV RNA barcode table.
+      - name: gtf
+        cli_flag: --gtf
+        type: file
+        default: /data/refdata-cellranger-arc-GRCh38-2020-A-2.0.0/genes/genes.gtf.gz
+        description: Gene annotation used to build regulator windows.
+      - name: sample_id
+        cli_flag: --sample-id
+        type: string
+        default: YW8
+        description: Sample prefix used in the published HIV tables.
+      - name: window_bp
+        cli_flag: --window-bp
+        type: int
+        default: 50000
+        min_value: 1
+        description: Half-width around regulator genes for accessibility summaries.
+      - name: effect_min_rel_change
+        cli_flag: --effect-min-rel-change
+        type: float
+        default: 0.10
+        min_value: 0
+        description: Minimum absolute relative change for effect-gated direction summaries.
+      - name: output_dir
+        cli_flag: --output-dir
+        type: directory
+        default: /data/hiv_dogma_gse239916/biological_parity/yw8_chromatin_20260616
+        is_output_root: true
+        description: Chromatin biological parity output directory.
+    outputs:
+      - name: report_markdown
+        artifact_type: markdown
+        path_template: "{output_dir}/chromatin_regulator_parity_report.md"
+        description: Narrative DOGMA-HIV YW8 chromatin regulator parity report.
+      - name: regulator_locus_scatter_png
+        artifact_type: png
+        path_template: "{output_dir}/regulator_locus_scatter.png"
+        description: Regulator-locus paper-vs-STAR scatter diagnostic.
+      - name: summary_tsv
+        artifact_type: tsv
+        path_template: "{output_dir}/summary.tsv"
+        description: Top-level chromatin regulator parity metrics.
+      - name: inputs_tsv
+        artifact_type: tsv
+        path_template: "{output_dir}/inputs.tsv"
+        description: Report input and option provenance.
+      - name: shared_cells_tsv
+        artifact_type: tsv
+        path_template: "{output_dir}/shared_cells.tsv"
+        description: Shared chromatin parity cell barcodes.
+      - name: regulator_locus_program_summary_tsv
+        artifact_type: tsv
+        path_template: "{output_dir}/regulator_locus_program_summary.tsv"
+        description: Regulator-locus program parity summary.
+      - name: hiv_state_counts_tsv
+        artifact_type: tsv
+        path_template: "{output_dir}/hiv_state_counts.tsv"
+        description: HIV-state cell-count summary for chromatin parity cells.
+      - name: peak_overlap_summary_tsv
+        artifact_type: tsv
+        path_template: "{output_dir}/peak_overlap_summary.tsv"
+        description: Paper MACS3 versus STAR MACS peak-overlap summary.
+
+  - id: dogmaplex-five-arm-benchmark
+    title: DOGMA-plex five-arm lane
+    purpose: Process one DOGMA-plex lane with RNA, ATAC, ADT, paired hashtags and exact-match CellTags.
+    kind: multiomics_benchmark
+    entry_script: recipes/run_dogmaplex_star_five_arm_benchmark.sh
+    runtime_class: benchmark
+    benchmark_policy: serial_required
+    default_visible: true
+    command_template: ["{entry_script}"]
+    parameter_groups:
+      - name: execution
+        title: Execution
+        parameters: [dry_run, lane, fastq_root, output_root, run_id, threads, max_reads]
+      - name: references
+        title: References
+        parameters: [genome_dir, gex_whitelist, atac_whitelist, atac2gex, chromap_fasta, chromap_index, refs_dir, hash_pair_table]
+      - name: calling
+        title: Calling
+        parameters: [celltag_caller, celltag_fdr, hash_min_pair_ratio, atac_barcode_sample_limit, macs3_qvalue]
+    parameters:
+      - name: dry_run
+        cli_flag: --dry-run
+        type: bool
+        default: true
+        description: Render the five-arm config and command without processing FASTQs.
+      - name: lane
+        cli_flag: --lane
+        type: int
+        required: true
+        min_value: 1
+        max_value: 28
+        description: DOGMA-plex GEM lane number.
+      - name: fastq_root
+        cli_flag: --fastq-root
+        type: directory
+        required: true
+        description: Parent directory containing lane_NN from the SRA acquisition recipe.
+      - name: output_root
+        cli_flag: --output-root
+        type: directory
+        default: /data/dogmaplex_gse309834/runs
+        description: External run root.
+      - name: run_id
+        cli_flag: --run-id
+        type: string
+        required: true
+        description: Fresh run directory name, also used to locate output artifacts.
+      - name: threads
+        cli_flag: --threads
+        type: int
+        default: 32
+        min_value: 1
+        description: STAR and Chromap thread budget.
+      - name: max_reads
+        cli_flag: --max-reads
+        type: int
+        required: false
+        min_value: 1
+        description: Materialize first N synchronized records per library for a smoke run.
+      - name: genome_dir
+        cli_flag: --genome-dir
+        type: directory
+        required: false
+        description: STAR genome index; use GRCh38-2020-A with the matching ARC ATAC reference.
+      - name: gex_whitelist
+        cli_flag: --gex-whitelist
+        type: file
+        required: false
+        description: ARC GEX whitelist shared by RNA, ADT, HTO and CellTag.
+      - name: atac_whitelist
+        cli_flag: --atac-whitelist
+        type: file
+        required: false
+        description: ARC ATAC whitelist.
+      - name: atac2gex
+        cli_flag: --atac2gex
+        type: file
+        required: false
+        description: ATAC-to-GEX translation table.
+      - name: chromap_fasta
+        cli_flag: --chromap-fasta
+        type: file
+        required: false
+        description: GRCh38-2020-A reference FASTA.
+      - name: chromap_index
+        cli_flag: --chromap-index
+        type: file
+        required: false
+        description: Matching Chromap index.
+      - name: refs_dir
+        cli_flag: --refs-dir
+        type: directory
+        required: false
+        description: Directory containing the three converted DOGMA-plex feature references.
+      - name: hash_pair_table
+        cli_flag: --hash-pair-table
+        type: file
+        required: false
+        description: Sample/hash_a/hash_b table; inferred map needs supplementary confirmation before production.
+      - name: celltag_caller
+        cli_flag: --celltag-caller
+        type: enum
+        choices: [dominant, ambient-fdr]
+        default: ambient-fdr
+        description: Per-library CellTag caller; CellTag is never typed as a CRISPR guide.
+      - name: celltag_fdr
+        cli_flag: --celltag-fdr
+        type: float
+        default: 0.01
+        description: Ambient-FDR threshold for CellTag calls.
+      - name: hash_min_pair_ratio
+        cli_flag: --hash-min-pair-ratio
+        type: float
+        default: 2.0
+        min_value: 1.0
+        description: Minimum second/third hashtag UMI ratio.
+      - name: atac_barcode_sample_limit
+        cli_flag: --atac-barcode-sample-limit
+        type: int
+        default: 20000000
+        min_value: 0
+        description: ATAC barcode observations used for learning; zero uses all.
+      - name: macs3_qvalue
+        cli_flag: --macs3-qvalue
+        type: float
+        required: false
+        description: Optional inline RapidMACS q-value threshold.
+    outputs:
+      - name: run_record
+        path_template: "{output_root}/{run_id}/run_record.json"
+        description: Lane status and rendered command.
+      - name: runtime_provenance
+        path_template: "{output_root}/{run_id}/multiomics_runtime.json"
+        description: Validated composed-binary provenance.
+
+  - id: morphic-multiome
+    title: Morphic 10x Multiome (GEX + Chromap ATAC + MACS peaks)
+    purpose: Run the Multiomics-owned single binary with unchanged STAR/Chromap assay
+      parameters.
+    kind: multiomics_recipe
+    entry_script: recipes/run_star_multiome_lane_smoke.sh
+    runtime_class: production
+    benchmark_policy: serial_required
+    default_visible: true
+    command_template:
+    - '{entry_script}'
+    parameter_groups:
+    - name: composition
+      title: Composition
+      parameters:
+      - profile
+      - stop_after_local_mex
+      - dry_run
+    - name: inputs
+      title: Input Paths
+      parameters:
+      - input_format
+      - gex_r1
+      - gex_r2
+      - gex_cbq
+      - atac_r1
+      - atac_barcode
+      - atac_r2
+      - atac_read_pair_cbq
+      - atac_barcode_cbq
+      - out_dir
+    - name: references
+      title: References
+      parameters:
+      - genome_dir
+      - gex_whitelist
+      - chromap_ref
+      - chromap_index
+      - atac_whitelist
+      - atac_to_gex
+    - name: performance
+      title: Performance
+      parameters:
+      - threads
+      - chromap_threads
+      - chromap_low_mem
+      - chromap_low_mem_ram
+      - chromap_macs3_frag_low_mem
+      - chromap_start_mode
+      - skip_build
+    - name: peak_calling
+      title: Peak Calling
+      parameters:
+      - chromap_macs3_frag_qvalue
+    - name: execution
+      title: Execution
+      parameters:
+      - force
+    parameters:
+    - name: profile
+      cli_flag: --profile
+      type: enum
+      default: matrices-peaks
+      choices:
+      - matrices-peaks
+      - full
+      description: Compose-up profile. matrices-peaks is the minimal GeneFull + ATAC
+        fragments + MACS peaks floor.
+      category: composition
+    - name: stop_after_local_mex
+      cli_flag: --stop-after-local-mex
+      type: bool
+      default: true
+      description: Stop after local GeneFull/ATAC peak MEX outputs; required for matrices-peaks
+        and safe for dry-run review.
+      category: composition
+    - name: dry_run
+      cli_flag: --dry-run
+      type: bool
+      default: true
+      description: Preview the resolved command and output layers without running.
+      category: composition
+    - name: input_format
+      cli_flag: --input-format
+      type: enum
+      default: fastq
+      choices:
+      - fastq
+      - cbq
+      description: Input surface for both GEX and ATAC.
+      category: inputs
+    - name: gex_r1
+      cli_flag: --gex-r1
+      type: string
+      default: null
+      description: GEX R1 FASTQ CSV containing CB/UMI for FASTQ input.
+      category: inputs
+    - name: gex_r2
+      cli_flag: --gex-r2
+      type: string
+      default: null
+      description: GEX R2 FASTQ CSV containing cDNA for FASTQ input.
+      category: inputs
+    - name: gex_cbq
+      cli_flag: --gex-cbq
+      type: string
+      default: null
+      description: GEX paired CBQ CSV for CBQ input.
+      category: inputs
+    - name: atac_r1
+      cli_flag: --atac-r1
+      type: string
+      default: null
+      description: ATAC genomic read 1 FASTQ CSV for FASTQ input.
+      category: inputs
+    - name: atac_barcode
+      cli_flag: --atac-barcode
+      type: string
+      default: null
+      description: ATAC barcode/i5 FASTQ CSV for FASTQ input.
+      category: inputs
+    - name: atac_r2
+      cli_flag: --atac-r2
+      type: string
+      default: null
+      description: ATAC genomic read 2 FASTQ CSV for FASTQ input.
+      category: inputs
+    - name: atac_read_pair_cbq
+      cli_flag: --atac-read-pair-cbq
+      type: string
+      default: null
+      description: ATAC paired-read CBQ CSV for CBQ input.
+      category: inputs
+    - name: atac_barcode_cbq
+      cli_flag: --atac-barcode-cbq
+      type: string
+      default: null
+      description: ATAC barcode CBQ CSV for CBQ input.
+      category: inputs
+    - name: out_dir
+      cli_flag: --out-dir
+      type: directory
+      required: true
+      is_output_root: true
+      description: Fresh output directory.
+      category: inputs
+    - name: genome_dir
+      cli_flag: --genome-dir
+      type: directory
+      default: /storage/autoindex_110_44/bulk_index
+      path_must_exist: true
+      description: STAR GEX genomeDir.
+      category: references
+    - name: gex_whitelist
+      cli_flag: --gex-whitelist
+      type: file
+      default: /data/atac-seq/10xMultiome/pbmc_unsorted_3k/open_source_full_20260424_015259/refs/737K-arc-v1_gex.txt
+      path_must_exist: true
+      description: ARC GEX whitelist.
+      category: references
+    - name: chromap_ref
+      cli_flag: --chromap-ref
+      type: file
+      default: /storage/autoindex_110_44/bulk_index/cellranger_ref/genome.fa
+      path_must_exist: true
+      description: Chromap reference FASTA.
+      category: references
+    - name: chromap_index
+      cli_flag: --chromap-index
+      type: file
+      default: /data/atac-seq/benchmarks/pbmc_unsorted_3k_100k/chromap_index/genome.index
+      path_must_exist: true
+      description: Chromap index.
+      category: references
+    - name: atac_whitelist
+      cli_flag: --atac-whitelist
+      type: file
+      default: /data/atac-seq/benchmarks/pbmc_unsorted_3k_100k/chromap_index/737K-arc-v1_atac.txt
+      path_must_exist: true
+      description: ARC ATAC whitelist.
+      category: references
+    - name: atac_to_gex
+      cli_flag: --atac-to-gex
+      type: file
+      default: /data/atac-seq/benchmarks/pbmc_unsorted_3k_100k/chromap_index/atac2gex.tsv
+      path_must_exist: true
+      description: ATAC-to-GEX barcode translation table.
+      category: references
+    - name: threads
+      cli_flag: --threads
+      type: int
+      default: 16
+      description: STAR thread count. Use provenance for production values.
+      category: performance
+    - name: chromap_threads
+      cli_flag: --chromap-threads
+      type: int
+      default: 16
+      description: Chromap thread count. Use provenance for production values.
+      category: performance
+    - name: chromap_low_mem
+      cli_flag: --chromap-low-mem
+      type: bool
+      default: true
+      description: Enable Chromap low-memory spill mode.
+      category: performance
+    - name: chromap_low_mem_ram
+      cli_flag: --chromap-low-mem-ram
+      type: int
+      default: 0
+      description: Low-memory RAM threshold in bytes; 0 uses Chromap defaults.
+      category: performance
+    - name: chromap_macs3_frag_low_mem
+      cli_flag: --chromap-macs3-frag-low-mem
+      type: bool
+      default: true
+      description: Enable low-memory MACS3 fragment peak workspace.
+      category: performance
+    - name: chromap_start_mode
+      cli_flag: --chromap-start-mode
+      type: enum
+      default: concurrent
+      choices:
+      - concurrent
+      - postMapping
+      description: STAR/Chromap scheduling mode.
+      category: performance
+    - name: skip_build
+      cli_flag: --skip-build
+      type: bool
+      default: true
+      description: Use the existing Multiomics binary instead of rebuilding.
+      category: performance
+    - name: chromap_macs3_frag_qvalue
+      cli_flag: --chromap-macs3-frag-qvalue
+      type: float
+      default: 0
+      skip_when_default: true
+      min_value: 0
+      max_value: 1
+      description: MACS3 FRAG q-value/FDR peak selection threshold. 0 disables q-value
+        mode and preserves default p-value mode.
+      category: peak_calling
+    - name: force
+      cli_flag: --force
+      type: bool
+      default: false
+      description: Regenerate outputs.
+      category: execution
+  - id: multiomics-count
+    title: Multiomics count (single run from an experiment file)
+    purpose: Run processing, packaging and analysis for one capture from an experiment file with the
+      multiomics executable; the assay profile, libraries, reference and options come from the file.
+    kind: multiomics_recipe
+    entry_script: build/native/multiomics
+    runtime_class: production
+    benchmark_policy: serial_required
+    default_visible: true
+    command_template:
+      - "{entry_script}"
+      - count
+    parameter_groups:
+      - name: required
+        title: Required Inputs
+        parameters: [experiment, out_dir]
+      - name: options
+        title: Options
+        parameters: [reference, threads, stop_after, verify_reference]
+      - name: execution
+        title: Execution
+        parameters: [dry_run, resume]
+    parameters:
+      - name: experiment
+        cli_flag: --experiment
+        type: file
+        required: true
+        path_must_exist: true
+        description: Experiment file ([run], [libraries], optional [design], [analysis] and
+          [processing-options] sections).
+        category: required
+      - name: out_dir
+        cli_flag: --out-dir
+        type: directory
+        required: true
+        is_output_root: true
+        description: Run directory. It must not exist unless resume is set.
+        category: required
+      - name: reference
+        cli_flag: --reference
+        type: directory
+        required: false
+        description: Reference directory with reference.json (overrides [run] reference).
+        category: options
+      - name: threads
+        cli_flag: --threads
+        type: int
+        required: false
+        min_value: 1
+        description: Thread count for every stage (overrides [run] threads).
+        category: options
+      - name: stop_after
+        cli_flag: --stop-after
+        type: enum
+        required: false
+        choices: [processing, package, analysis]
+        description: Stop after this stage; a later --resume continues from the next one.
+        category: options
+      - name: verify_reference
+        cli_flag: --verify-reference
+        type: enum
+        default: quick
+        skip_when_default: true
+        choices: [quick, full]
+        description: Reference check before the run; full hashes every reference file.
+        category: options
+      - name: dry_run
+        cli_flag: --dry-run
+        type: bool
+        default: true
+        description: Check the experiment and reference and write the rendered commands and plan
+          without running any stage.
+        category: execution
+      - name: resume
+        cli_flag: --resume
+        type: bool
+        default: false
+        description: Continue a stopped, interrupted or failed run in out_dir; refused if the
+          executable, experiment file, reference or rendered commands changed.
+        category: execution
+    outputs:
+      - name: run_record
+        artifact_type: json
+        path_template: "{out_dir}/multiomics_run.json"
+        description: Run record (schema multiomics-run/1) with stages, status and output hashes.
+      - name: outs
+        artifact_type: directory
+        path_template: "{out_dir}/outs"
+        description: Links to the final outputs and summary.json.
+      - name: rendered
+        artifact_type: directory
+        path_template: "{out_dir}/rendered"
+        description: The rendered stage commands, library table and plan.
+    docs:
+      - path: README.md
+        description: Single run section.
+      - path: docs/ARCHITECTURE.md
+        description: The single-run command.

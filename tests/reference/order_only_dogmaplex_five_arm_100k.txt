@@ -1,0 +1,7 @@
+# Order-only list for fixture dogmaplex_five_arm_100k (G0, 2026-09-28).
+# Files that differed byte for byte between two runs of the reference binary
+# (c392508f) and were equal after canonical ordering. "<path><TAB><method>";
+# methods: lines (same lines, any order), mex (same header and (feature, barcode,
+# value) entries). Derived with scripts/compare_composition_outputs.py
+# --derive-order-only from /data/single_binary_reference_20260928/dogmaplex_five_arm_100k/run{1,2}.
+# No file differed in order between the two runs.

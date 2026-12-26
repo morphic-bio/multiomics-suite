@@ -1,0 +1,122 @@
+rows of the file:
+1: chr1	100	200	a	1
+2: chr1	200	346	z	1
+3: chr1	300	447	a	1
+4: chr1	400	548	b	1
+5: chr1	500	793	a	3
+6: chr1	600	894	b	1
+7: chr1	700	995	z	1
+8: chr2	100	246	b	1
+9: chr2	200	400	a	1
+10: chr2	300	350	b	2
+
+## every line, cells a and b 
+ CB frequency_count mononucleosomal nucleosome_free reads_count
+  a               4               2               1           6
+  b               4               1               2           5
+
+## every line, no cell list 
+ CB frequency_count mononucleosomal nucleosome_free reads_count
+  a               4               2               1           6
+  b               4               1               2           5
+  z               2               0               1           2
+
+## max_lines = 1 , cells a and b 
+ CB frequency_count mononucleosomal nucleosome_free reads_count
+  a               1               0               1           1
+  b               0               0               0           0
+
+## max_lines = 2 , cells a and b 
+ CB frequency_count mononucleosomal nucleosome_free reads_count
+  a               1               0               1           1
+  b               0               0               0           0
+
+## max_lines = 3 , cells a and b 
+ CB frequency_count mononucleosomal nucleosome_free reads_count
+  a               2               0               1           2
+  b               0               0               0           0
+
+## max_lines = 4 , cells a and b 
+ CB frequency_count mononucleosomal nucleosome_free reads_count
+  a               2               0               1           2
+  b               1               1               0           1
+
+## max_lines = 5 , cells a and b 
+ CB frequency_count mononucleosomal nucleosome_free reads_count
+  a               3               1               1           5
+  b               1               1               0           1
+
+## max_lines = 6 , cells a and b 
+ CB frequency_count mononucleosomal nucleosome_free reads_count
+  a               3               1               1           5
+  b               2               1               0           2
+
+## max_lines = 7 , cells a and b 
+ CB frequency_count mononucleosomal nucleosome_free reads_count
+  a               3               1               1           5
+  b               2               1               0           2
+
+## max_lines = 8 , cells a and b 
+ CB frequency_count mononucleosomal nucleosome_free reads_count
+  a               3               1               1           5
+  b               3               1               1           3
+
+## max_lines = 9 , cells a and b 
+ CB frequency_count mononucleosomal nucleosome_free reads_count
+  a               4               2               1           6
+  b               3               1               1           3
+
+## max_lines = 10 , cells a and b 
+ CB frequency_count mononucleosomal nucleosome_free reads_count
+  a               4               2               1           6
+  b               4               1               2           5
+
+## max_lines = 11 , cells a and b 
+ CB frequency_count mononucleosomal nucleosome_free reads_count
+  a               4               2               1           6
+  b               4               1               2           5
+
+## max_lines = 1 , no cell list 
+ CB frequency_count mononucleosomal nucleosome_free reads_count
+  a               1               0               1           1
+
+## max_lines = 2 , no cell list 
+ CB frequency_count mononucleosomal nucleosome_free reads_count
+  a               1               0               1           1
+  z               1               0               1           1
+
+## max_lines = 3 , no cell list 
+ CB frequency_count mononucleosomal nucleosome_free reads_count
+  a               2               0               1           2
+  z               1               0               1           1
+
+## two header lines, max_lines = 1 , cells a and b 
+ CB frequency_count mononucleosomal nucleosome_free reads_count
+  a               1               0               1           1
+  b               0               0               0           0
+
+## two header lines, max_lines = 2 , cells a and b 
+ CB frequency_count mononucleosomal nucleosome_free reads_count
+  a               1               0               1           1
+  b               0               0               0           0
+
+## two header lines, max_lines = 3 , cells a and b 
+ CB frequency_count mononucleosomal nucleosome_free reads_count
+  a               2               0               1           2
+  b               0               0               0           0
+
+## two header lines, max_lines = 4 , cells a and b 
+ CB frequency_count mononucleosomal nucleosome_free reads_count
+  a               2               0               1           2
+  b               1               1               0           1
+
+## two header lines, max_lines = 5 , cells a and b 
+ CB frequency_count mononucleosomal nucleosome_free reads_count
+  a               3               1               1           5
+  b               1               1               0           1
+
+header file: ok 
+
+round(2.5) = 2  round(3.5) = 4 
+
+Signac 1.15.0 

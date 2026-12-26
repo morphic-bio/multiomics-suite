@@ -1,0 +1,397 @@
+{
+  "native": {},
+  "seurat": {
+    "normalization.method": {
+      "target": "rna-norm",
+      "type": "string",
+      "values": {
+        "LogNormalize": "shifted-log"
+      }
+    },
+    "NormalizeData.normalization.method": {
+      "target": "rna-norm",
+      "type": "string",
+      "values": {
+        "LogNormalize": "shifted-log"
+      }
+    },
+    "scale.factor": {
+      "target": "rna-target-sum",
+      "type": "positive_number"
+    },
+    "NormalizeData.scale.factor": {
+      "target": "rna-target-sum",
+      "type": "positive_number"
+    },
+    "selection.method": {
+      "target": "rna-hvg",
+      "type": "string",
+      "values": {
+        "vst": "vst"
+      }
+    },
+    "FindVariableFeatures.selection.method": {
+      "target": "rna-hvg",
+      "type": "string",
+      "values": {
+        "vst": "vst"
+      }
+    },
+    "nfeatures": {
+      "target": "rna-n-hvg",
+      "type": "positive_integer"
+    },
+    "FindVariableFeatures.nfeatures": {
+      "target": "rna-n-hvg",
+      "type": "positive_integer"
+    },
+    "npcs": {
+      "target": "rna-n-pcs",
+      "type": "positive_integer",
+      "set": {
+        "rna-reduction": "pca"
+      }
+    },
+    "RunPCA.npcs": {
+      "target": "rna-n-pcs",
+      "type": "positive_integer",
+      "set": {
+        "rna-reduction": "pca"
+      }
+    },
+    "scale.max": {
+      "target": "rna-pca-clip",
+      "type": "positive_number",
+      "note": "Native PCA clips both tails at +/- this value; Seurat ScaleData caps the upper tail. Algorithmic parity is not implied; zero is rejected because native zero disables clipping."
+    },
+    "ScaleData.scale.max": {
+      "target": "rna-pca-clip",
+      "type": "positive_number",
+      "note": "Native PCA clips both tails at +/- this value; Seurat ScaleData caps the upper tail. Algorithmic parity is not implied; zero is rejected because native zero disables clipping."
+    },
+    "k.param": {
+      "target": "knn-k",
+      "type": "positive_integer",
+      "note": "Applies to each native modality graph; WNN has its own wnn-k parameter."
+    },
+    "FindNeighbors.k.param": {
+      "target": "knn-k",
+      "type": "positive_integer",
+      "note": "Applies to each native modality graph; WNN has its own wnn-k parameter."
+    },
+    "compute.SNN": {
+      "target": "graph",
+      "type": "boolean",
+      "values": {
+        "true": "snn",
+        "false": "knn"
+      }
+    },
+    "FindNeighbors.compute.SNN": {
+      "target": "graph",
+      "type": "boolean",
+      "values": {
+        "true": "snn",
+        "false": "knn"
+      }
+    },
+    "nn.method": {
+      "target": "knn-method",
+      "type": "string",
+      "values": {
+        "rann": "exact"
+      },
+      "note": "Exact Euclidean search; does not reproduce RANN implementation details. Annoy is unsupported."
+    },
+    "FindNeighbors.nn.method": {
+      "target": "knn-method",
+      "type": "string",
+      "values": {
+        "rann": "exact"
+      },
+      "note": "Exact Euclidean search; does not reproduce RANN implementation details. Annoy is unsupported."
+    },
+    "resolution": {
+      "target": "resolution",
+      "type": "positive_number",
+      "note": "One global resolution applies to all native clusterings; separate per-graph resolutions are unsupported."
+    },
+    "FindClusters.resolution": {
+      "target": "resolution",
+      "type": "positive_number",
+      "note": "One global resolution applies to all native clusterings; separate per-graph resolutions are unsupported."
+    },
+    "algorithm": {
+      "target": "cluster",
+      "type": "positive_integer",
+      "values": {
+        "1": "louvain",
+        "4": "leiden"
+      },
+      "note": "Selects the native algorithm family; SLM and Seurat implementation parity are unsupported."
+    },
+    "FindClusters.algorithm": {
+      "target": "cluster",
+      "type": "positive_integer",
+      "values": {
+        "1": "louvain",
+        "4": "leiden"
+      },
+      "note": "Selects the native algorithm family; SLM and Seurat implementation parity are unsupported."
+    },
+    "RunTFIDF.method": {
+      "target": "atac-norm",
+      "type": "positive_integer",
+      "values": {
+        "1": "log-tfidf",
+        "2": "tf-logidf",
+        "3": "logtf-logidf",
+        "4": "idf"
+      }
+    },
+    "RunTFIDF.scale.factor": {
+      "target": "atac-scale-factor",
+      "type": "positive_number"
+    },
+    "RunSVD.n": {
+      "target": "atac-n-comps",
+      "type": "positive_integer",
+      "set": {
+        "atac-reduction": "lsi"
+      }
+    },
+    "k.nn": {
+      "target": "wnn-k",
+      "type": "positive_integer",
+      "set": {
+        "joint": "wnn"
+      }
+    },
+    "FindMultiModalNeighbors.k.nn": {
+      "target": "wnn-k",
+      "type": "positive_integer",
+      "set": {
+        "joint": "wnn"
+      }
+    },
+    "knn.range": {
+      "target": "wnn-k-range",
+      "type": "positive_integer"
+    },
+    "FindMultiModalNeighbors.knn.range": {
+      "target": "wnn-k-range",
+      "type": "positive_integer"
+    },
+    "min.dist": {
+      "target": "umap-min-dist",
+      "type": "nonnegative_number"
+    },
+    "RunUMAP.min.dist": {
+      "target": "umap-min-dist",
+      "type": "nonnegative_number"
+    },
+    "percent.mt.max": {
+      "target": "max-rna-pct-mito",
+      "type": "percentage",
+      "note": "Explicit inclusive upper bound on RNA mitochondrial percentage; native MAD otherwise remains in effect."
+    },
+    "nCount_RNA.min": {
+      "target": "min-rna-counts",
+      "type": "nonnegative_number"
+    },
+    "nFeature_RNA.min": {
+      "target": "min-rna-genes",
+      "type": "nonnegative_integer"
+    },
+    "dims": {
+      "unsupported": "Native run currently applies its own component selection to all modality graphs; arbitrary Seurat graph-specific dimensions/reductions cannot be represented. Use explicit native reduction/component settings only after reviewing this difference."
+    },
+    "FindNeighbors.dims": {
+      "unsupported": "Native run currently applies its own component selection to all modality graphs; arbitrary Seurat graph-specific dimensions/reductions cannot be represented. Use explicit native reduction/component settings only after reviewing this difference."
+    },
+    "reduction": {
+      "unsupported": "Native run currently applies its own component selection to all modality graphs; arbitrary Seurat graph-specific dimensions/reductions cannot be represented. Use explicit native reduction/component settings only after reviewing this difference."
+    },
+    "FindNeighbors.reduction": {
+      "unsupported": "Native run currently applies its own component selection to all modality graphs; arbitrary Seurat graph-specific dimensions/reductions cannot be represented. Use explicit native reduction/component settings only after reviewing this difference."
+    },
+    "dims.list": {
+      "unsupported": "Native run currently applies its own component selection to all modality graphs; arbitrary Seurat graph-specific dimensions/reductions cannot be represented. Use explicit native reduction/component settings only after reviewing this difference."
+    },
+    "FindMultiModalNeighbors.dims.list": {
+      "unsupported": "Native run currently applies its own component selection to all modality graphs; arbitrary Seurat graph-specific dimensions/reductions cannot be represented. Use explicit native reduction/component settings only after reviewing this difference."
+    },
+    "reduction.list": {
+      "unsupported": "Native run currently applies its own component selection to all modality graphs; arbitrary Seurat graph-specific dimensions/reductions cannot be represented. Use explicit native reduction/component settings only after reviewing this difference."
+    },
+    "FindMultiModalNeighbors.reduction.list": {
+      "unsupported": "Native run currently applies its own component selection to all modality graphs; arbitrary Seurat graph-specific dimensions/reductions cannot be represented. Use explicit native reduction/component settings only after reviewing this difference."
+    },
+    "test.use": {
+      "unsupported": "Marker/test-specific settings are outside the run-command spec v1; use the differential command or explicit native marker options. No silent approximation is made."
+    },
+    "FindMarkers.test.use": {
+      "unsupported": "Marker/test-specific settings are outside the run-command spec v1; use the differential command or explicit native marker options. No silent approximation is made."
+    },
+    "logfc.threshold": {
+      "unsupported": "Marker/test-specific settings are outside the run-command spec v1; use the differential command or explicit native marker options. No silent approximation is made."
+    },
+    "FindMarkers.logfc.threshold": {
+      "unsupported": "Marker/test-specific settings are outside the run-command spec v1; use the differential command or explicit native marker options. No silent approximation is made."
+    },
+    "min.pct": {
+      "unsupported": "Marker/test-specific settings are outside the run-command spec v1; use the differential command or explicit native marker options. No silent approximation is made."
+    },
+    "FindMarkers.min.pct": {
+      "unsupported": "Marker/test-specific settings are outside the run-command spec v1; use the differential command or explicit native marker options. No silent approximation is made."
+    },
+    "prune.SNN": {
+      "unsupported": "No equivalent configurable native run behavior in spec v1."
+    },
+    "FindNeighbors.prune.SNN": {
+      "unsupported": "No equivalent configurable native run behavior in spec v1."
+    },
+    "vars.to.regress": {
+      "unsupported": "No equivalent configurable native run behavior in spec v1."
+    },
+    "ScaleData.vars.to.regress": {
+      "unsupported": "No equivalent configurable native run behavior in spec v1."
+    },
+    "features": {
+      "unsupported": "No equivalent configurable native run behavior in spec v1."
+    },
+    "ScaleData.features": {
+      "unsupported": "No equivalent configurable native run behavior in spec v1."
+    },
+    "FindTopFeatures.min.cutoff": {
+      "unsupported": "No equivalent configurable native run behavior in spec v1."
+    }
+  },
+  "snapatac2": {
+    "n_comps": {
+      "target": "atac-n-comps",
+      "type": "positive_integer",
+      "set": {
+        "atac-reduction": "spectral"
+      },
+      "note": "Native spectral embedding uses its selected ATAC count matrix; a dialect does not switch to the tutorial tile matrix or imply spectral parity."
+    },
+    "tl.spectral.n_comps": {
+      "target": "atac-n-comps",
+      "type": "positive_integer",
+      "set": {
+        "atac-reduction": "spectral"
+      },
+      "note": "Native spectral embedding uses its selected ATAC count matrix; a dialect does not switch to the tutorial tile matrix or imply spectral parity."
+    },
+    "n_features": {
+      "target": "atac-feature-value",
+      "type": "positive_integer",
+      "set": {
+        "atac-features": "top-n"
+      },
+      "note": "Selects the native count-ranked feature set; upstream feature blacklists/iterative selection are not implied."
+    },
+    "pp.select_features.n_features": {
+      "target": "atac-feature-value",
+      "type": "positive_integer",
+      "set": {
+        "atac-features": "top-n"
+      },
+      "note": "Selects the native count-ranked feature set; upstream feature blacklists/iterative selection are not implied."
+    },
+    "n_neighbors": {
+      "target": "knn-k",
+      "type": "positive_integer"
+    },
+    "pp.knn.n_neighbors": {
+      "target": "knn-k",
+      "type": "positive_integer"
+    },
+    "resolution": {
+      "target": "resolution",
+      "type": "positive_number",
+      "set": {
+        "cluster": "leiden"
+      },
+      "note": "One global resolution applies to all native clusterings; upstream graph weighting/defaults are not implied."
+    },
+    "tl.leiden.resolution": {
+      "target": "resolution",
+      "type": "positive_number",
+      "set": {
+        "cluster": "leiden"
+      },
+      "note": "One global resolution applies to all native clusterings; upstream graph weighting/defaults are not implied."
+    },
+    "pp.knn.method": {
+      "target": "knn-method",
+      "type": "string",
+      "values": {
+        "kdtree": "exact"
+      },
+      "note": "Exact Euclidean search using the native backend; approximate upstream backends are unsupported."
+    },
+    "tl.umap.min_dist": {
+      "target": "umap-min-dist",
+      "type": "nonnegative_number"
+    },
+    "min_tsse": {
+      "target": "min-tsse",
+      "type": "nonnegative_number"
+    },
+    "pp.filter_cells.min_tsse": {
+      "target": "min-tsse",
+      "type": "nonnegative_number"
+    },
+    "min_counts": {
+      "target": "min-atac-fragments",
+      "type": "nonnegative_integer",
+      "note": "Minimum fragment count; comparable with upstream n_fragment only when both use the same fragment definitions and barcodes."
+    },
+    "pp.filter_cells.min_counts": {
+      "target": "min-atac-fragments",
+      "type": "nonnegative_integer",
+      "note": "Minimum fragment count; comparable with upstream n_fragment only when both use the same fragment definitions and barcodes."
+    },
+    "features": {
+      "unsupported": "No equivalent configurable native run behavior in spec v1; this setting must be resolved explicitly."
+    },
+    "tl.spectral.features": {
+      "unsupported": "No equivalent configurable native run behavior in spec v1; this setting must be resolved explicitly."
+    },
+    "use_dims": {
+      "unsupported": "No equivalent configurable native run behavior in spec v1; this setting must be resolved explicitly."
+    },
+    "pp.knn.use_dims": {
+      "unsupported": "No equivalent configurable native run behavior in spec v1; this setting must be resolved explicitly."
+    },
+    "use_rep": {
+      "unsupported": "No equivalent configurable native run behavior in spec v1; this setting must be resolved explicitly."
+    },
+    "pp.knn.use_rep": {
+      "unsupported": "No equivalent configurable native run behavior in spec v1; this setting must be resolved explicitly."
+    },
+    "max_counts": {
+      "unsupported": "No equivalent configurable native run behavior in spec v1; this setting must be resolved explicitly."
+    },
+    "pp.filter_cells.max_counts": {
+      "unsupported": "No equivalent configurable native run behavior in spec v1; this setting must be resolved explicitly."
+    },
+    "pp.select_features.blacklist": {
+      "unsupported": "No equivalent configurable native run behavior in spec v1; this setting must be resolved explicitly."
+    },
+    "pp.select_features.whitelist": {
+      "unsupported": "No equivalent configurable native run behavior in spec v1; this setting must be resolved explicitly."
+    },
+    "pp.select_features.iter": {
+      "unsupported": "No equivalent configurable native run behavior in spec v1; this setting must be resolved explicitly."
+    },
+    "tl.spectral.distance_metric": {
+      "unsupported": "No equivalent configurable native run behavior in spec v1; this setting must be resolved explicitly."
+    },
+    "tl.leiden.objective_function": {
+      "unsupported": "No equivalent configurable native run behavior in spec v1; this setting must be resolved explicitly."
+    }
+  }
+}

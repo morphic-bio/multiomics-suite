@@ -1,0 +1,6 @@
+upstream: https://github.com/libscran/umappp
+tag: v3.3.2
+commit: fbbb6dbbc73d5d3ebb113351e256acc083dc6279
+vendored: 2026-09-26
+paths: include LICENSE
+local changes: see MODIFICATIONS.md and umappp_local.patch

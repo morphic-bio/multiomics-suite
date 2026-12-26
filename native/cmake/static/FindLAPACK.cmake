@@ -1,0 +1,9 @@
+# Composed build: LAPACK is the LAPACK part of the pinned static OpenBLAS archive.
+include("${CMAKE_CURRENT_LIST_DIR}/FindBLAS.cmake")
+set(LAPACK_FOUND TRUE)
+set(LAPACK_LINKER_FLAGS "")
+set(LAPACK_LIBRARIES "${BLAS_LIBRARIES}")
+if(NOT TARGET LAPACK::LAPACK)
+  add_library(LAPACK::LAPACK INTERFACE IMPORTED)
+  set_target_properties(LAPACK::LAPACK PROPERTIES INTERFACE_LINK_LIBRARIES "${LAPACK_LIBRARIES}")
+endif()

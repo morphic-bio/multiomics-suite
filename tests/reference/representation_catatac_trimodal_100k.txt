@@ -1,0 +1,18 @@
+# Representation list for fixture catatac_trimodal_100k.
+# "<path><TAB><method>[<TAB>accepted:<id>]"; methods are defined in
+# scripts/compare_composition_outputs.py (--representation).
+#
+# Author-accepted 2026-09-29 (accepted:GM1-20260929-catatac-bam-recompression).
+# In G-M1 of the multiomics candidate built on STAR Suite v1.10.0-rc2 (binary
+# 8142eb8a...), the ATAC BAM written through the statically linked HTSlib 1.23 was
+# 2,647,891 bytes against the reference's 2,648,549 (system libhts.so.3, 1.13).
+# Its entire decompressed BAM was byte-identical (sha256 9145f847...; 11,747,019
+# bytes; 145,114 alignment records). The author accepted the recompression on
+# 29 September 2026: the BAM is compared by its whole decompressed byte stream,
+# which is stricter than the default samtools rule (it includes @PG/@CO), and
+# trimodal_verify.json's atac_bam_size is a representation field. It is removed
+# only when it equals each run's own BAM file size and the BAM is equal by
+# decompressed content; every other field must match. Record:
+# tests/reference/accepted_differences.tsv.
+star_run/atac_possorted.bam	bam-decompressed	accepted:GM1-20260929-catatac-bam-recompression
+trimodal_verify.json	bam-size-field:atac_bam_size=star_run/atac_possorted.bam	accepted:GM1-20260929-catatac-bam-recompression

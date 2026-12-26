@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "synthetic_checks": 4,
+  "actual_groups": 15,
+  "empty_groups": ["14_peaks.narrowPeak", "15_peaks.narrowPeak"],
+  "merged_peaks": 535,
+  "actual_nonempty_union_identical": true,
+  "macs_output_recovery_identical": true,
+  "unexpected_errors_propagate": true
+}

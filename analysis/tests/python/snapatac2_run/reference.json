@@ -1,0 +1,38 @@
+{
+ "seed": 3,
+ "n_genes": 400,
+ "n_top_genes": 120,
+ "input_cells": 77,
+ "kept": 64,
+ "versions": {
+  "snapatac2": "2.8.0",
+  "scanpy": "1.11.5",
+  "igraph": "1.0.0",
+  "MACS3": "3.0.4",
+  "numpy": "1.26.4",
+  "scipy": "1.17.1",
+  "anndata": "0.10.9"
+ },
+ "tiles": 500,
+ "tiles_selected": 496,
+ "spectral_components": 3,
+ "joint_components": 3,
+ "neighbours": 50,
+ "atac_clusters": {
+  "0": 41,
+  "1": 23
+ },
+ "joint_clusters": {
+  "0": 25,
+  "1": 21,
+  "2": 18
+ },
+ "macs3_calls": {
+  "1": 25,
+  "0": 26
+ },
+ "merged_peaks": 28,
+ "genome_size": 266000,
+ "peak_matrix_entries": 1559,
+ "joint_rna_genes": 120
+}

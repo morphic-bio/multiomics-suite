@@ -1,0 +1,2 @@
+star_run_<TS>/chromap_summary.csv	file	accepted:GM1-20260929-chromap-summary-opt-in-hiv
+star_run_<TS>/multiomics_runtime.json	option:--chromapAtacSummary	accepted:GM1-20260929-chromap-summary-opt-in-hiv

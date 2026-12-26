@@ -1,0 +1,149 @@
+{
+  "repository": "https://github.com/morphic-bio/STAR-suite",
+  "commit": "6e8385375942d59b25b90b3aa9db0a87b9fefc7a",
+  "license": "STAR-SUITE-LICENSE",
+  "files": [
+    {
+      "source_path": "core/legacy/source/star_chromap_orchestration.cpp",
+      "path": "native/src/atac_host.cpp",
+      "source_sha256": "b7eccc5fdb727795ce098cb2c55af63e87a224ef2c3c907374011a79b5bb6b8c"
+    },
+    {
+      "source_path": "core/legacy/source/star_chromap_orchestration.h",
+      "path": "native/include/star_chromap_orchestration.h",
+      "source_sha256": "10cf180f0768626c696b3e4a8cc30430bb2f6f3e30df2399f227293867620072"
+    },
+    {
+      "source_path": "core/features/libchromap_contract/include/star_chromap_contract.h",
+      "path": "native/include/star_chromap_contract.h",
+      "source_sha256": "92fcacd43253a5d1ac77497b63c700adb37e455e2faaa83538f9ec69a87b5f9c"
+    },
+    {
+      "source_path": "core/features/libchromap_contract/include/multiome_atac_peak_mex.h",
+      "path": "native/include/multiome_atac_peak_mex.h",
+      "source_sha256": "8516200e03ba480597245f511e26020bebcaf5c0a2868b6d82daf89c8c78db7d"
+    },
+    {
+      "source_path": "core/features/libchromap_contract/src/star_chromap_contract.cpp",
+      "path": "native/src/atac_contract.cpp",
+      "source_sha256": "04a1cc71b577a0b46bac2270dcf9c8145941da6bee4cbe64f0323412ba864e7d"
+    },
+    {
+      "source_path": "core/features/libchromap_contract/src/multiome_atac_peak_mex.cpp",
+      "path": "native/src/atac_peak_mex.cpp",
+      "source_sha256": "4f94469ed733ad5b03e2b590032a9ac25fd0e7ebf0f85f0f5c65cd31fe416be2"
+    },
+    {
+      "source_path": "core/features/libchromap_contract/tools/star_libchromap_contract_runner.cpp",
+      "path": "native/tools/atac_contract_runner.cpp",
+      "source_sha256": "66bad7d04653cca4bbfe57dbc1bc3fdae0e4712908bf7569936d342f2178677e"
+    },
+    {
+      "source_path": "core/features/libchromap_contract/tools/star_multiome_atac_peak_mex.cpp",
+      "path": "native/tools/atac_peak_mex.cpp",
+      "source_sha256": "63b7610b5f5133246e85aac3859106f85739a5900725af2da0dc5e493990f94a"
+    },
+    {
+      "source_path": "core/features/libscrna/include/libscrna/AtacEvidenceFromPeaks.h",
+      "path": "native/include/libscrna/AtacEvidenceFromPeaks.h",
+      "source_sha256": "715963227e6c360cb31b076abccd05e793fd2369c8ddc470555e0405353b6ce4"
+    },
+    {
+      "source_path": "core/features/libscrna/src/AtacEvidenceFromPeaks.cc",
+      "path": "native/src/AtacEvidenceFromPeaks.cc",
+      "source_sha256": "d745ec42cd496f2a7c01ec3f80304e5c881c07e78c0e4cee5ad81af4ebea514a"
+    },
+    {
+      "source_path": "core/legacy/source/input/CbqChromapAdapter.h",
+      "path": "native/include/input/CbqChromapAdapter.h",
+      "source_sha256": "c7ae31866ea542ac7fa8cd34820b1cc48a058a4f558cb3804267ee2fb1dcd5e8"
+    },
+    {
+      "source_path": "core/legacy/source/input/CbqChromapAdapter.cpp",
+      "path": "native/src/CbqChromapAdapter.cpp",
+      "source_sha256": "f1576f74536f2855bfccc7fb87a10b79efca19f244ccdeb12c564565243e44e6"
+    },
+    {
+      "source_path": "core/legacy/source/input/cbq_chromap_adapter_harness.cpp",
+      "path": "native/tools/cbq_chromap_adapter_harness.cpp",
+      "source_sha256": "f732a8e37c9dff1fc1fdfc4b897c0bfbf1d61e5160e70f8400829a9b760188cc"
+    },
+    {
+      "source_path": "tests/run_cbq_chromap_adapter_smoke.sh",
+      "path": "tests/run_cbq_chromap_adapter_smoke.sh",
+      "source_sha256": "d8e7c4b76595a131b0ecd7a002ccd48cc8a7575e1e707f4e41bd3216620ed824"
+    },
+    {
+      "source_path": "core/features/libscrna/tools/scrna_build_atac_evidence.cpp",
+      "path": "native/tools/scrna_build_atac_evidence.cpp",
+      "source_sha256": "16979146460395214bbbe46125ae2163eee2a4bde4322dbd5c9d8aae488c0c69"
+    },
+    {
+      "source_path": "core/features/libscrna/tools/scrna_multiome_combine.cpp",
+      "path": "native/tools/scrna_multiome_combine.cpp",
+      "source_sha256": "ca0691a6aad8f7ad4595fab207af8ee9e90434c2f725b6e1abaf146c19964117"
+    },
+    {
+      "source_path": "core/features/libscrna/tools/scrna_compare_multiome_calls.cpp",
+      "path": "native/tools/scrna_compare_multiome_calls.cpp",
+      "source_sha256": "3f28d6c73e6609efd6a2a7345d77e112619b9450d29cbda75e3639505848375b"
+    },
+    {
+      "source_path": "core/features/libscrna/tools/scrna_arc_barcode_table.cpp",
+      "path": "native/tools/scrna_arc_barcode_table.cpp",
+      "source_sha256": "af3f4306087ac908664d6c2ee623b9362345b2f92bee6496b8cc7a815a752d4f"
+    },
+    {
+      "source_path": "core/features/libscrna/tools/scrna_build_gex_evidence.cpp",
+      "path": "native/tools/scrna_build_gex_evidence.cpp",
+      "source_sha256": "3f11c0f50ce2bf58fa8c8c4eeac50d5fe8d3e6e74badedffb5e3a2886d76d842"
+    },
+    {
+      "source_path": "tests/run_star_chromap_macs3_lowmem_smoke_100k.sh",
+      "path": "tests/run_star_chromap_macs3_lowmem_smoke_100k.sh",
+      "source_sha256": "97e2c41888630b32848b32a21cd9f1a08857546adb83f7614f32426970d1c4e4"
+    },
+    {
+      "source_path": "tests/run_star_libchromap_cbq_contract_smoke.sh",
+      "path": "tests/run_star_libchromap_cbq_contract_smoke.sh",
+      "source_sha256": "89805a8655237ea3ce020dfbf34691562dddf4c3c63a3bded03488f431007c9c"
+    },
+    {
+      "source_path": "tests/test_star_multiome_atac_peak_mex_signac_profile.sh",
+      "path": "tests/test_star_multiome_atac_peak_mex_signac_profile.sh",
+      "source_sha256": "2380c008bf9b1d4a47b9c4c44bc5a5d8736023b43942a9d01c090fd5f2503114"
+    },
+    {
+      "source_path": "tests/test_catatac_trimodal_downsample_smoke.sh",
+      "path": "tests/test_catatac_trimodal_downsample_smoke.sh",
+      "source_sha256": "56fd16c8496f2b348f357e61da2f13059e4f2d3f692fde0ff5ebb46fb2984733"
+    },
+    {
+      "source_path": "tests/catatac_trimodal_downsample_verify.py",
+      "path": "tests/catatac_trimodal_downsample_verify.py",
+      "source_sha256": "809d2e5db405de0c34567c35d4c214d4e32829e39cd44547138829616b5508bb"
+    },
+    {
+      "source_path": "tests/multi_feature/test_hiv_dogma_four_arm_table_smoke.sh",
+      "path": "tests/multi_feature/test_hiv_dogma_four_arm_table_smoke.sh",
+      "source_sha256": "49c9275e21663b90a047b947fd0e8464524f59adada432bb43003b1687c49c6b"
+    },
+    {
+      "source_path": "mcp_server/workflows/morphic_multiome.yaml",
+      "path": "mcp_server/workflows/morphic_multiome.yaml",
+      "source_sha256": "c7538e76fa55248c34e20431703c588fdeea39e3532f73574f8ed0a77769e035"
+    },
+    {
+      "source_path": "docs/LIBCHROMAP_CONTRACT.md",
+      "path": "docs/LIBCHROMAP_CONTRACT.md",
+      "source_sha256": "d56e041c5ee890062c3a5ef4094c8190bd66db8eab5e4ba4b83ece87a29a2f8b"
+    },
+    {
+      "source_commit": "7da2e6a9f27f8b38658dd1098b0d515d4857020e",
+      "source_path": "tests/test_ambient_fdr_anndata_mudata.py",
+      "path": "tests/test_ambient_fdr_mudata.py",
+      "source_sha256": "8c6dc941b834ae97408a1679c249919d47a07c6d1cd1ea6e04798b2ac0780ad2",
+      "move_scope": "MuData half; local pre-annotated RNA fixture replaces STAR AnnData integration setup"
+    }
+  ]
+}

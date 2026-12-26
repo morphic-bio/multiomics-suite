@@ -1,0 +1,15 @@
+# Composed build: the builder's static HDF5 (MULTIOMICS_HDF5_PREFIX), built from the
+# pinned tarball. Nothing on the host is searched.
+if(NOT MULTIOMICS_HDF5_PREFIX OR NOT EXISTS "${MULTIOMICS_HDF5_PREFIX}/lib/libhdf5.a")
+  message(FATAL_ERROR "MULTIOMICS_HDF5_PREFIX must hold the builder's static HDF5 (lib/libhdf5.a)")
+endif()
+set(HDF5_FOUND TRUE)
+set(HDF5_C_FOUND TRUE)
+set(HDF5_VERSION "${MULTIOMICS_HDF5_VERSION}")
+set(HDF5_INCLUDE_DIRS "${MULTIOMICS_HDF5_PREFIX}/include")
+set(HDF5_C_INCLUDE_DIRS "${HDF5_INCLUDE_DIRS}")
+set(HDF5_DEFINITIONS "")
+set(HDF5_C_DEFINITIONS "")
+set(HDF5_LIBRARIES "${MULTIOMICS_HDF5_PREFIX}/lib/libhdf5.a;z;dl;m;pthread")
+set(HDF5_C_LIBRARIES "${HDF5_LIBRARIES}")
+message(STATUS "HDF5 ${HDF5_VERSION}: static ${MULTIOMICS_HDF5_PREFIX}/lib/libhdf5.a")

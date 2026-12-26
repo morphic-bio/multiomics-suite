@@ -1,0 +1,42 @@
+cells	250
+graph_entries	5246
+snap_min_cluster_size	40
+call:leidenalg	sc.tl.leiden(a)
+call:leidenalg_res2	sc.tl.leiden(a, resolution=2)
+call:leidenalg_iter2	sc.tl.leiden(a, n_iterations=2)
+call:leidenalg_unit	sc.tl.leiden(a, use_weights=False)
+call:igraph2	sc.tl.leiden(a, flavor="igraph", n_iterations=2)
+call:igraph	sc.tl.leiden(a, flavor="igraph")
+call:igraph2_unit	sc.tl.leiden(a, flavor="igraph", n_iterations=2, use_weights=False)
+call:snap	snap.tl.leiden(connectivities, min_cluster_size=40, inplace=False)
+clusters:leidenalg_s0	5
+clusters:leidenalg_s1	5
+clusters:leidenalg_s2	5
+clusters:leidenalg_s3	5
+clusters:leidenalg_res2_s1	12
+clusters:leidenalg_iter2_s1	5
+clusters:leidenalg_unit_s1	5
+clusters:igraph2_s0	5
+clusters:igraph2_s1	5
+clusters:igraph2_s2	5
+clusters:igraph2_s3	5
+clusters:igraph_s0	5
+clusters:igraph_s1	5
+clusters:igraph2_unit_s1	5
+clusters:snap_s0	4
+cells_without_label:snap_s0	12
+clusters:snap_s1	4
+cells_without_label:snap_s1	12
+clusters:snap_s2	4
+cells_without_label:snap_s2	18
+clusters:snap_s3	4
+cells_without_label:snap_s3	18
+version:scanpy	1.11.5
+version:snapatac2	2.8.0
+version:leidenalg	0.12.0
+version:igraph	1.0.0
+version:anndata	0.10.9
+version:numpy	1.26.4
+version:scipy	1.17.1
+version:scikit-learn	1.9.1
+version:umap-learn	0.5.12

@@ -1,0 +1,3 @@
+id,name,sequence,feature_type,target_gene
+AB_CD29,CD29,ACGTACGT,Antibody Capture,ITGB1
+AB_CD46,CD46,TGCATGCA,Antibody Capture,CD46

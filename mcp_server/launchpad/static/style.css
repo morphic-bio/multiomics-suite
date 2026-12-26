@@ -1,0 +1,288 @@
+:root {
+  --bg: #101418;
+  --panel: #18202b;
+  --text: #e8edf2;
+  --muted: #9aa9b8;
+  --accent: #45b7a4;
+  --border: #33404e;
+  --err: #ff6b64;
+  --ok: #4cc26f;
+  --font: ui-sans-serif, system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --mono: ui-monospace, "Cascadia Code", "Source Code Pro", Menlo, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  line-height: 1.45;
+}
+
+.app {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1.25rem 1.5rem 3rem;
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.75rem 1.5rem;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 1rem;
+}
+
+.header h1 {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 650;
+}
+
+.tagline {
+  margin: 0;
+  flex: 1 1 220px;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.launchpad-tabs {
+  display: flex;
+  gap: 0.5rem;
+  margin: 0 0 1rem;
+}
+
+.tab {
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.45rem 0.8rem;
+  background: transparent;
+  color: var(--text);
+}
+
+.tab-active {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.toolbar {
+  margin-bottom: 1rem;
+}
+
+.recipe-toolbar,
+.recipe-meta-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+}
+
+.recipe-meta-bar {
+  margin: -0.25rem 0 1rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.field-inline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.field-inline select {
+  flex: 1 1 300px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.recipe-filter {
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.main-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: 1rem;
+  align-items: start;
+}
+
+@media (max-width: 900px) {
+  .main-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.panel {
+  min-width: 0;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1rem 1.25rem;
+}
+
+.panel h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1.08rem;
+}
+
+.param-group {
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.75rem 1rem;
+  margin-bottom: 1rem;
+}
+
+.param-group legend {
+  padding: 0 0.35rem;
+  font-weight: 650;
+  font-size: 0.9rem;
+}
+
+.field {
+  min-width: 0;
+  margin-bottom: 0.75rem;
+}
+
+.field label {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.35rem;
+}
+
+.label-text {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.label-text .req {
+  color: var(--err);
+}
+
+input[type="text"],
+input[type="number"],
+select {
+  width: 100%;
+  max-width: 32rem;
+  align-self: flex-end;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  padding: 0.45rem 0.55rem;
+}
+
+input[type="checkbox"] {
+  width: 1rem;
+  height: 1rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.btn {
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.5rem 1rem;
+  background: transparent;
+  color: var(--text);
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.btn.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #07110f;
+}
+
+.btn:hover {
+  border-color: var(--accent);
+}
+
+.help-section {
+  margin-bottom: 1rem;
+}
+
+.help-section h3,
+.output-panel h2 {
+  margin: 0 0 0.5rem;
+  font-size: 0.95rem;
+}
+
+.help-desc,
+.help-meta {
+  color: var(--muted);
+  margin: 0.25rem 0;
+}
+
+.output-panel {
+  margin-top: 1rem;
+}
+
+.err {
+  color: var(--err);
+}
+
+.cmd-block,
+.json-block {
+  overflow-x: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.75rem;
+  font-family: var(--mono);
+  font-size: 0.82rem;
+}
+
+@media (max-width: 520px) {
+  .app {
+    padding: 1rem 0.75rem 2rem;
+  }
+
+  .panel {
+    padding: 0.85rem;
+  }
+
+  .param-group {
+    padding: 0.7rem;
+  }
+
+  .field-inline {
+    align-items: stretch;
+    width: 100%;
+  }
+
+  .field-inline > span {
+    flex: 0 0 100%;
+  }
+
+  .field-inline select {
+    flex-basis: 100%;
+    width: 100%;
+  }
+
+  .btn {
+    flex: 1 1 10rem;
+  }
+}

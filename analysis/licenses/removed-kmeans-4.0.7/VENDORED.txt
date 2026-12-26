@@ -1,0 +1,5 @@
+upstream: https://github.com/libscran/kmeans
+tag: v4.0.7
+commit: 0f427abb2a66f5e820a64338543d838a5eca4c99
+vendored: 2026-09-26
+paths: include LICENSE

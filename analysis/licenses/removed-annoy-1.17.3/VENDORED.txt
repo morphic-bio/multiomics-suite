@@ -1,0 +1,12 @@
+upstream: https://github.com/spotify/annoy
+tag: v1.17.3
+commit: 75429e5dc930754698f1d37c44ea189a7521c7a3 (2023-06-14)
+licence: Apache-2.0 (LICENSE at the tag; the header of src/annoylib.h says the same; the repository has no NOTICE file)
+vendored: 2026-10-13
+paths: src/annoylib.h src/kissrandom.h LICENSE
+not vendored: src/mman.h (a port of mmap for Windows, included by annoylib.h on Windows only), the Python, Lua and Go modules
+local changes: none
+why this tag: it is the Annoy release that RcppAnnoy 0.0.22 bundles according to RcppAnnoy's NEWS (0.0.21:
+  "Upstream code was update to Annoy 1.17.3"; 0.0.22 changes documentation macros only), and Seurat 5.3.0
+  searches neighbours through RcppAnnoy. The lists this copy returns were compared with Seurat's (see
+  METHODS.md, "Annoy neighbours").

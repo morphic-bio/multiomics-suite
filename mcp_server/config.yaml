@@ -1,0 +1,18 @@
+server:
+  host: "127.0.0.1"
+  port: 8875
+  auth_token: "${MCP_AUTH_TOKEN}"
+  transport: "http"
+  public_discovery: true
+
+paths:
+  temp_root: "/tmp"
+
+trusted_roots:
+  - "/data/multiomics-suite"
+  - "/data/morphic-recipes"
+  - "/data/STAR-suite"
+  - "/data/Chromap-suite"
+  - "/data"
+  - "/storage"
+  - "/tmp"

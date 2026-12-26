@@ -1,0 +1,10 @@
+{
+  "chain_file": "feature_reference.R",
+  "chain_sha256": "9c0519b201c22f096cfecf191a9e425619cbb2c9258c0ab75eb7ce42b514cfb0",
+  "outputs": {
+    "background.txt": "1aa32b30f9f950dcd398abc94f243d3466e8c9c15a1db35b898a90150e35618a",
+    "licenses.json": "aaf6cc19badfcba01402cec911bc0371e03fcac84c36306b03bfff0e345fa7d2",
+    "protein_dsb.tsv": "c341fe6d2dd15ab04bdbb33110aab88954b346d462068f7751193f4937b02a39"
+  },
+  "fixture_sha256": "07634c61da4f858a7c5cf425dfc5f0b672a13080feba0eefabcbcb54be9cfb07"
+}

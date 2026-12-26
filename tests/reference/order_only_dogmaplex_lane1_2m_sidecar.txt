@@ -1,0 +1,50 @@
+# Order-only list for fixture dogmaplex_lane1_2m_sidecar (G0, 2026-09-28).
+# Files that differed byte for byte between two runs of the reference binary
+# (c392508f) and were equal after canonical ordering. "<path><TAB><method>";
+# methods: lines (same lines, any order), mex (same header and (feature, barcode,
+# value) entries). Derived with scripts/compare_composition_outputs.py
+# --derive-order-only from /data/single_binary_reference_20260928/dogmaplex_lane1_2m_sidecar/run{1,2}.
+cr_assign/Antibody_Capture/adt_dp01/adt/barcodes.tsv	lines
+cr_assign/Antibody_Capture/adt_dp01/adt/barcodes.tsv.gz	lines
+cr_assign/Antibody_Capture/adt_dp01/adt/barcodes.txt	lines
+cr_assign/Antibody_Capture/adt_dp01/adt/filtered/barcodes.tsv	lines
+cr_assign/Antibody_Capture/adt_dp01/adt/filtered/barcodes.txt	lines
+cr_assign/Antibody_Capture/adt_dp01/adt/filtered/matrix.mtx	mex
+cr_assign/Antibody_Capture/adt_dp01/adt/matrix.mtx	mex
+cr_assign/Antibody_Capture/adt_dp01/adt/matrix.mtx.gz	mex
+cr_assign/CellTag/celltag_dp01/ct/barcodes.tsv	lines
+cr_assign/CellTag/celltag_dp01/ct/barcodes.txt	lines
+cr_assign/CellTag/celltag_dp01/ct/feature_per_cell.csv	lines
+cr_assign/CellTag/celltag_dp01/ct/filtered/barcodes.tsv	lines
+cr_assign/CellTag/celltag_dp01/ct/filtered/barcodes.txt	lines
+cr_assign/CellTag/celltag_dp01/ct/filtered/feature_per_cell.csv	lines
+cr_assign/CellTag/celltag_dp01/ct/filtered/matrix.mtx	mex
+cr_assign/CellTag/celltag_dp01/ct/matrix.mtx	mex
+cr_assign/Multiplexing_Capture/hto_dp01/hto/barcodes.txt	lines
+cr_assign/Multiplexing_Capture/hto_dp01/hto/doublet_barcodes.tsv	lines
+cr_assign/Multiplexing_Capture/hto_dp01/hto/feature_per_cell.csv	lines
+cr_assign/Multiplexing_Capture/hto_dp01/hto/hash/barcodes.tsv	lines
+cr_assign/Multiplexing_Capture/hto_dp01/hto/hash/barcodes.tsv.gz	lines
+cr_assign/Multiplexing_Capture/hto_dp01/hto/hash/filtered/barcodes.tsv	lines
+cr_assign/Multiplexing_Capture/hto_dp01/hto/hash/filtered/barcodes.txt	lines
+cr_assign/Multiplexing_Capture/hto_dp01/hto/hash/filtered/feature_per_cell.csv	lines
+cr_assign/Multiplexing_Capture/hto_dp01/hto/hash/filtered/matrix.mtx	mex
+cr_assign/Multiplexing_Capture/hto_dp01/hto/hash/matrix.mtx	mex
+cr_assign/Multiplexing_Capture/hto_dp01/hto/hash/matrix.mtx.gz	mex
+cr_assign/Multiplexing_Capture/hto_dp01/hto/hash_demux_assignments.tsv	lines
+cr_assign/Multiplexing_Capture/hto_dp01/hto/matrix.mtx	mex
+cr_assign/Multiplexing_Capture/hto_dp01/hto/negative_barcodes.tsv	lines
+cr_assign/Multiplexing_Capture/hto_dp01/hto/singlet_barcodes.tsv	lines
+outs/feature_analysis/celltag_dp01/cell_mex/matrix.mtx	mex
+outs/feature_analysis/celltag_dp01/raw_mex/matrix.mtx	mex
+#
+# Author-accepted 2026-09-29 (accepted:GM1-20260929-lane1-adt-row-order). Unlike the
+# entries above, these two did not differ between the two G0 reference runs; they
+# differed in G-M1 of the multiomics candidate built on STAR Suite v1.10.0-rc2
+# (binary 8142eb8a...). Each file had the same rows with the same multiplicities as
+# the reference, in a different order (5,138,563 and 463,074 bytes; 205,610 and
+# 17,478 lines). The author accepted the order difference on 29 September 2026; the
+# canonical "lines" comparison still requires every row and its multiplicity to
+# match. Record: tests/reference/accepted_differences.tsv.
+cr_assign/Antibody_Capture/adt_dp01/adt/feature_per_cell.csv	lines	accepted:GM1-20260929-lane1-adt-row-order
+cr_assign/Antibody_Capture/adt_dp01/adt/filtered/feature_per_cell.csv	lines	accepted:GM1-20260929-lane1-adt-row-order

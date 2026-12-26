@@ -1,0 +1,5 @@
+upstream: https://github.com/knncolle/knncolle_hnsw
+tag: v0.3.2
+commit: 811dc1afe15c91470dfacddebc1d5667b1b86ef7
+vendored: 2026-09-26
+paths: include LICENSE

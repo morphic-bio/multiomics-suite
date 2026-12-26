@@ -1,0 +1,4 @@
+chromap_summary.csv	file	accepted:GM1-20260929-chromap-summary-opt-in-five-arm
+multiomics_runtime.json	option:--chromapAtacSummary	accepted:GM1-20260929-chromap-summary-opt-in-five-arm
+run_record.json	option:--chromapAtacSummary	accepted:GM1-20260929-chromap-summary-opt-in-five-arm
+rendered_star_command.txt	option:--chromapAtacSummary	accepted:GM1-20260929-chromap-summary-opt-in-five-arm

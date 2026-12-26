@@ -1,0 +1,20 @@
+scikit-misc 0.5.2: LOESS numerical primitives only
+
+Source: https://github.com/has2k1/scikit-misc/tree/v0.5.2/skmisc/loess/src
+Project license: BSD-3-Clause, analysis/licenses/scikit-misc-BSD-3-Clause.txt.
+LOESS additional permissive notice: analysis/licenses/LOESS-AT&T.txt.
+
+neighborhood.f extracts ehg106 and ehg127 from loessf.f, retaining its notice.
+linpack_lite.f retains the package LINPACK subset. Local changes prefix the
+LOESS callbacks and the three LINPACK entry points with df_ to isolate symbols.
+Fixed-line length is unlimited after prefixing. No R implementation source
+was read. The SVD negligible-element checks retain the rounded sum/subtraction
+and a fixed 1e-15 relative stop, independently established from R 4.5.0
+numerical-interface behavior, including boundary probes at multiple scales.
+This matches the numerical algorithm; output acceptance remains byte equality.
+The independent one-dimensional interpolation tree and caller are
+in src/seurat_loess.cpp. These primitives have no Fortran runtime references;
+BLAS calls use the already linked numerical dependency.
+
+Original loessf.f SHA-256: 64c2b3b9d72ab85e3a7b0e190567175fd8138d0124b2f6d7f2cb533a83642632
+Original linpack_lite.f SHA-256: 96b68ffcde5bf5b03f292fbbd71e94627332fe95b32e40f2435339e977cd303a

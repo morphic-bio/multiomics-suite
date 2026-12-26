@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "command": "run",
+  "dialect": "seurat",
+  "parameters": {
+    "NormalizeData.normalization.method": "LogNormalize",
+    "FindVariableFeatures.nfeatures": 2000,
+    "RunPCA.npcs": 30,
+    "FindNeighbors.k.param": 20,
+    "FindNeighbors.compute.SNN": true,
+    "FindClusters.algorithm": 1,
+    "FindClusters.resolution": 0.8
+  },
+  "native": {
+    "joint": "none",
+    "atac-reduction": "none"
+  }
+}

@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__TITLE__</title>
+<style>
+:root { --surface:#fcfcfb; --card:#ffffff; --ink:#0b0b0b; --ink2:#52514e; --muted:#8a8984; --rule:#e3e2dd; --accent:#2a78d6; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--surface); color:var(--ink); font:14px/1.5 -apple-system,"Segoe UI",Helvetica,Arial,sans-serif; }
+nav { position:fixed; top:0; left:0; bottom:0; width:216px; padding:20px 14px; border-right:1px solid var(--rule); background:var(--card); overflow-y:auto; }
+nav .name { font-weight:600; font-size:15px; line-height:1.3; margin-bottom:4px; }
+nav .sub { color:var(--ink2); font-size:12px; margin-bottom:16px; }
+nav a { display:block; padding:5px 8px; color:var(--ink2); text-decoration:none; border-radius:5px; }
+nav a:hover { background:#f1f0ec; color:var(--ink); }
+td a { color:var(--accent); text-decoration:none; font-weight:600; } td a:hover { text-decoration:underline; }
+nav button { margin-top:16px; width:100%; }
+main { margin-left:216px; padding:24px 32px 80px; max-width:1500px; }
+h1 { font-size:22px; margin:0 0 4px; }
+h2 { font-size:18px; margin:44px 0 6px; padding-top:8px; border-top:1px solid var(--rule); }
+h2 + p.lead { color:var(--ink2); margin:0 0 14px; max-width:900px; }
+.grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(430px,1fr)); gap:16px; }
+.grid.three { grid-template-columns:repeat(auto-fit,minmax(360px,1fr)); }
+.card { background:var(--card); border:1px solid var(--rule); border-radius:8px; padding:12px 14px 8px; min-width:0; }
+.card.wide { grid-column:1 / -1; }
+.card h3 { font-size:14px; margin:0 0 2px; }
+.card .note { color:var(--ink2); font-size:12.5px; margin:0 0 6px; }
+.card .src { color:var(--muted); font-size:11.5px; margin:4px 0 2px; overflow-wrap:anywhere; }
+.plot { width:100%; }
+table { border-collapse:collapse; width:100%; font-size:13px; }
+th, td { text-align:left; padding:4px 10px 4px 0; border-bottom:1px solid var(--rule); vertical-align:top; }
+th { color:var(--ink2); font-weight:600; }
+td.n, th.n { text-align:right; font-variant-numeric:tabular-nums; }
+.tiles { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; margin:14px 0 6px; }
+.tile { background:var(--card); border:1px solid var(--rule); border-radius:8px; padding:10px 12px; }
+.tile .v { font-size:22px; font-weight:600; font-variant-numeric:tabular-nums; }
+.tile .k { color:var(--ink2); font-size:12px; }
+.controls { display:flex; flex-wrap:wrap; gap:14px; align-items:center; margin:6px 0 12px; }
+select, button { font:inherit; padding:5px 9px; border:1px solid #c9c8c2; border-radius:6px; background:var(--card); color:var(--ink); }
+button { cursor:pointer; }
+button:hover { border-color:var(--accent); }
+.scroll { max-height:420px; overflow:auto; }
+.pill { display:inline-block; padding:1px 8px; border-radius:10px; font-size:12px; background:#eef0f2; color:var(--ink2); }
+code { font-size:12px; background:#f3f2ee; padding:1px 4px; border-radius:3px; }
+@media (max-width:900px) { nav { position:static; width:auto; border-right:0; border-bottom:1px solid var(--rule); } main { margin-left:0; padding:16px; } .grid { grid-template-columns:1fr; } }
+@media print { nav { display:none; } main { margin:0; } }
+</style>
+</head>
+<body>
+<nav>
+  <div class="name">__TITLE__</div>
+  <div class="sub">__SUBTITLE__</div>
+  __BACK__
+  <div id="toc"></div>
+  <button id="dl-all" title="Saves every figure on this page as a PNG file">Download all figures (PNG)</button>
+</nav>
+<main id="main"></main>
+__PLOTLY_TAG__
+<script type="application/json" id="report-data">__DATA__</script>
+<script>
+"use strict";
+const R = JSON.parse(document.getElementById("report-data").textContent);
+const CFG = id => ({displaylogo:false, responsive:true, toImageButtonOptions:{format:"png", filename:id, scale:2},
+                    modeBarButtonsToRemove:["lasso2d","select2d","autoScale2d"]});
+const el = (tag, attrs, html) => { const e = document.createElement(tag); for (const k in (attrs||{})) e.setAttribute(k, attrs[k]); if (html !== undefined) e.innerHTML = html; return e; };
+const esc = s => String(s).replace(/[&<>]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+const main = document.getElementById("main"), toc = document.getElementById("toc"), plots = [];
+
+function table(t) {
+  let h = "<div class='scroll'><table><thead><tr>" + t.columns.map((c,i) => `<th class='${t.numeric[i]?"n":""}'>${esc(c)}</th>`).join("") + "</tr></thead><tbody>";
+  for (const r of t.rows) h += "<tr>" + r.map((v,i) => `<td class='${t.numeric[i]?"n":""}'>${v && v.href ? `<a href="${encodeURI(v.href)}">${esc(v.text)}</a>` : esc(v)}</td>`).join("") + "</tr>";
+  return h + "</tbody></table></div>";
+}
+
+function card(item) {
+  const c = el("div", {class: "card" + (item.wide ? " wide" : ""), id: "card-" + item.id});
+  c.appendChild(el("h3", {}, esc(item.title)));
+  if (item.note) c.appendChild(el("p", {class:"note"}, esc(item.note)));
+  if (item.table) c.appendChild(el("div", {}, table(item.table)));
+  if (item.fig) {
+    const d = el("div", {class:"plot", id: item.id});
+    d.style.height = (item.height || 380) + "px"; c.appendChild(d); plots.push([item.id, item.fig]);
+  }
+  if (item.sources) c.appendChild(el("p", {class:"src"}, "Source: " + item.sources.map(esc).join(", ")));
+  return c;
+}
+
+main.appendChild(el("h1", {}, esc(R.title)));
+main.appendChild(el("p", {class:"lead"}, esc(R.subtitle)));
+if (R.tiles) { const t = el("div", {class:"tiles"}); for (const x of R.tiles) t.appendChild(el("div", {class:"tile"}, `<div class='v'>${esc(x.value)}</div><div class='k'>${esc(x.label)}</div>`)); main.appendChild(t); }
+
+for (const s of R.sections) {
+  main.appendChild(el("h2", {id: s.id}, esc(s.title)));
+  if (s.lead) main.appendChild(el("p", {class:"lead"}, esc(s.lead)));
+  toc.appendChild(el("a", {href: "#" + s.id}, esc(s.title)));
+  if (s.id === "embedding" && R.embedding) embeddingViewer(s);
+  if (s.id === "tracks" && R.tracks) tracksViewer(s);
+  const g = el("div", {class: "grid" + (s.three ? " three" : "")});
+  for (const item of s.items) g.appendChild(card(item));
+  main.appendChild(g);
+}
+for (const [id, fig] of plots) Plotly.newPlot(id, fig.data, fig.layout, CFG(id));
+
+// ---- the embedding viewer: every panel recoloured by one selector
+function embeddingViewer(section) {
+  const E = R.embedding, wrap = el("div", {class:"controls"});
+  const sel = el("select", {id:"colour-by", "aria-label":"Colour cells by"});
+  for (const grp of E.groups) { const og = el("optgroup", {label: grp.label}); for (const o of grp.options) og.appendChild(el("option", {value:o}, esc(E.labels[o] || o))); sel.appendChild(og); }
+  wrap.appendChild(el("label", {for:"colour-by"}, "Colour cells by&nbsp;")); wrap.lastChild.appendChild(sel);
+  wrap.appendChild(el("span", {class:"note", style:"color:#52514e;font-size:12.5px"}, esc(E.note)));
+  main.appendChild(wrap);
+  const g = el("div", {class:"grid three"});
+  for (const p of E.panels) { const c = el("div", {class:"card"}); c.appendChild(el("h3", {}, esc(p.title))); const d = el("div", {class:"plot", id:"umap-" + p.key}); d.style.height = "440px"; c.appendChild(d); g.appendChild(c); }
+  main.appendChild(g);
+  const legend = el("div", {id:"umap-legend", class:"controls", style:"gap:4px 14px;font-size:12.5px;margin-top:-4px"}); main.insertBefore(legend, g);
+  const hidden = new Set();
+  const draw = () => {
+    const key = sel.value, c = E.cat[key]; legend.innerHTML = "";
+    if (c) c.levels.forEach((lev, k) => { const n = c.codes.reduce((a, v) => a + (v === k), 0);
+      const b = el("button", {type:"button", style:"border:0;background:none;padding:2px 4px;display:inline-flex;align-items:center;gap:5px;opacity:" + (hidden.has(lev) ? 0.35 : 1), title:"Click to hide or show"},
+                   `<span style="width:11px;height:11px;border-radius:50%;background:${c.colours[k]};display:inline-block"></span>${esc(lev)} <span style="color:#8a8984">${n.toLocaleString()}</span>`);
+      b.addEventListener("click", () => { hidden.has(lev) ? hidden.delete(lev) : hidden.add(lev); draw(); }); legend.appendChild(b); });
+    E.panels.forEach((p, i) => Plotly.react("umap-" + p.key, traces(p, key, i === E.panels.length - 1), layout(p, key), CFG("umap_" + p.key + "_" + key.replace(/[^A-Za-z0-9]+/g, "_"))));
+  };
+  function traces(p, key, last) {
+    const xy = E.coords[p.key], n = xy.x.length, size = n > 30000 ? 2.5 : n > 8000 ? 3.5 : 5;
+    if (E.cat[key]) {
+      const c = E.cat[key], out = [];
+      c.levels.forEach((lev, k) => { const x = [], y = []; for (let i = 0; i < n; i++) if (c.codes[i] === k) { x.push(xy.x[i]); y.push(xy.y[i]); }
+        out.push({type:"scattergl", mode:"markers", name:lev, x, y, visible: hidden.has(lev) ? "legendonly" : true, marker:{size, color:c.colours[k]}, hovertemplate:esc(E.labels[key]||key) + ": " + esc(lev) + "<extra></extra>"}); });
+      return out;
+    }
+    const v = E.num[key];
+    return [{type:"scattergl", mode:"markers", x:xy.x, y:xy.y, marker:{size, color:v.values, colorscale:R.sequential, cmin:v.min, cmax:v.max, showscale:last, colorbar:{title:{text:v.unit||"", side:"right"}, thickness:12, len:0.8}},
+             hovertemplate:esc(E.labels[key]||key) + ": %{marker.color:.3g}<extra></extra>"}];
+  }
+  function layout(p, key) {
+    const L = {margin:{l:6,r:6,t:6,b:6}, paper_bgcolor:"#ffffff", plot_bgcolor:"#ffffff", xaxis:{visible:false}, yaxis:{visible:false, scaleanchor:"x"}, showlegend:false, uirevision:p.key, annotations:[]};
+    const c = E.cat[key];
+    if (c && c.label_centroids) { const xy = E.coords[p.key];
+      c.levels.forEach((lev, k) => { if (hidden.has(lev)) return; const xs = [], ys = []; for (let i = 0; i < xy.x.length; i++) if (c.codes[i] === k) { xs.push(xy.x[i]); ys.push(xy.y[i]); }
+        if (xs.length) { xs.sort((a,b)=>a-b); ys.sort((a,b)=>a-b); L.annotations.push({x:xs[xs.length>>1], y:ys[ys.length>>1], text:lev, showarrow:false, font:{size:11, color:"#0b0b0b"}, bgcolor:"rgba(255,255,255,0.75)", borderpad:1}); } }); }
+    return L;
+  }
+  sel.value = E.default; sel.addEventListener("change", () => { hidden.clear(); draw(); }); draw();
+}
+
+// ---- the coverage tracks of one region, one row per track on a shared scale
+function tracksViewer(section) {
+  const T = R.tracks, wrap = el("div", {class:"controls"}), sel = el("select", {id:"track-region", "aria-label":"Region"});
+  T.regions.forEach((r, i) => sel.appendChild(el("option", {value:i}, esc(r.label))));
+  wrap.appendChild(el("label", {for:"track-region"}, "Region&nbsp;")); wrap.lastChild.appendChild(sel); main.appendChild(wrap);
+  const c = el("div", {class:"card"}); c.appendChild(el("p", {class:"note"}, esc(T.note) + " Unit: " + esc(T.unit) + "."));
+  const d = el("div", {class:"plot", id:"tracks-plot"}); d.style.height = (T.tracks.length * 46 + 70) + "px"; c.appendChild(d);
+  c.appendChild(el("p", {class:"src"}, "Source: " + T.sources.map(esc).join(", "))); main.appendChild(c);
+  const draw = () => {
+    const i = +sel.value, r = T.regions[i], n = T.tracks.length, w = (r.end - r.start) / T.bins, x = Array.from({length: T.bins}, (_, b) => r.start + (b + 0.5) * w);
+    let top = 0; for (const v of T.values[i]) for (const y of v) if (y > top) top = y;
+    const data = [], L = {margin:{l:120,r:16,t:8,b:44}, paper_bgcolor:"#ffffff", plot_bgcolor:"#ffffff", showlegend:false, shapes:[], annotations:[],
+                          xaxis:{title:{text:r.chrom + " position (bp)", font:{size:12, color:"#52514e"}}, range:[r.start, r.end], tickformat:",d", gridcolor:"#eeede8", anchor:n > 1 ? "y" + n : "y"}};
+    T.tracks.forEach((t, k) => { const lo = 1 - (k + 1) / n, hi = 1 - k / n - 0.012;
+      data.push({type:"scatter", mode:"lines", x, y:T.values[i][k], xaxis:"x", yaxis:k ? "y" + (k + 1) : "y", line:{color:t.colour, width:1, shape:"hvh"}, fill:"tozeroy", fillcolor:t.colour, hovertemplate:esc(t.name) + "<br>%{x:,.0f}: %{y:.3g}<extra></extra>"});
+      L["yaxis" + (k ? k + 1 : "")] = {domain:[lo, hi], range:[0, top || 1], showticklabels:k === 0, tickfont:{size:9, color:"#8a8984"}, nticks:2, gridcolor:"#f3f2ee", zeroline:false};
+      L.annotations.push({xref:"paper", yref:"paper", x:-0.008, y:(lo + hi) / 2, xanchor:"right", text:esc(t.name) + (t.cells ? " (" + t.cells.toLocaleString() + ")" : ""), showarrow:false, font:{size:11, color:"#52514e"}}); });
+    L.shapes.push({type:"rect", xref:"x", yref:"paper", x0:r.peak[0], x1:r.peak[1], y0:0, y1:1, fillcolor:"rgba(11,11,11,0.07)", line:{width:0}, layer:"below"});
+    Plotly.react("tracks-plot", data, L, CFG("tracks_" + r.chrom + "_" + r.start + "_" + r.end));
+  };
+  sel.addEventListener("change", draw); draw();
+}
+
+document.getElementById("dl-all").addEventListener("click", async () => {
+  const divs = Array.from(document.querySelectorAll(".plot"));
+  for (const d of divs) { await Plotly.downloadImage(d, {format:"png", scale:2, filename:d.id, width:d.clientWidth, height:d.clientHeight}); await new Promise(r => setTimeout(r, 350)); }
+});
+</script>
+</body>
+</html>

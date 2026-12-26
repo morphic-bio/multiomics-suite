@@ -1,0 +1,14 @@
+numba_threads	1
+clip	3.0
+n_comps	10
+n_neighbors	15
+noscale_matrix	csr_matrix float32
+clip_values_at_upper	358
+clip_values_at_lower	0
+clip_scaled_dtype	float64
+version:scanpy	1.11.5
+version:anndata	0.10.9
+version:numpy	1.26.4
+version:numba	0.67.0
+version:scipy	1.17.1
+version:sklearn	1.9.1

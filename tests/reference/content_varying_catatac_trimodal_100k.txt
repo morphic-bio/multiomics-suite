@@ -1,0 +1,11 @@
+# Content-varying list for fixture catatac_trimodal_100k (G0, 2026-09-28).
+# These files vary in CONTENT, not only in order, between runs of the reference
+# binary (c392508f). They are findings about the reference, kept apart from the
+# order-only list. The gates compare them with the named field removed and the
+# rows in any order; every other field must match. "<path><TAB><method>".
+#
+# feature_sequences.txt: the "Match Position" field of a sequence is the position
+# of one example read (the guide library searches in free mode), and which read
+# it is depends on thread scheduling (run1 vs run2: 57 of 783 rows); rows with
+# equal counts also change order.
+star_run/cr_assign/CRISPR_Guide_Capture/catatac_guide_fixture/sample/feature_sequences.txt	feature-sequences

@@ -1,0 +1,12 @@
+{
+  "description": "ATAC parameters Multiomics added after the STAR Suite 6e83853 registrations (atac_parameters_6e83853.json)",
+  "parameters": [
+    {
+      "name": "chromapAtacLowMemFinalizeThreads",
+      "type": "int",
+      "field": "chromapAtac.lowMemFinalizeThreads",
+      "default": "0",
+      "since": "Multiomics 1.0.0 (Chromap Suite 1.2.0 MappingParameters::low_mem_finalize_threads)"
+    }
+  ]
+}

@@ -1,0 +1,597 @@
+plate_set	celltag	compound	target	condition_class	well	donor	authors_cells
+P_13_16	Celltag001	CM272	DNA Methyltransferase	compound	1.0	Donor1	334
+P_13_16	Celltag002	LLY-283	Histone Methyltransferase	compound	2.0	Donor1	482
+P_13_16	Celltag003	Z-JIB-04	Histone Demethylase	compound	3.0	Donor1	453
+P_13_16	Celltag006	MS1943	Histone Methyltransferase	compound	4.0	Donor1	706
+P_13_16	Celltag008	GSK3117391	HDAC	compound	5.0	Donor1	505
+P_13_16	Celltag009	CPI-0610	BET	compound	6.0	Donor1	511
+P_13_16	Celltag010	FB23	OTHER	compound	7.0	Donor1	490
+P_13_16	Celltag011	GSK503	Histone Methyltransferase	compound	8.0	Donor1	819
+P_13_16	Celltag012	CL-418030	OTHER	compound	9.0	Donor1	465
+P_13_16	Celltag013	WAY-272124	Histone Acetyltransferase	compound	10.0	Donor1	358
+P_13_16	Celltag014	UBCS039	Sirtuin	compound	11.0	Donor1	308
+P_13_16	Celltag016	MZ-1	BET	compound	12.0	Donor1	521
+P_13_16	Celltag018	Tubastatin A TFA	HDAC	compound	13.0	Donor1	493
+P_13_16	Celltag019	NEO2734	BET	compound	14.0	Donor1	453
+P_13_16	Celltag022	S-Adenosyl-L-homocysteine	Histone Methyltransferase	compound	15.0	Donor1	419
+P_13_16	Celltag024	SRX3207	BET	compound	16.0	Donor1	407
+P_13_16	Celltag025	SNDX-5613	OTHER	compound	17.0	Donor1	368
+P_13_16	Celltag027	AMI-1	Histone Methyltransferase	compound	18.0	Donor1	420
+P_13_16	Celltag029	WAY-223539	BET	compound	19.0	Donor1	397
+P_13_16	Celltag030	WAY-272277	Histone Acetyltransferase	compound	20.0	Donor1	398
+P_13_16	Celltag031	L-2-Hydroxyglutaric acid disodium	Histone Demethylase	compound	21.0	Donor1	600
+P_13_16	Celltag037	Alobresib	BET	compound	22.0	Donor1	462
+P_13_16	Celltag039	1-Aminobenzotriazole	OTHER	compound	23.0	Donor1	511
+P_13_16	Celltag041	Y06036	BET	compound	24.0	Donor1	496
+P_13_16	Celltag042	Raddeanin A	HDAC	compound	25.0	Donor1	403
+P_13_16	Celltag046	CCS-1477	Histone Acetyltransferase	compound	26.0	Donor1	1290
+P_13_16	Celltag048	WM-3835	Histone Acetyltransferase	compound	27.0	Donor1	487
+P_13_16	Celltag050	Inauhzin	Sirtuin	compound	28.0	Donor1	469
+P_13_16	Celltag056	WAY-249486	HDAC	compound	29.0	Donor1	467
+P_13_16	Celltag073	WAY-277306	Histone Methyltransferase	compound	30.0	Donor1	442
+P_13_16	Celltag075	2'-Deoxy-5-Fluorocytidine	DNA Methyltransferase	compound	31.0	Donor1	187
+P_13_16	Celltag080	BRD3308	HDAC	compound	32.0	Donor1	476
+P_13_16	Celltag081	GSK484 HCl	OTHER	compound	33.0	Donor1	448
+P_13_16	Celltag244	FL-411	BET	compound	34.0	Donor1	437
+P_13_16	Celltag084	ACY-775	HDAC	compound	35.0	Donor1	571
+P_13_16	Celltag085	GSK046	BET	compound	36.0	Donor1	509
+P_13_16	Celltag086	PFI-90	Histone Demethylase	compound	37.0	Donor1	506
+P_13_16	Celltag090	SIS17	HDAC	compound	38.0	Donor1	530
+P_13_16	Celltag091	WAY-270360	Histone Acetyltransferase	compound	39.0	Donor1	509
+P_13_16	Celltag092	WAY-296712	HDAC	compound	40.0	Donor1	557
+P_13_16	Celltag093	Seclidemstat	Histone Demethylase	compound	41.0	Donor1	341
+P_13_16	Celltag094	YF-2	Histone Acetyltransferase	compound	42.0	Donor1	453
+P_13_16	Celltag098	BI 894999	BET	compound	43.0	Donor1	895
+P_13_16	Celltag100	HistoneÊAcetyltransferaseÊInhibitorÊII	Histone Acetyltransferase	compound	44.0	Donor1	483
+P_13_16	Celltag101	CC-90010	BET	compound	45.0	Donor1	714
+P_13_16	Celltag103	GSK620	BET	compound	46.0	Donor1	482
+P_13_16	Celltag104	GSK 5959	Bromodomain	compound	47.0	Donor1	451
+P_13_16	Celltag107	CL-406156	DNA Methyltransferase	compound	48.0	Donor1	477
+P_13_16	Celltag112	WAY-271933	Histone Methyltransferase	compound	49.0	Donor1	484
+P_13_16	Celltag113	WAY-297357	Sirtuin	compound	50.0	Donor1	620
+P_13_16	Celltag119	BCI-121	OTHER	compound	51.0	Donor1	629
+P_13_16	Celltag121	dBET57	BET	compound	52.0	Donor1	335
+P_13_16	Celltag122	FB23-2	OTHER	compound	53.0	Donor1	716
+P_13_16	Celltag123	CPTH2	Histone Acetyltransferase	compound	54.0	Donor1	439
+P_13_16	Celltag124	Benzenebutyric acid	HDAC	compound	55.0	Donor1	525
+P_13_16	Celltag126	TC-E 5003	Histone Methyltransferase	compound	56.0	Donor1	369
+P_13_16	Celltag128	Zebularine	DNA Methyltransferase	compound	57.0	Donor1	745
+P_13_16	Celltag129	CL-414715	Histone Methyltransferase	compound	58.0	Donor1	515
+P_13_16	Celltag241	Vehicle	Vehicle	vehicle_stim	59.0	Donor1	540
+P_13_16	Celltag242	No stim	No stim	unstimulated	60.0	Donor1	614
+P_17_20	Celltag001	WAY-299178	HDAC	compound	1.0	Donor1	401
+P_17_20	Celltag002	WAY-303388	Histone Methyltransferase	compound	2.0	Donor1	353
+P_17_20	Celltag003	WAY-311581	Sirtuin	compound	3.0	Donor1	427
+P_17_20	Celltag006	WAY-323061	Sirtuin	compound	4.0	Donor1	376
+P_17_20	Celltag008	WAY-324205	Sirtuin	compound	5.0	Donor1	366
+P_17_20	Celltag009	WAY-352571	DNA Methyltransferase	compound	6.0	Donor1	435
+P_17_20	Celltag010	WAY-601411	Histone Acetyltransferase	compound	7.0	Donor1	512
+P_17_20	Celltag011	WAY-629450-A	HDAC	compound	8.0	Donor1	411
+P_17_20	Celltag012	WAY-650876	HDAC	compound	9.0	Donor1	459
+P_17_20	Celltag013	WL-231219	HDAC	compound	10.0	Donor1	424
+P_17_20	Celltag014	WAY-299727	HDAC	compound	11.0	Donor1	443
+P_17_20	Celltag016	WAY-304388	Sirtuin	compound	12.0	Donor1	401
+P_17_20	Celltag018	WAY-312666	Sirtuin	compound	13.0	Donor1	398
+P_17_20	Celltag019	WAY-323062	Sirtuin	compound	14.0	Donor1	366
+P_17_20	Celltag022	WAY-327520	BET	compound	15.0	Donor1	377
+P_17_20	Celltag024	WAY-354574	Sirtuin	compound	16.0	Donor1	419
+P_17_20	Celltag025	WAY-603656	Histone Acetyltransferase	compound	17.0	Donor1	406
+P_17_20	Celltag027	WAY-631668	Histone Methyltransferase	compound	18.0	Donor1	361
+P_17_20	Celltag029	WAY-652291	BET	compound	19.0	Donor1	330
+P_17_20	Celltag030	EPZ005687	Histone Methyltransferase	compound	20.0	Donor1	571
+P_17_20	Celltag031	WAY-300386	HDAC	compound	21.0	Donor1	439
+P_17_20	Celltag037	WAY-304544	Sirtuin	compound	22.0	Donor1	326
+P_17_20	Celltag039	WAY-320144	Histone Acetyltransferase	compound	23.0	Donor1	318
+P_17_20	Celltag041	WAY-323744	Histone Methyltransferase	compound	24.0	Donor1	274
+P_17_20	Celltag042	WAY-339491	Histone Acetyltransferase	compound	25.0	Donor1	356
+P_17_20	Celltag046	WAY-354875	Sirtuin	compound	26.0	Donor1	417
+P_17_20	Celltag048	WAY-603657	Histone Acetyltransferase	compound	27.0	Donor1	420
+P_17_20	Celltag050	WAY-631878	BET	compound	28.0	Donor1	492
+P_17_20	Celltag056	WAY-655845	Sirtuin	compound	29.0	Donor1	441
+P_17_20	Celltag073	GSK126	Histone Methyltransferase	compound	30.0	Donor1	417
+P_17_20	Celltag075	WAY-300488	Sirtuin	compound	31.0	Donor1	440
+P_17_20	Celltag080	WAY-305341	HDAC	compound	32.0	Donor1	439
+P_17_20	Celltag081	WAY-320391	DNA Methyltransferase	compound	33.0	Donor1	398
+P_17_20	Celltag244	WAY-324030	Histone Acetyltransferase	compound	34.0	Donor1	442
+P_17_20	Celltag084	WAY-339495	Histone Acetyltransferase	compound	35.0	Donor1	414
+P_17_20	Celltag085	WAY-380064-A	DNA Methyltransferase	compound	36.0	Donor1	426
+P_17_20	Celltag086	WAY-608116	BET	compound	37.0	Donor1	481
+P_17_20	Celltag090	WAY-633558	OTHER	compound	38.0	Donor1	629
+P_17_20	Celltag091	WAY-657361	BET	compound	39.0	Donor1	457
+P_17_20	Celltag092	Tazemetostat	Histone Methyltransferase	compound	40.0	Donor1	701
+P_17_20	Celltag093	WAY-300856	Sirtuin	compound	41.0	Donor1	516
+P_17_20	Celltag094	WAY-308264	Histone Acetyltransferase	compound	42.0	Donor1	471
+P_17_20	Celltag098	WAY-321944	BET	compound	43.0	Donor1	549
+P_17_20	Celltag100	WAY-324142	Histone Acetyltransferase	compound	44.0	Donor1	456
+P_17_20	Celltag101	WAY-339500	Histone Acetyltransferase	compound	45.0	Donor1	383
+P_17_20	Celltag103	WAY-383515	BET	compound	46.0	Donor1	556
+P_17_20	Celltag104	WAY-613308	HDAC	compound	47.0	Donor1	574
+P_17_20	Celltag107	WAY-639432	Histone Methyltransferase	compound	48.0	Donor1	458
+P_17_20	Celltag112	WAY-659224	HDAC	compound	49.0	Donor1	531
+P_17_20	Celltag113	BI-9564	BET	compound	50.0	Donor1	690
+P_17_20	Celltag119	WAY-303376	Histone Methyltransferase	compound	51.0	Donor1	518
+P_17_20	Celltag121	WAY-309060	BET	compound	52.0	Donor1	473
+P_17_20	Celltag122	WAY-322757	OTHER	compound	53.0	Donor1	450
+P_17_20	Celltag123	WAY-324197	Sirtuin	compound	54.0	Donor1	412
+P_17_20	Celltag124	WAY-339503	Histone Acetyltransferase	compound	55.0	Donor1	431
+P_17_20	Celltag126	WAY-601037	DNA Methyltransferase	compound	56.0	Donor1	428
+P_17_20	Celltag128	WAY-615693	OTHER	compound	57.0	Donor1	612
+P_17_20	Celltag129	WAY-641015	Histone Methyltransferase	compound	58.0	Donor1	408
+P_17_20	Celltag241	Vehicle	Vehicle	vehicle_stim	59.0	Donor1	476
+P_17_20	Celltag242	No stim	No stim	unstimulated	60.0	Donor1	484
+P_1_4	Celltag001	Panobinostat 	HDAC	compound	1.0	Donor1	253
+P_1_4	Celltag003	Droxinostat	HDAC	compound	3.0	Donor1	541
+P_1_4	Celltag006	Curcumin	HDAC	compound	4.0	Donor1	781
+P_1_4	Celltag008	Parthenolide	HDAC	compound	5.0	Donor1	422
+P_1_4	Celltag009	M344	HDAC	compound	6.0	Donor1	401
+P_1_4	Celltag010	Valproic acid	HDAC	compound	7.0	Donor1	535
+P_1_4	Celltag011	Amodiaquine dihydrochloride dihydrate	Histone Methyltransferase	compound	8.0	Donor1	705
+P_1_4	Celltag012	AMI-1	Histone Methyltransferase	compound	9.0	Donor1	557
+P_1_4	Celltag013	CAY10602	Sirtuin	compound	10.0	Donor1	580
+P_1_4	Celltag014	Entinostat	HDAC	compound	11.0	Donor1	464
+P_1_4	Celltag016	Mocetinostat	HDAC	compound	12.0	Donor1	366
+P_1_4	Celltag018	Pracinostat	HDAC	compound	13.0	Donor1	432
+P_1_4	Celltag019	PCI-34051	HDAC	compound	14.0	Donor1	515
+P_1_4	Celltag022	Rheic Acid	OTHER	compound	15.0	Donor1	586
+P_1_4	Celltag024	I-BET151	BET	compound	16.0	Donor1	689
+P_1_4	Celltag025	Nordihydroguaiaretic acid 	OTHER	compound	17.0	Donor1	580
+P_1_4	Celltag027	Cyproheptadine hydrochloride	Histone Methyltransferase	compound	18.0	Donor1	622
+P_1_4	Celltag029	AS-8351	Histone Demethylase	compound	19.0	Donor1	517
+P_1_4	Celltag030	GSK J4 HCl	Histone Demethylase	compound	20.0	Donor1	536
+P_1_4	Celltag031	Belinostat	HDAC	compound	21.0	Donor1	391
+P_1_4	Celltag037	SRT1720 HCl	Sirtuin	compound	22.0	Donor1	266
+P_1_4	Celltag039	Selisistat	Sirtuin	compound	23.0	Donor1	599
+P_1_4	Celltag041	Givinostat	HDAC	compound	24.0	Donor1	346
+P_1_4	Celltag042	Tubastatin A HCl	HDAC	compound	25.0	Donor1	772
+P_1_4	Celltag046	Sirtinol	Sirtuin	compound	26.0	Donor1	657
+P_1_4	Celltag048	Tolcapone	OTHER	compound	27.0	Donor1	562
+P_1_4	Celltag050	Salvianolic acid B	Sirtuin	compound	28.0	Donor1	584
+P_1_4	Celltag056	UF010	HDAC	compound	29.0	Donor1	727
+P_1_4	Celltag073	SGC 0946	Histone Methyltransferase	compound	30.0	Donor1	707
+P_1_4	Celltag075	Abexinostat	HDAC	compound	31.0	Donor1	571
+P_1_4	Celltag080	CUDC-101	HDAC	compound	32.0	Donor1	307
+P_1_4	Celltag081	Divalproex Sodium	HDAC	compound	33.0	Donor1	546
+P_1_4	Celltag244	AR-42	HDAC	compound	34.0	Donor1	476
+P_1_4	Celltag084	ICG-001	OTHER	compound	35.0	Donor1	882
+P_1_4	Celltag085	Tacedinaline	HDAC	compound	36.0	Donor1	764
+P_1_4	Celltag086	Sodium Phenylbutyrate	HDAC	compound	37.0	Donor1	627
+P_1_4	Celltag090	Daminozide	Histone Demethylase	compound	38.0	Donor1	549
+P_1_4	Celltag091	Suberohydroxamic acid	HDAC	compound	39.0	Donor1	517
+P_1_4	Celltag092	UNC1215	OTHER	compound	40.0	Donor1	534
+P_1_4	Celltag093	Dacinostat	HDAC	compound	41.0	Donor1	320
+P_1_4	Celltag094	Decitabine	DNA Methyltransferase	compound	42.0	Donor1	598
+P_1_4	Celltag098	Thioguanine	DNA Methyltransferase	compound	43.0	Donor1	337
+P_1_4	Celltag100	Epigallocatechin Gallate	DNA Methyltransferase	compound	44.0	Donor1	546
+P_1_4	Celltag101	Resminostat	HDAC	compound	45.0	Donor1	805
+P_1_4	Celltag103	RG108	DNA Methyltransferase	compound	46.0	Donor1	614
+P_1_4	Celltag104	Procainamide HCl	DNA Methyltransferase	compound	47.0	Donor1	658
+P_1_4	Celltag107	UNC-926	OTHER	compound	48.0	Donor1	609
+P_1_4	Celltag112	AK 7	Sirtuin	compound	49.0	Donor1	450
+P_1_4	Celltag113	(+)-JQ1	BET	compound	50.0	Donor1	961
+P_1_4	Celltag119	Quisinostat 2HCl	HDAC	compound	51.0	Donor1	583
+P_1_4	Celltag121	PFI-1	BET	compound	52.0	Donor1	831
+P_1_4	Celltag122	Azacitidine	DNA Methyltransferase	compound	53.0	Donor1	738
+P_1_4	Celltag123	Fisetin	Sirtuin	compound	54.0	Donor1	655
+P_1_4	Celltag124	CUDC-907	HDAC	compound	55.0	Donor1	461
+P_1_4	Celltag126	Tacrine hydrochloride hydrate	OTHER	compound	56.0	Donor1	544
+P_1_4	Celltag128	Meclofenamate Sodium	OTHER	compound	57.0	Donor1	746
+P_1_4	Celltag129	Biphenyl-4-sulfonyl chloride	HDAC	compound	58.0	Donor1	587
+P_1_4	Celltag241	Vehicle	Vehicle	vehicle_stim	59.0	Donor1	638
+P_1_4	Celltag242	No stim	No stim	unstimulated	60.0	Donor1	476
+P_21_24	Celltag130	Panobinostat 	HDAC	compound	1.0	Donor2	100
+P_21_24	Celltag135	Droxinostat	HDAC	compound	3.0	Donor2	409
+P_21_24	Celltag141	Curcumin	HDAC	compound	4.0	Donor2	492
+P_21_24	Celltag142	Parthenolide	HDAC	compound	5.0	Donor2	272
+P_21_24	Celltag143	M344	HDAC	compound	6.0	Donor2	340
+P_21_24	Celltag148	Valproic acid	HDAC	compound	7.0	Donor2	518
+P_21_24	Celltag149	Amodiaquine dihydrochloride dihydrate	Histone Methyltransferase	compound	8.0	Donor2	431
+P_21_24	Celltag150	AMI-1	Histone Methyltransferase	compound	9.0	Donor2	494
+P_21_24	Celltag151	CAY10602	Sirtuin	compound	10.0	Donor2	497
+P_21_24	Celltag154	Entinostat	HDAC	compound	11.0	Donor2	339
+P_21_24	Celltag156	Mocetinostat	HDAC	compound	12.0	Donor2	239
+P_21_24	Celltag157	Pracinostat	HDAC	compound	13.0	Donor2	306
+P_21_24	Celtag159	PCI-34051	HDAC	compound	14.0	Donor2	484
+P_21_24	Celltag160	Rheic Acid	OTHER	compound	15.0	Donor2	503
+P_21_24	Celltag161	I-BET151	BET	compound	16.0	Donor2	528
+P_21_24	Celltag162	Nordihydroguaiaretic acid 	OTHER	compound	17.0	Donor2	465
+P_21_24	Celltag163	Cyproheptadine hydrochloride	Histone Methyltransferase	compound	18.0	Donor2	458
+P_21_24	Celltag164	AS-8351	Histone Demethylase	compound	19.0	Donor2	383
+P_21_24	Celltag165	GSK J4 HCl	Histone Demethylase	compound	20.0	Donor2	322
+P_21_24	Celltag166	Belinostat	HDAC	compound	21.0	Donor2	292
+P_21_24	Celltag167	SRT1720 HCl	Sirtuin	compound	22.0	Donor2	365
+P_21_24	Celltag168	Selisistat	Sirtuin	compound	23.0	Donor2	514
+P_21_24	Celltag170	Givinostat	HDAC	compound	24.0	Donor2	329
+P_21_24	Celltag172	Tubastatin A HCl	HDAC	compound	25.0	Donor2	492
+P_21_24	Celltag173	Sirtinol	Sirtuin	compound	26.0	Donor2	565
+P_21_24	Celltag176	Tolcapone	OTHER	compound	27.0	Donor2	443
+P_21_24	Celltag179	Salvianolic acid B	Sirtuin	compound	28.0	Donor2	438
+P_21_24	Celltag180	UF010	HDAC	compound	29.0	Donor2	501
+P_21_24	Celltag182	SGC 0946	Histone Methyltransferase	compound	30.0	Donor2	590
+P_21_24	Celltag183	Abexinostat	HDAC	compound	31.0	Donor2	315
+P_21_24	Celltag187	CUDC-101	HDAC	compound	32.0	Donor2	198
+P_21_24	Celltag190	Divalproex Sodium	HDAC	compound	33.0	Donor2	466
+P_21_24	Celltag194	AR-42	HDAC	compound	34.0	Donor2	296
+P_21_24	Celltag202	ICG-001	OTHER	compound	35.0	Donor2	561
+P_21_24	Celltag203	Tacedinaline	HDAC	compound	36.0	Donor2	526
+P_21_24	Celltag205	Sodium Phenylbutyrate	HDAC	compound	37.0	Donor2	475
+P_21_24	Celltag206	Daminozide	Histone Demethylase	compound	38.0	Donor2	486
+P_21_24	Celltag208	Suberohydroxamic acid	HDAC	compound	39.0	Donor2	420
+P_21_24	Celltag210	UNC1215	OTHER	compound	40.0	Donor2	475
+P_21_24	Celltag211	Dacinostat	HDAC	compound	41.0	Donor2	162
+P_21_24	Celltag212	Decitabine	DNA Methyltransferase	compound	42.0	Donor2	459
+P_21_24	Celltag213	Thioguanine	DNA Methyltransferase	compound	43.0	Donor2	245
+P_21_24	Celltag214	Epigallocatechin Gallate	DNA Methyltransferase	compound	44.0	Donor2	567
+P_21_24	Celltag215	Resminostat	HDAC	compound	45.0	Donor2	566
+P_21_24	Celltag219	RG108	DNA Methyltransferase	compound	46.0	Donor2	557
+P_21_24	Celltag221	Procainamide HCl	DNA Methyltransferase	compound	47.0	Donor2	546
+P_21_24	Celltag222	UNC-926	OTHER	compound	48.0	Donor2	465
+P_21_24	Celltag223	AK 7	Sirtuin	compound	49.0	Donor2	365
+P_21_24	Celltag224	(+)-JQ1	BET	compound	50.0	Donor2	461
+P_21_24	Celltag225	Quisinostat 2HCl	HDAC	compound	51.0	Donor2	226
+P_21_24	Celltag227	PFI-1	BET	compound	52.0	Donor2	531
+P_21_24	Celltag231	Azacitidine	DNA Methyltransferase	compound	53.0	Donor2	547
+P_21_24	Celltag234	Fisetin	Sirtuin	compound	54.0	Donor2	513
+P_21_24	Celltag235	CUDC-907	HDAC	compound	55.0	Donor2	152
+P_21_24	Celltag236	Tacrine hydrochloride hydrate	OTHER	compound	56.0	Donor2	388
+P_21_24	Celltag237	Meclofenamate Sodium	OTHER	compound	57.0	Donor2	494
+P_21_24	Celltag244	Biphenyl-4-sulfonyl chloride	HDAC	compound	58.0	Donor2	506
+P_21_24	Celltag242	Vehicle	Vehicle	vehicle_stim	59.0	Donor2	495
+P_21_24	Celltag241	No stim	No stim	unstimulated	60.0	Donor2	386
+P_25_28	Celltag130	C646	Histone Acetyltransferase	compound	1.0	Donor2	373
+P_25_28	Celltag132	Bromosporine	BET	compound	2.0	Donor2	292
+P_25_28	Celltag135	HPOB	HDAC	compound	3.0	Donor2	421
+P_25_28	Celltag141	CPI-203	BET	compound	4.0	Donor2	325
+P_25_28	Celltag142	UNC669	OTHER	compound	5.0	Donor2	339
+P_25_28	Celltag143	UNC0379	Histone Methyltransferase	compound	6.0	Donor2	285
+P_25_28	Celltag148	Splitomicin	HDAC	compound	7.0	Donor2	471
+P_25_28	Celltag149	MI-3	Histone Methyltransferase	compound	8.0	Donor2	273
+P_25_28	Celltag150	BG45	HDAC	compound	9.0	Donor2	414
+P_25_28	Celltag151	EPZ020411 2HCl	Histone Methyltransferase	compound	10.0	Donor2	384
+P_25_28	Celltag154	UNC1999	Histone Methyltransferase	compound	11.0	Donor2	426
+P_25_28	Celltag156	IOX1	Histone Demethylase	compound	12.0	Donor2	462
+P_25_28	Celltag157	JIB-04	Histone Demethylase	compound	13.0	Donor2	190
+P_25_28	Celtag159	MS436	BET	compound	14.0	Donor2	455
+P_25_28	Celltag160	Nexturastat A	HDAC	compound	15.0	Donor2	503
+P_25_28	Celltag161	A-366	Histone Methyltransferase	compound	16.0	Donor2	448
+P_25_28	Celltag162	Santacruzamate A	HDAC	compound	17.0	Donor2	463
+P_25_28	Celltag163	GSK1324726A	BET	compound	18.0	Donor2	400
+P_25_28	Celltag164	BRD73954	HDAC	compound	19.0	Donor2	474
+P_25_28	Celltag165	SGC707	Histone Methyltransferase	compound	20.0	Donor2	349
+P_25_28	Celltag166	I-BET-762	BET	compound	21.0	Donor2	427
+P_25_28	Celltag167	OG-L002	Histone Demethylase	compound	22.0	Donor2	369
+P_25_28	Celltag168	RG2833	HDAC	compound	23.0	Donor2	455
+P_25_28	Celltag170	PFI-3	Bromodomain	compound	24.0	Donor2	452
+P_25_28	Celltag172	MG149	Histone Acetyltransferase	compound	25.0	Donor2	467
+P_25_28	Celltag173	GSK-LSD1 2HCl	Histone Demethylase	compound	26.0	Donor2	506
+P_25_28	Celltag176	CAY10603	HDAC	compound	27.0	Donor2	302
+P_25_28	Celltag179	CPI-360	Histone Methyltransferase	compound	28.0	Donor2	592
+P_25_28	Celltag180	EPZ015666	Histone Methyltransferase	compound	29.0	Donor2	397
+P_25_28	Celltag182	OICR-9429	Histone Methyltransferase	compound	30.0	Donor2	431
+P_25_28	Celltag183	RGFP966	HDAC	compound	31.0	Donor2	371
+P_25_28	Celltag187	SGC-CBP30	Histone Acetyltransferase	compound	32.0	Donor2	491
+P_25_28	Celltag190	PFI-2 HCl	Histone Methyltransferase	compound	33.0	Donor2	450
+P_25_28	Celltag194	TMP269	HDAC	compound	34.0	Donor2	341
+P_25_28	Celltag202	XMD8-92	Bromodomain	compound	35.0	Donor2	450
+P_25_28	Celltag203	GSK J1	Histone Demethylase	compound	36.0	Donor2	459
+P_25_28	Celltag205	CPI-169	Histone Methyltransferase	compound	37.0	Donor2	563
+P_25_28	Celltag206	SP2509	Histone Demethylase	compound	38.0	Donor2	299
+P_25_28	Celltag208	ORY-1001 2HCl	Histone Demethylase	compound	39.0	Donor2	458
+P_25_28	Celltag210	I-BRD9	BET	compound	40.0	Donor2	397
+P_25_28	Celltag211	UNC0642	Histone Methyltransferase	compound	41.0	Donor2	362
+P_25_28	Celltag212	MM-102	Histone Methyltransferase	compound	42.0	Donor2	477
+P_25_28	Celltag213	Apabetalone	BET	compound	43.0	Donor2	440
+P_25_28	Celltag214	EPZ004777	Histone Methyltransferase	compound	44.0	Donor2	570
+P_25_28	Celltag215	4SC-202	HDAC	compound	45.0	Donor2	336
+P_25_28	Celltag219	Anacardic Acid	Histone Acetyltransferase	compound	46.0	Donor2	502
+P_25_28	Celltag221	Tasquinimod	HDAC	compound	47.0	Donor2	502
+P_25_28	Celltag222	OF-1	Bromodomain	compound	48.0	Donor2	469
+P_25_28	Celltag223	GSK2879552 2HCl	Histone Demethylase	compound	49.0	Donor2	399
+P_25_28	Celltag224	SirReal2	Sirtuin	compound	50.0	Donor2	507
+P_25_28	Celltag225	GSK2801	Bromodomain	compound	51.0	Donor2	505
+P_25_28	Celltag227	SGI-1027	DNA Methyltransferase	compound	52.0	Donor2	325
+P_25_28	Celltag231	ML324	Histone Demethylase	compound	53.0	Donor2	406
+P_25_28	Celltag234	OTX015	BET	compound	54.0	Donor2	315
+P_25_28	Celltag235	LMK-235	HDAC	compound	55.0	Donor2	303
+P_25_28	Celltag236	BRD4770	Histone Methyltransferase	compound	56.0	Donor2	289
+P_25_28	Celltag237	MI-2	Histone Methyltransferase	compound	57.0	Donor2	279
+P_25_28	Celltag244	Salirasib	OTHER	compound	58.0	Donor2	454
+P_25_28	Celltag242	Vehicle	Vehicle	vehicle_stim	59.0	Donor2	509
+P_25_28	Celltag241	No stim	No stim	unstimulated	60.0	Donor2	303
+P_29_32	Celltag130	PFI-4	Bromodomain	compound	1.0	Donor2	415
+P_29_32	Celltag132	Chaetocin	Histone Methyltransferase	compound	2.0	Donor2	113
+P_29_32	Celltag135	PF-CBP1 HCl	CREB	compound	3.0	Donor2	505
+P_29_32	Celltag141	SGC2085	Histone Methyltransferase	compound	4.0	Donor2	461
+P_29_32	Celltag142	Citarinostat	HDAC	compound	5.0	Donor2	259
+P_29_32	Celltag143	Tucidinostat	HDAC	compound	6.0	Donor2	328
+P_29_32	Celltag148	GSK3326595	Histone Methyltransferase	compound	7.0	Donor2	442
+P_29_32	Celltag149	INCB054329	BET	compound	8.0	Donor2	430
+P_29_32	Celltag150	compound 3i	CREB	compound	9.0	Donor2	409
+P_29_32	Celltag151	I-CBP112	Histone Acetyltransferase	compound	10.0	Donor2	575
+P_29_32	Celltag154	A-196	Histone Methyltransferase	compound	11.0	Donor2	497
+P_29_32	Celltag156	UNC0638	Histone Methyltransferase	compound	12.0	Donor2	456
+P_29_32	Celltag157	CPI-637	Histone Acetyltransferase	compound	13.0	Donor2	587
+P_29_32	Celtag159	CPI-1205	Histone Methyltransferase	compound	14.0	Donor2	800
+P_29_32	Celltag160	LLY-284	Histone Methyltransferase	compound	15.0	Donor2	499
+P_29_32	Celltag161	SF2523	BET	compound	16.0	Donor2	535
+P_29_32	Celltag162	EBI-2511	Histone Methyltransferase	compound	17.0	Donor2	779
+P_29_32	Celltag164	Gambogenic acid	Histone Methyltransferase	compound	19.0	Donor2	412
+P_29_32	Celltag165	BML-210	HDAC	compound	20.0	Donor2	570
+P_29_32	Celltag166	Ricolinostat	HDAC	compound	21.0	Donor2	437
+P_29_32	Celltag167	GSK591	Histone Methyltransferase	compound	22.0	Donor2	481
+P_29_32	Celltag168	HLCL-61 HCL	Histone Methyltransferase	compound	23.0	Donor2	577
+P_29_32	Celltag170	UNC3866	Histone Methyltransferase	compound	24.0	Donor2	611
+P_29_32	Celltag172	PF-06726304	Histone Methyltransferase	compound	25.0	Donor2	828
+P_29_32	Celltag173	JQ-EZ-05	Histone Methyltransferase	compound	26.0	Donor2	478
+P_29_32	Celltag176	INCB057643	BET	compound	27.0	Donor2	407
+P_29_32	Celltag179	ZL0420	BET	compound	28.0	Donor2	534
+P_29_32	Celltag180	Ginkgolic Acid	OTHER	compound	29.0	Donor2	556
+P_29_32	Celltag182	SR-4370	HDAC	compound	30.0	Donor2	594
+P_29_32	Celltag183	BIX 01294	Histone Methyltransferase	compound	31.0	Donor2	382
+P_29_32	Celltag187	MS023	Histone Methyltransferase	compound	32.0	Donor2	572
+P_29_32	Celltag190	GSK6853	Bromodomain	compound	33.0	Donor2	527
+P_29_32	Celltag194	Mivebresib	BET	compound	34.0	Donor2	324
+P_29_32	Celltag202	WT161	HDAC	compound	35.0	Donor2	442
+P_29_32	Celltag203	Adenosine Dialdehyde	OTHER	compound	36.0	Donor2	566
+P_29_32	Celltag205	ABBV-744	BET	compound	37.0	Donor2	349
+P_29_32	Celltag206	Tinostamustine	HDAC	compound	38.0	Donor2	443
+P_29_32	Celltag208	WM-8014	Histone Acetyltransferase	compound	39.0	Donor2	512
+P_29_32	Celltag210	WDR5-0103	Histone Methyltransferase	compound	40.0	Donor2	503
+P_29_32	Celltag211	Scriptaid	HDAC	compound	41.0	Donor2	388
+P_29_32	Celltag212	MS049	Histone Methyltransferase	compound	42.0	Donor2	503
+P_29_32	Celltag213	dBET1	BET	compound	43.0	Donor2	361
+P_29_32	Celltag214	KG-501	CREB	compound	44.0	Donor2	606
+P_29_32	Celltag215	EED226	OTHER	compound	45.0	Donor2	665
+P_29_32	Celltag219	OSS_128167	Sirtuin	compound	46.0	Donor2	609
+P_29_32	Celltag221	PLX51107	BET	compound	47.0	Donor2	470
+P_29_32	Celltag222	TH34	HDAC	compound	48.0	Donor2	461
+P_29_32	Celltag223	C7280948	Histone Methyltransferase	compound	49.0	Donor2	471
+P_29_32	Celltag224	NKL 22	HDAC	compound	50.0	Donor2	560
+P_29_32	Celltag225	Tubastatin A	HDAC	compound	51.0	Donor2	652
+P_29_32	Celltag227	BI-7273	BET	compound	52.0	Donor2	585
+P_29_32	Celltag231	ITSA-1	HDAC	compound	53.0	Donor2	545
+P_29_32	Celltag234	T-3775440 HCl	Histone Demethylase	compound	54.0	Donor2	613
+P_29_32	Celltag235	TMP195	HDAC	compound	55.0	Donor2	501
+P_29_32	Celltag236	ACY-738	HDAC	compound	56.0	Donor2	493
+P_29_32	Celltag237	SKLB-23bb	HDAC	compound	57.0	Donor2	342
+P_29_32	Celltag244	WM-1119	Histone Acetyltransferase	compound	58.0	Donor2	560
+P_29_32	Celltag242	Vehicle	Vehicle	vehicle_stim	59.0	Donor2	582
+P_29_32	Celltag241	No stim	No stim	unstimulated	60.0	Donor2	447
+P_33_36	Celltag130	CM272	DNA Methyltransferase	compound	1.0	Donor2	302
+P_33_36	Celltag132	LLY-283	Histone Methyltransferase	compound	2.0	Donor2	386
+P_33_36	Celltag135	Z-JIB-04	Histone Demethylase	compound	3.0	Donor2	423
+P_33_36	Celltag141	MS1943	Histone Methyltransferase	compound	4.0	Donor2	516
+P_33_36	Celltag142	GSK3117391	HDAC	compound	5.0	Donor2	331
+P_33_36	Celltag143	CPI-0610	BET	compound	6.0	Donor2	494
+P_33_36	Celltag148	FB23	OTHER	compound	7.0	Donor2	489
+P_33_36	Celltag149	GSK503	Histone Methyltransferase	compound	8.0	Donor2	648
+P_33_36	Celltag150	CL-418030	OTHER	compound	9.0	Donor2	486
+P_33_36	Celltag151	WAY-272124	Histone Acetyltransferase	compound	10.0	Donor2	507
+P_33_36	Celltag154	UBCS039	Sirtuin	compound	11.0	Donor2	464
+P_33_36	Celltag156	MZ-1	BET	compound	12.0	Donor2	288
+P_33_36	Celltag157	Tubastatin A TFA	HDAC	compound	13.0	Donor2	624
+P_33_36	Celtag159	NEO2734	BET	compound	14.0	Donor2	369
+P_33_36	Celltag160	S-Adenosyl-L-homocysteine	Histone Methyltransferase	compound	15.0	Donor2	577
+P_33_36	Celltag161	SRX3207	BET	compound	16.0	Donor2	493
+P_33_36	Celltag162	SNDX-5613	OTHER	compound	17.0	Donor2	551
+P_33_36	Celltag163	AMI-1	Histone Methyltransferase	compound	18.0	Donor2	556
+P_33_36	Celltag164	WAY-223539	BET	compound	19.0	Donor2	609
+P_33_36	Celltag165	WAY-272277	Histone Acetyltransferase	compound	20.0	Donor2	549
+P_33_36	Celltag166	L-2-Hydroxyglutaric acid disodium	Histone Demethylase	compound	21.0	Donor2	626
+P_33_36	Celltag167	Alobresib	BET	compound	22.0	Donor2	361
+P_33_36	Celltag168	1-Aminobenzotriazole	OTHER	compound	23.0	Donor2	584
+P_33_36	Celltag170	Y06036	BET	compound	24.0	Donor2	609
+P_33_36	Celltag172	Raddeanin A	HDAC	compound	25.0	Donor2	563
+P_33_36	Celltag173	CCS-1477	Histone Acetyltransferase	compound	26.0	Donor2	842
+P_33_36	Celltag176	WM-3835	Histone Acetyltransferase	compound	27.0	Donor2	658
+P_33_36	Celltag179	Inauhzin	Sirtuin	compound	28.0	Donor2	504
+P_33_36	Celltag180	WAY-249486	HDAC	compound	29.0	Donor2	613
+P_33_36	Celltag182	WAY-277306	Histone Methyltransferase	compound	30.0	Donor2	604
+P_33_36	Celltag183	2'-Deoxy-5-Fluorocytidine	DNA Methyltransferase	compound	31.0	Donor2	147
+P_33_36	Celltag187	BRD3308	HDAC	compound	32.0	Donor2	596
+P_33_36	Celltag190	GSK484 HCl	OTHER	compound	33.0	Donor2	562
+P_33_36	Celltag194	FL-411	BET	compound	34.0	Donor2	488
+P_33_36	Celltag202	ACY-775	HDAC	compound	35.0	Donor2	641
+P_33_36	Celltag203	GSK046	BET	compound	36.0	Donor2	545
+P_33_36	Celltag205	PFI-90	Histone Demethylase	compound	37.0	Donor2	574
+P_33_36	Celltag206	SIS17	HDAC	compound	38.0	Donor2	503
+P_33_36	Celltag208	WAY-270360	Histone Acetyltransferase	compound	39.0	Donor2	590
+P_33_36	Celltag210	WAY-296712	HDAC	compound	40.0	Donor2	583
+P_33_36	Celltag211	Seclidemstat	Histone Demethylase	compound	41.0	Donor2	462
+P_33_36	Celltag212	YF-2	Histone Acetyltransferase	compound	42.0	Donor2	591
+P_33_36	Celltag213	BI 894999	BET	compound	43.0	Donor2	487
+P_33_36	Celltag214	HistoneÊAcetyltransferaseÊInhibitorÊII	Histone Acetyltransferase	compound	44.0	Donor2	568
+P_33_36	Celltag215	CC-90010	BET	compound	45.0	Donor2	530
+P_33_36	Celltag219	GSK620	BET	compound	46.0	Donor2	534
+P_33_36	Celltag221	GSK 5959	Bromodomain	compound	47.0	Donor2	487
+P_33_36	Celltag222	CL-406156	DNA Methyltransferase	compound	48.0	Donor2	538
+P_33_36	Celltag223	WAY-271933	Histone Methyltransferase	compound	49.0	Donor2	509
+P_33_36	Celltag224	WAY-297357	Sirtuin	compound	50.0	Donor2	686
+P_33_36	Celltag225	BCI-121	OTHER	compound	51.0	Donor2	613
+P_33_36	Celltag227	dBET57	BET	compound	52.0	Donor2	326
+P_33_36	Celltag231	FB23-2	OTHER	compound	53.0	Donor2	718
+P_33_36	Celltag234	CPTH2	Histone Acetyltransferase	compound	54.0	Donor2	513
+P_33_36	Celltag235	Benzenebutyric acid	HDAC	compound	55.0	Donor2	593
+P_33_36	Celltag236	TC-E 5003	Histone Methyltransferase	compound	56.0	Donor2	608
+P_33_36	Celltag237	Zebularine	DNA Methyltransferase	compound	57.0	Donor2	753
+P_33_36	Celltag244	CL-414715	Histone Methyltransferase	compound	58.0	Donor2	608
+P_33_36	Celltag242	Vehicle	Vehicle	vehicle_stim	59.0	Donor2	638
+P_33_36	Celltag241	No stim	No stim	unstimulated	60.0	Donor2	477
+P_37_40	Celltag130	WAY-299178	HDAC	compound	1.0	Donor2	418
+P_37_40	Celltag132	WAY-303388	Histone Methyltransferase	compound	2.0	Donor2	460
+P_37_40	Celltag135	WAY-311581	Sirtuin	compound	3.0	Donor2	424
+P_37_40	Celltag141	WAY-323061	Sirtuin	compound	4.0	Donor2	437
+P_37_40	Celltag142	WAY-324205	Sirtuin	compound	5.0	Donor2	386
+P_37_40	Celltag143	WAY-352571	DNA Methyltransferase	compound	6.0	Donor2	565
+P_37_40	Celltag148	WAY-601411	Histone Acetyltransferase	compound	7.0	Donor2	566
+P_37_40	Celltag149	WAY-629450-A	HDAC	compound	8.0	Donor2	351
+P_37_40	Celltag150	WAY-650876	HDAC	compound	9.0	Donor2	466
+P_37_40	Celltag151	WL-231219	HDAC	compound	10.0	Donor2	487
+P_37_40	Celltag154	WAY-299727	HDAC	compound	11.0	Donor2	525
+P_37_40	Celltag156	WAY-304388	Sirtuin	compound	12.0	Donor2	430
+P_37_40	Celltag157	WAY-312666	Sirtuin	compound	13.0	Donor2	471
+P_37_40	Celtag159	WAY-323062	Sirtuin	compound	14.0	Donor2	510
+P_37_40	Celltag160	WAY-327520	BET	compound	15.0	Donor2	484
+P_37_40	Celltag161	WAY-354574	Sirtuin	compound	16.0	Donor2	412
+P_37_40	Celltag162	WAY-603656	Histone Acetyltransferase	compound	17.0	Donor2	510
+P_37_40	Celltag163	WAY-631668	Histone Methyltransferase	compound	18.0	Donor2	465
+P_37_40	Celltag164	WAY-652291	BET	compound	19.0	Donor2	551
+P_37_40	Celltag165	EPZ005687	Histone Methyltransferase	compound	20.0	Donor2	574
+P_37_40	Celltag166	WAY-300386	HDAC	compound	21.0	Donor2	588
+P_37_40	Celltag167	WAY-304544	Sirtuin	compound	22.0	Donor2	505
+P_37_40	Celltag168	WAY-320144	Histone Acetyltransferase	compound	23.0	Donor2	405
+P_37_40	Celltag170	WAY-323744	Histone Methyltransferase	compound	24.0	Donor2	466
+P_37_40	Celltag172	WAY-339491	Histone Acetyltransferase	compound	25.0	Donor2	491
+P_37_40	Celltag173	WAY-354875	Sirtuin	compound	26.0	Donor2	465
+P_37_40	Celltag176	WAY-603657	Histone Acetyltransferase	compound	27.0	Donor2	540
+P_37_40	Celltag179	WAY-631878	BET	compound	28.0	Donor2	548
+P_37_40	Celltag180	WAY-655845	Sirtuin	compound	29.0	Donor2	560
+P_37_40	Celltag182	GSK126	Histone Methyltransferase	compound	30.0	Donor2	799
+P_37_40	Celltag183	WAY-300488	Sirtuin	compound	31.0	Donor2	608
+P_37_40	Celltag187	WAY-305341	HDAC	compound	32.0	Donor2	564
+P_37_40	Celltag190	WAY-320391	DNA Methyltransferase	compound	33.0	Donor2	513
+P_37_40	Celltag194	WAY-324030	Histone Acetyltransferase	compound	34.0	Donor2	506
+P_37_40	Celltag202	WAY-339495	Histone Acetyltransferase	compound	35.0	Donor2	485
+P_37_40	Celltag203	WAY-380064-A	DNA Methyltransferase	compound	36.0	Donor2	611
+P_37_40	Celltag205	WAY-608116	BET	compound	37.0	Donor2	498
+P_37_40	Celltag206	WAY-633558	OTHER	compound	38.0	Donor2	494
+P_37_40	Celltag208	WAY-657361	BET	compound	39.0	Donor2	462
+P_37_40	Celltag210	Tazemetostat	Histone Methyltransferase	compound	40.0	Donor2	723
+P_37_40	Celltag211	WAY-300856	Sirtuin	compound	41.0	Donor2	565
+P_37_40	Celltag212	WAY-308264	Histone Acetyltransferase	compound	42.0	Donor2	582
+P_37_40	Celltag213	WAY-321944	BET	compound	43.0	Donor2	625
+P_37_40	Celltag214	WAY-324142	Histone Acetyltransferase	compound	44.0	Donor2	560
+P_37_40	Celltag215	WAY-339500	Histone Acetyltransferase	compound	45.0	Donor2	573
+P_37_40	Celltag219	WAY-383515	BET	compound	46.0	Donor2	581
+P_37_40	Celltag221	WAY-613308	HDAC	compound	47.0	Donor2	609
+P_37_40	Celltag222	WAY-639432	Histone Methyltransferase	compound	48.0	Donor2	494
+P_37_40	Celltag223	WAY-659224	HDAC	compound	49.0	Donor2	532
+P_37_40	Celltag224	BI-9564	BET	compound	50.0	Donor2	634
+P_37_40	Celltag225	WAY-303376	Histone Methyltransferase	compound	51.0	Donor2	584
+P_37_40	Celltag227	WAY-309060	BET	compound	52.0	Donor2	629
+P_37_40	Celltag231	WAY-322757	OTHER	compound	53.0	Donor2	587
+P_37_40	Celltag234	WAY-324197	Sirtuin	compound	54.0	Donor2	616
+P_37_40	Celltag235	WAY-339503	Histone Acetyltransferase	compound	55.0	Donor2	536
+P_37_40	Celltag236	WAY-601037	DNA Methyltransferase	compound	56.0	Donor2	585
+P_37_40	Celltag237	WAY-615693	OTHER	compound	57.0	Donor2	603
+P_37_40	Celltag244	WAY-641015	Histone Methyltransferase	compound	58.0	Donor2	624
+P_37_40	Celltag242	Vehicle	Vehicle	vehicle_stim	59.0	Donor2	644
+P_37_40	Celltag241	No stim	No stim	unstimulated	60.0	Donor2	376
+P_5_8	Celltag001	C646	Histone Acetyltransferase	compound	1.0	Donor1	519
+P_5_8	Celltag002	Bromosporine	BET	compound	2.0	Donor1	464
+P_5_8	Celltag003	HPOB	HDAC	compound	3.0	Donor1	567
+P_5_8	Celltag006	CPI-203	BET	compound	4.0	Donor1	615
+P_5_8	Celltag008	UNC669	OTHER	compound	5.0	Donor1	547
+P_5_8	Celltag009	UNC0379	Histone Methyltransferase	compound	6.0	Donor1	323
+P_5_8	Celltag010	Splitomicin	HDAC	compound	7.0	Donor1	520
+P_5_8	Celltag011	MI-3	Histone Methyltransferase	compound	8.0	Donor1	449
+P_5_8	Celltag012	BG45	HDAC	compound	9.0	Donor1	507
+P_5_8	Celltag013	EPZ020411 2HCl	Histone Methyltransferase	compound	10.0	Donor1	519
+P_5_8	Celltag014	UNC1999	Histone Methyltransferase	compound	11.0	Donor1	515
+P_5_8	Celltag016	IOX1	Histone Demethylase	compound	12.0	Donor1	523
+P_5_8	Celltag018	JIB-04	Histone Demethylase	compound	13.0	Donor1	195
+P_5_8	Celltag019	MS436	BET	compound	14.0	Donor1	459
+P_5_8	Celltag022	Nexturastat A	HDAC	compound	15.0	Donor1	612
+P_5_8	Celltag024	A-366	Histone Methyltransferase	compound	16.0	Donor1	588
+P_5_8	Celltag025	Santacruzamate A	HDAC	compound	17.0	Donor1	495
+P_5_8	Celltag027	GSK1324726A	BET	compound	18.0	Donor1	651
+P_5_8	Celltag029	BRD73954	HDAC	compound	19.0	Donor1	501
+P_5_8	Celltag030	SGC707	Histone Methyltransferase	compound	20.0	Donor1	434
+P_5_8	Celltag031	I-BET-762	BET	compound	21.0	Donor1	679
+P_5_8	Celltag037	OG-L002	Histone Demethylase	compound	22.0	Donor1	367
+P_5_8	Celltag039	RG2833	HDAC	compound	23.0	Donor1	619
+P_5_8	Celltag041	PFI-3	Bromodomain	compound	24.0	Donor1	385
+P_5_8	Celltag042	MG149	Histone Acetyltransferase	compound	25.0	Donor1	509
+P_5_8	Celltag046	GSK-LSD1 2HCl	Histone Demethylase	compound	26.0	Donor1	612
+P_5_8	Celltag048	CAY10603	HDAC	compound	27.0	Donor1	441
+P_5_8	Celltag050	CPI-360	Histone Methyltransferase	compound	28.0	Donor1	726
+P_5_8	Celltag056	EPZ015666	Histone Methyltransferase	compound	29.0	Donor1	515
+P_5_8	Celltag073	OICR-9429	Histone Methyltransferase	compound	30.0	Donor1	568
+P_5_8	Celltag075	RGFP966	HDAC	compound	31.0	Donor1	438
+P_5_8	Celltag080	SGC-CBP30	Histone Acetyltransferase	compound	32.0	Donor1	671
+P_5_8	Celltag081	PFI-2 HCl	Histone Methyltransferase	compound	33.0	Donor1	546
+P_5_8	Celltag244	TMP269	HDAC	compound	34.0	Donor1	445
+P_5_8	Celltag084	XMD8-92	Bromodomain	compound	35.0	Donor1	715
+P_5_8	Celltag085	GSK J1	Histone Demethylase	compound	36.0	Donor1	541
+P_5_8	Celltag086	CPI-169	Histone Methyltransferase	compound	37.0	Donor1	795
+P_5_8	Celltag090	SP2509	Histone Demethylase	compound	38.0	Donor1	410
+P_5_8	Celltag091	ORY-1001 2HCl	Histone Demethylase	compound	39.0	Donor1	572
+P_5_8	Celltag092	I-BRD9	BET	compound	40.0	Donor1	526
+P_5_8	Celltag093	UNC0642	Histone Methyltransferase	compound	41.0	Donor1	435
+P_5_8	Celltag094	MM-102	Histone Methyltransferase	compound	42.0	Donor1	646
+P_5_8	Celltag098	Apabetalone	BET	compound	43.0	Donor1	601
+P_5_8	Celltag100	EPZ004777	Histone Methyltransferase	compound	44.0	Donor1	741
+P_5_8	Celltag101	4SC-202	HDAC	compound	45.0	Donor1	343
+P_5_8	Celltag103	Anacardic Acid	Histone Acetyltransferase	compound	46.0	Donor1	559
+P_5_8	Celltag104	Tasquinimod	HDAC	compound	47.0	Donor1	590
+P_5_8	Celltag107	OF-1	Bromodomain	compound	48.0	Donor1	850
+P_5_8	Celltag112	GSK2879552 2HCl	Histone Demethylase	compound	49.0	Donor1	634
+P_5_8	Celltag113	SirReal2	Sirtuin	compound	50.0	Donor1	713
+P_5_8	Celltag119	GSK2801	Bromodomain	compound	51.0	Donor1	607
+P_5_8	Celltag121	SGI-1027	DNA Methyltransferase	compound	52.0	Donor1	428
+P_5_8	Celltag122	ML324	Histone Demethylase	compound	53.0	Donor1	530
+P_5_8	Celltag123	OTX015	BET	compound	54.0	Donor1	758
+P_5_8	Celltag124	LMK-235	HDAC	compound	55.0	Donor1	575
+P_5_8	Celltag126	BRD4770	Histone Methyltransferase	compound	56.0	Donor1	338
+P_5_8	Celltag128	MI-2	Histone Methyltransferase	compound	57.0	Donor1	373
+P_5_8	Celltag129	Salirasib	OTHER	compound	58.0	Donor1	532
+P_5_8	Celltag241	Vehicle	Vehicle	vehicle_stim	59.0	Donor1	536
+P_5_8	Celltag242	No stim	No stim	unstimulated	60.0	Donor1	478
+P_9_12	Celltag001	PFI-4	Bromodomain	compound	1.0	Donor1	387
+P_9_12	Celltag002	Chaetocin	Histone Methyltransferase	compound	2.0	Donor1	1
+P_9_12	Celltag003	PF-CBP1 HCl	CREB	compound	3.0	Donor1	548
+P_9_12	Celltag006	SGC2085	Histone Methyltransferase	compound	4.0	Donor1	393
+P_9_12	Celltag008	Citarinostat	HDAC	compound	5.0	Donor1	245
+P_9_12	Celltag009	Tucidinostat	HDAC	compound	6.0	Donor1	269
+P_9_12	Celltag010	GSK3326595	Histone Methyltransferase	compound	7.0	Donor1	495
+P_9_12	Celltag011	INCB054329	BET	compound	8.0	Donor1	577
+P_9_12	Celltag012	compound 3i	CREB	compound	9.0	Donor1	495
+P_9_12	Celltag013	I-CBP112	Histone Acetyltransferase	compound	10.0	Donor1	443
+P_9_12	Celltag014	A-196	Histone Methyltransferase	compound	11.0	Donor1	433
+P_9_12	Celltag016	UNC0638	Histone Methyltransferase	compound	12.0	Donor1	413
+P_9_12	Celltag018	CPI-637	Histone Acetyltransferase	compound	13.0	Donor1	724
+P_9_12	Celltag019	CPI-1205	Histone Methyltransferase	compound	14.0	Donor1	686
+P_9_12	Celltag022	LLY-284	Histone Methyltransferase	compound	15.0	Donor1	418
+P_9_12	Celltag024	SF2523	BET	compound	16.0	Donor1	563
+P_9_12	Celltag025	EBI-2511	Histone Methyltransferase	compound	17.0	Donor1	721
+P_9_12	Celltag029	Gambogenic acid	Histone Methyltransferase	compound	19.0	Donor1	542
+P_9_12	Celltag030	BML-210	HDAC	compound	20.0	Donor1	458
+P_9_12	Celltag031	Ricolinostat	HDAC	compound	21.0	Donor1	511
+P_9_12	Celltag037	GSK591	Histone Methyltransferase	compound	22.0	Donor1	331
+P_9_12	Celltag039	HLCL-61 HCL	Histone Methyltransferase	compound	23.0	Donor1	546
+P_9_12	Celltag041	UNC3866	Histone Methyltransferase	compound	24.0	Donor1	415
+P_9_12	Celltag042	PF-06726304	Histone Methyltransferase	compound	25.0	Donor1	1014
+P_9_12	Celltag046	JQ-EZ-05	Histone Methyltransferase	compound	26.0	Donor1	579
+P_9_12	Celltag048	INCB057643	BET	compound	27.0	Donor1	554
+P_9_12	Celltag050	ZL0420	BET	compound	28.0	Donor1	450
+P_9_12	Celltag056	Ginkgolic Acid	OTHER	compound	29.0	Donor1	539
+P_9_12	Celltag073	SR-4370	HDAC	compound	30.0	Donor1	482
+P_9_12	Celltag075	BIX 01294	Histone Methyltransferase	compound	31.0	Donor1	359
+P_9_12	Celltag080	MS023	Histone Methyltransferase	compound	32.0	Donor1	479
+P_9_12	Celltag081	GSK6853	Bromodomain	compound	33.0	Donor1	515
+P_9_12	Celltag244	Mivebresib	BET	compound	34.0	Donor1	711
+P_9_12	Celltag084	WT161	HDAC	compound	35.0	Donor1	480
+P_9_12	Celltag085	Adenosine Dialdehyde	OTHER	compound	36.0	Donor1	484
+P_9_12	Celltag086	ABBV-744	BET	compound	37.0	Donor1	519
+P_9_12	Celltag090	Tinostamustine	HDAC	compound	38.0	Donor1	490
+P_9_12	Celltag091	WM-8014	Histone Acetyltransferase	compound	39.0	Donor1	486
+P_9_12	Celltag092	WDR5-0103	Histone Methyltransferase	compound	40.0	Donor1	486
+P_9_12	Celltag093	Scriptaid	HDAC	compound	41.0	Donor1	575
+P_9_12	Celltag094	MS049	Histone Methyltransferase	compound	42.0	Donor1	482
+P_9_12	Celltag098	dBET1	BET	compound	43.0	Donor1	450
+P_9_12	Celltag100	KG-501	CREB	compound	44.0	Donor1	515
+P_9_12	Celltag101	EED226	OTHER	compound	45.0	Donor1	709
+P_9_12	Celltag103	OSS_128167	Sirtuin	compound	46.0	Donor1	525
+P_9_12	Celltag104	PLX51107	BET	compound	47.0	Donor1	828
+P_9_12	Celltag107	TH34	HDAC	compound	48.0	Donor1	557
+P_9_12	Celltag112	C7280948	Histone Methyltransferase	compound	49.0	Donor1	669
+P_9_12	Celltag113	NKL 22	HDAC	compound	50.0	Donor1	726
+P_9_12	Celltag119	Tubastatin A	HDAC	compound	51.0	Donor1	621
+P_9_12	Celltag121	BI-7273	BET	compound	52.0	Donor1	678
+P_9_12	Celltag122	ITSA-1	HDAC	compound	53.0	Donor1	655
+P_9_12	Celltag123	T-3775440 HCl	Histone Demethylase	compound	54.0	Donor1	568
+P_9_12	Celltag124	TMP195	HDAC	compound	55.0	Donor1	569
+P_9_12	Celltag126	ACY-738	HDAC	compound	56.0	Donor1	699
+P_9_12	Celltag128	SKLB-23bb	HDAC	compound	57.0	Donor1	302
+P_9_12	Celltag129	WM-1119	Histone Acetyltransferase	compound	58.0	Donor1	551
+P_9_12	Celltag241	Vehicle	Vehicle	vehicle_stim	59.0	Donor1	512
+P_9_12	Celltag242	No stim	No stim	unstimulated	60.0	Donor1	514

@@ -1,0 +1,58 @@
+{
+  "manifest_version": "1",
+  "sample_id": "eccite_k562",
+  "assay_profile": "eccite_protein_guide",
+  "cell_basis": "finalized_gex_cells",
+  "output_h5mu": "/tmp/eccite_gse126310/smoke/eccite_k_protein_guide_smoke.h5mu",
+  "output_prefix": "/tmp/eccite_gse126310/smoke/eccite_k_protein_guide_four_factor_qc",
+  "filtered_barcodes": "/tmp/eccite_gse126310/smoke/cells.tsv",
+  "rna": {
+    "mex_dir": "/tmp/eccite_gse126310/smoke/rna",
+    "source": "synthetic RNA MEX for ECCITE K562 smoke cell basis"
+  },
+  "atac": {
+    "mex_dir": "/tmp/eccite_gse126310/smoke/atac",
+    "source": "synthetic ATAC MEX for ECCITE K562 smoke cell basis"
+  },
+  "protein": {
+    "mex_dir": "/tmp/eccite_gse126310/mex/K_ADT",
+    "feature_ref": "/tmp/eccite_gse126310/mex/K_ADT_feature_ref.csv",
+    "source": "ECCITE-seq GSE126310 GSM3596091 K-ADT-count.csv.gz",
+    "normalization": "clr"
+  },
+  "identity": {
+    "modality": "guide",
+    "mex_dir": "/tmp/eccite_gse126310/mex/K_GDO",
+    "feature_ref": "/tmp/eccite_gse126310/mex/K_GDO_feature_ref.csv",
+    "source": "ECCITE-seq GSE126310 GSM3596093 K-GDO-count.csv.gz",
+    "min_umis": 1
+  },
+  "qc": {
+    "identity_mod": "guide",
+    "protein_marker": "CD29",
+    "rna_marker": "ITGB1",
+    "no_png": true
+  },
+  "build_options": {
+    "strip_barcode_suffix": false,
+    "cell_call_source": "ECCITE smoke filtered barcodes"
+  },
+  "expected_biology": {
+    "marker_pairs": [
+      ["ITGB1", "CD29"],
+      ["CD46", "CD46"]
+    ],
+    "expected_identity_protein_signals": [
+      {
+        "identity_feature": "CD29",
+        "protein_feature": "CD29",
+        "direction": "loss_on_match"
+      },
+      {
+        "identity_feature": "CD46",
+        "protein_feature": "CD46",
+        "direction": "loss_on_match"
+      }
+    ]
+  }
+}

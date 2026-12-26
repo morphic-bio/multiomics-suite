@@ -1,0 +1,70 @@
+{
+ "seed": 1,
+ "n_genes": 400,
+ "n_top_genes": 120,
+ "input_cells": 87,
+ "added_cells": 10,
+ "passing": 74,
+ "kept": 72,
+ "tiles_selected": 496,
+ "versions": {
+  "snapatac2": "2.8.0",
+  "scanpy": "1.11.5",
+  "scikit-learn": "1.9.1",
+  "igraph": "1.0.0",
+  "MACS3": "3.0.4",
+  "numpy": "1.26.4",
+  "scipy": "1.17.1",
+  "anndata": "0.10.9"
+ },
+ "doublets_input_order": {
+  "cells": 74,
+  "simulated": 148,
+  "pairs_of_a_cell_with_itself": 0,
+  "calls": 2,
+  "calls_among_the_added_cells": 2,
+  "closest_probability_to_the_threshold": 0.47736987291646915,
+  "distinct_scores": 12
+ },
+ "doublets_barcode_order": {
+  "cells": 74,
+  "simulated": 148,
+  "pairs_of_a_cell_with_itself": 0,
+  "calls": 4,
+  "calls_among_the_added_cells": 4,
+  "closest_probability_to_the_threshold": 0.465941123387398,
+  "distinct_scores": 12
+ },
+ "atac_clusters": {
+  "0": 47,
+  "1": 25
+ },
+ "joint_clusters": {
+  "0": 29,
+  "1": 24,
+  "2": 19
+ },
+ "gene_min_cells": 72,
+ "gene_matrix_genes": 27,
+ "gene_matrix_genes_before_the_filter": 29,
+ "merged_peaks": 28,
+ "marker_rows": {
+  "joint_default": 0,
+  "joint_p0.2": 23,
+  "atac_default": 0,
+  "atac_p0.2": 28
+ },
+ "motifs": 8,
+ "motif_enrichment_rows": {
+  "six_decimals": {
+   "g0": 8,
+   "g1": 8,
+   "g10": 8
+  },
+  "exact": {
+   "g0": 8,
+   "g1": 8,
+   "g10": 8
+  }
+ }
+}

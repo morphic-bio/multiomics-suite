@@ -1,0 +1,7 @@
+Seurat 5.3.0
+SeuratObject 5.2.0
+leidenbase 0.1.35
+igraph 2.1.4
+RANN 2.6.2
+RcppAnnoy 0.0.22
+R version 4.5.0 (2025-04-11)
