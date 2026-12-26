@@ -21,6 +21,17 @@ DEFAULT_SOURCES = Path(__file__).resolve().parent / "registry_sources.yaml"
 
 VALID_TYPES = {"string", "int", "float", "bool", "enum", "file", "directory", "string_list"}
 
+# Checkouts of the component repositories whose recipes this server also lists.
+# Each root comes from the environment variable, then from ``repo_root`` in
+# registry_sources.yaml, then from a folder beside this repository. A relative
+# root is taken from this repository's folder. A component whose checkout is
+# absent adds no recipes.
+COMPONENT_ROOTS = {
+    "recipes": ("MORPHIC_RECIPES_ROOT", "../morphic-recipes"),
+    "star": ("STAR_SUITE_ROOT", "../STAR-suite"),
+    "chromap": ("CHROMAP_SUITE_ROOT", "../Chromap-suite"),
+}
+
 
 def _read_yaml(path: Path) -> dict[str, Any]:
     with path.open() as handle:
@@ -92,6 +103,15 @@ def load_config(path: Path = DEFAULT_CONFIG) -> dict[str, Any]:
 def load_source_config(path: Path = DEFAULT_SOURCES) -> dict[str, Any]:
     raw = _read_yaml(path)
     return raw.get("sources", {})
+
+
+def component_root(name: str, source: dict[str, Any] | None = None) -> Path:
+    env_name, default = COMPONENT_ROOTS[name]
+    value = os.environ.get(env_name) or (source or {}).get("repo_root") or default
+    path = Path(str(value)).expanduser()
+    if not path.is_absolute():
+        path = REPO_ROOT / path
+    return path.resolve()
 
 
 def _param(name: str, ptype: str = "string", **kwargs: Any) -> dict[str, Any]:
@@ -250,8 +270,10 @@ def load_morphic_specs(
     native_specs: list[dict[str, Any]],
 ) -> list[dict[str, Any]]:
     source = sources.get("recipes", {})
-    repo_root = Path(source.get("repo_root", "/data/morphic-recipes")).expanduser().resolve()
+    repo_root = component_root("recipes", source)
     catalog_path = repo_root / source.get("catalog", "catalog.yaml")
+    if not catalog_path.is_file():
+        return []
     catalog = _read_yaml(catalog_path)
     native_by_id = _recipe_by_local_id(native_specs)
     out: list[dict[str, Any]] = []
@@ -322,8 +344,10 @@ def _workflow_to_spec(
 
 def load_star_specs(sources: dict[str, Any]) -> list[dict[str, Any]]:
     source = sources.get("star", {})
-    repo_root = Path(source.get("repo_root", "/data/STAR-suite")).expanduser().resolve()
+    repo_root = component_root("star", source)
     config_path = repo_root / source.get("config", "mcp_server/config.yaml")
+    if not config_path.is_file():
+        return []
     configs = _workflow_config_map(config_path)
     curated = {"morphic_multiome", "star_perturb_cr_compat", "star_scrna_solo_droplet"}
     out: list[dict[str, Any]] = []
@@ -354,8 +378,10 @@ def _chromap_registry_outputs(recipe: dict[str, Any]) -> list[dict[str, Any]]:
 
 def load_chromap_specs(sources: dict[str, Any]) -> list[dict[str, Any]]:
     source = sources.get("chromap", {})
-    repo_root = Path(source.get("repo_root", "/data/Chromap-suite")).expanduser().resolve()
+    repo_root = component_root("chromap", source)
     registry_path = repo_root / source.get("registry", "mcp_server/recipes/registry.yaml")
+    if not registry_path.is_file():
+        return []
     registry = _read_yaml(registry_path)
     curated = {"chromap_atac_bam_fragments", "chromap_atac_bed"}
     out: list[dict[str, Any]] = []

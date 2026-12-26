@@ -1,12 +1,14 @@
+# Where the server finds the recipes it lists.
+# The component checkouts (recipes, star, chromap) are looked for beside this
+# repository. Set MORPHIC_RECIPES_ROOT, STAR_SUITE_ROOT or CHROMAP_SUITE_ROOT, or
+# add ``repo_root`` to an entry below, to use another place. A component whose
+# checkout is absent adds no recipes; the recipes of this repository are always listed.
 sources:
   multiomics:
     registry: "mcp_server/recipes/native.yaml"
   recipes:
-    repo_root: "/data/morphic-recipes"
     catalog: "catalog.yaml"
   star:
-    repo_root: "/data/STAR-suite"
     config: "mcp_server/config.yaml"
   chromap:
-    repo_root: "/data/Chromap-suite"
     registry: "mcp_server/recipes/registry.yaml"

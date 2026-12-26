@@ -2,12 +2,37 @@ from __future__ import annotations
 
 from pathlib import Path
 
+import pytest
 from starlette.testclient import TestClient
 
 from mcp_server.app import build_http_app
-from mcp_server.registry import get_spec, list_recipe_summaries, render_command
+from mcp_server.registry import component_root, get_spec, list_recipe_summaries, render_command
+
+RECIPES_ROOT = component_root("recipes")
+STAR_ROOT = component_root("star")
+CHROMAP_ROOT = component_root("chromap")
+HAVE_RECIPES = (RECIPES_ROOT / "catalog.yaml").is_file()
+HAVE_STAR = (STAR_ROOT / "mcp_server" / "config.yaml").is_file()
+HAVE_CHROMAP = (CHROMAP_ROOT / "mcp_server" / "recipes" / "registry.yaml").is_file()
+needs_recipes = pytest.mark.skipif(
+    not HAVE_RECIPES, reason="set MORPHIC_RECIPES_ROOT to a checkout of morphic-recipes")
+needs_components = pytest.mark.skipif(
+    not (HAVE_RECIPES and HAVE_STAR and HAVE_CHROMAP),
+    reason="set MORPHIC_RECIPES_ROOT, STAR_SUITE_ROOT and CHROMAP_SUITE_ROOT to checkouts of the three repositories")
+needs_suites = pytest.mark.skipif(
+    not (HAVE_STAR and HAVE_CHROMAP),
+    reason="set STAR_SUITE_ROOT and CHROMAP_SUITE_ROOT to checkouts of the two suites")
 
 
+def test_native_recipes_are_listed_without_component_checkouts(monkeypatch, tmp_path) -> None:
+    for name in ("MORPHIC_RECIPES_ROOT", "STAR_SUITE_ROOT", "CHROMAP_SUITE_ROOT"):
+        monkeypatch.setenv(name, str(tmp_path / name))
+    ids = {recipe["id"] for recipe in list_recipe_summaries(include_components=True)}
+    assert "multiomics:catatac-trimodal-e2e-smoke" in ids
+    assert ids and all(recipe_id.startswith("multiomics:") for recipe_id in ids)
+
+
+@needs_components
 def test_aggregated_registry_contains_native_recipes_and_component_imports() -> None:
     ids = {recipe["id"] for recipe in list_recipe_summaries(include_components=True)}
 
@@ -33,6 +58,7 @@ def test_native_downsample_recipe_renders_dry_run_defaults() -> None:
     assert "run_catatac_trimodal_downsample_smoke.sh" in rendered["shell_preview"]
 
 
+@needs_recipes
 def test_morphic_report_recipe_renders_from_recipes_repo() -> None:
     spec = get_spec("recipes:four-factor-qc-report")
     assert spec is not None
@@ -46,12 +72,13 @@ def test_morphic_report_recipe_renders_from_recipes_repo() -> None:
     )
 
     assert rendered["source"] == "recipes"
-    assert "/data/morphic-recipes/scripts/generate_four_factor_qc.py" in rendered["argv"]
+    assert str(RECIPES_ROOT / "scripts" / "generate_four_factor_qc.py") in rendered["argv"]
     assert "--mudata" in rendered["argv"]
     assert "--protein-marker" in rendered["argv"]
     assert rendered["source_metadata"]["local_id"] == "four-factor-qc-report"
 
 
+@needs_suites
 def test_star_and_chromap_imports_render_without_component_servers() -> None:
     star_spec = get_spec("star:star_scrna_solo_droplet")
     chromap_spec = get_spec("chromap:chromap_atac_bam_fragments")
@@ -99,6 +126,7 @@ def test_star_and_chromap_imports_render_without_component_servers() -> None:
     assert "--macs3-frag-qvalue" in chromap_rendered["argv"]
 
 
+@needs_recipes
 def test_launchpad_api_lists_schema_renders_and_writes_manifest() -> None:
     with TestClient(build_http_app()) as client:
         page = client.get("/launchpad/")
