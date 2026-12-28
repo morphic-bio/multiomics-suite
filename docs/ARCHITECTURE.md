@@ -42,13 +42,13 @@ repository, commit, source tree and contract version, plus a tag label. The
 commit and tree are the pins. The tag is a name that the builder checks but
 that does not enter the build identity.
 
-| Component | Role in the executable | 1.2.0 pin |
+| Component | Role in the executable | 1.2.1 pin |
 |---|---|---|
 | STAR Suite | `libstar_suite.a`: the run, RNA and feature work, permit pool | `v1.15.0`, commit `c510d9745404ee24a4694a0ec3b99eebc5071316`, tree `ab46289fd3225a7cd87614b01caf8f38edcd5c6d` |
 | Chromap Suite | `libchromap.a`: ATAC alignment, barcode correction, AEV1 writer | commit `0cdd390a5dd992c9e307d4caaa8b8dbd4a02afe0`, tree `14d9969520db8da7f8c555d150526b35e1f78396` (after 1.2.1) |
 | RapidMACS | `librapidmacs.a`: peak calling | Chromap Suite's `third_party/rapidmacs` gitlink, `v1.3.1`, commit `2ff92b6cf3044925073179675167afe279e0c60e`, tree `5ba45446f5be47f90a72b87a4f7b0cbb04d316da` |
 | HTSlib | BAM/BGZF I/O for all three and the analysis layer | 1.23, static, tarball SHA-256 `63927199ef9cea03096345b95d96cb600ae10385248b2ef670b0496c2ab7e4cd` |
-| RapidGLM | statistics engine of the analysis layer (header-only; an optional CUDA backend) | `v1.9.3`, commit `b43708fe618ddf7afc501e51cf600d4678059acd`, tree `bee4428ca96333e77ff4279a079cb8c2a026f82e` |
+| RapidGLM | statistics engine of the analysis layer (header-only; an optional CUDA backend) | `v1.9.4`, commit `6e31532c5c4de71dd946b78a22565bc4eac44ee9`, tree `02808e01ff6df161caad8b329428422a357f9dae` |
 | XGBoost | classifier of the iterative doublet method (static) | `v1.7.6`, commit `36eb41c960483c8b52b44082663c99e6a0de440a`, tree `a94cbc69a74d3e8c26dac6b375b46d108a6e154d`; dmlc-core `81db539`, tree `5b40b93` |
 | HDF5 | `.h5ad`/`.h5mu` I/O of the analysis layer | 1.10.7, static (thread-safe, v1.8 API mapping), tarball SHA-256 `7a1a0a54371275ce2dfc5cd093775bb025c365846512961e7e5ceaecb437ef15` |
 | OpenBLAS, LAPACKE | BLAS/LAPACK for RapidGLM | static archives from Ubuntu 22.04 `libopenblas-pthread-dev_0.3.20+ds-1` (SHA-256 `47d50a58…`) and `liblapacke-dev_3.10.0-2ubuntu1` (`728598f9…`), the builds RapidGLM was validated with; GCC 12 Fortran runtime static |

@@ -1,7 +1,7 @@
 {
   "manifest_version": "3",
   "multiomics_suite": {
-    "version": "1.2.0"
+    "version": "1.2.1"
   },
   "components": {
     "star_suite": {
@@ -149,9 +149,9 @@
   "analysis_components": {
     "rapidglm": {
       "repository": "https://github.com/morphic-bio/rapidglm",
-      "tag": "v1.9.3",
-      "commit": "b43708fe618ddf7afc501e51cf600d4678059acd",
-      "tree": "bee4428ca96333e77ff4279a079cb8c2a026f82e",
+      "tag": "v1.9.4",
+      "commit": "6e31532c5c4de71dd946b78a22565bc4eac44ee9",
+      "tree": "02808e01ff6df161caad8b329428422a357f9dae",
       "contract_version": 2,
       "linkage": "header-only with optional compiled CUDA backend",
       "cmake_target": "rapidglm",

@@ -2654,7 +2654,7 @@ intended response, preventing accidental use of normalized values in a count-fam
   remain enabled, but engine cell QC is disabled because the input universe has already been
   filtered. This avoids applying the engine's fixed mitochondrial cutoff a second time.
   Full NB ML is the default null; the optional `sceptre` null recipe is explicit and recorded.
-  The pin is RapidGLM `v1.9.3`. The library's own SCEPTRE defaults are a KS fit check, draws shared by target and no confirmation; this layer states the fit check, `reuse_draws`, the confirmation draws, the screens and the early stop on every call. With NT controls and `--null-model sceptre`, its pair
+  The pin is RapidGLM `v1.9.4`. The library's own SCEPTRE defaults are a KS fit check, draws shared by target and no confirmation; this layer states the fit check, `reuse_draws`, the confirmation draws, the screens and the early stop on every call. With NT controls and `--null-model sceptre`, its pair
   nulls start from the response's all-cells reference and are refined to the cold fit's
   convergence criteria (`--null-start refine`, its default; `cold` gives the earlier nulls).
   The pin keeps the 1.4 policy,

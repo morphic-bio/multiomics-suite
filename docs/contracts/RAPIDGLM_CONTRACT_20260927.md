@@ -1,10 +1,10 @@
 # RapidGLM analysis-layer contract, revision 2
 
-## Release 1.9.3
+## Release 1.9.4
 
-The pin is the release `v1.9.3`: commit
-`b43708fe618ddf7afc501e51cf600d4678059acd`, tree
-`bee4428ca96333e77ff4279a079cb8c2a026f82e`. Both
+The pin is the release `v1.9.4`: commit
+`6e31532c5c4de71dd946b78a22565bc4eac44ee9`, tree
+`02808e01ff6df161caad8b329428422a357f9dae`. Both
 the CPU header interface and the optional CUDA adapter require that
 revision. CUDA builds include `adaptive_recount.hpp` alongside the
 adaptive planner. Counted binary calibration uses independent pilot
@@ -17,6 +17,12 @@ Since 1.9.1, `rapidglm::pareto_status()` names two more tails,
 rule crosses versions. Since 1.9.3, effect fits run on the GPU whenever null
 fits do. The adapter sets the fit modes itself and writes the number of effect
 fits on the GPU and on the CPU to the run record.
+
+1.9.4 changes no interface that the adapter uses. It corrects the design that a
+CUDA build could use when one process runs several tests with different designs,
+and it uses the AVX2 routines for weighted products and inverses in every build.
+With the compiler options of this suite the results of the CPU build are the same
+to the last bit.
 
 ## Historical pin after 1.7.0, 19 December 2026
 

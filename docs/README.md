@@ -3,7 +3,7 @@
 - [Architecture](ARCHITECTURE.md): the stages of a run, the components and how they are joined.
 - [Guide-to-target design](guide-target-design.md): the guide table of a CRISPR screen.
 - [Final cell policy](final-cell-policy.md): which barcodes a run keeps as cells.
-- Release notes: [1.2.0](RELEASE_NOTES_v1.2.0.md), [1.1.0](RELEASE_NOTES_v1.1.0.md),
+- Release notes: [1.2.1](RELEASE_NOTES_v1.2.1.md), [1.2.0](RELEASE_NOTES_v1.2.0.md), [1.1.0](RELEASE_NOTES_v1.1.0.md),
   [1.0.0](RELEASE_NOTES_v1.0.0.md), [0.10.0](RELEASE_NOTES_v0.10.0.md), [0.9.0](RELEASE_NOTES_v0.9.0.md).
 - `examples/zhao/`: the experiment file and design tables of a high-multiplicity screen.
 - `qc/`: the quality-control figures.

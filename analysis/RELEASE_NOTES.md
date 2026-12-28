@@ -1,5 +1,10 @@
 # Analysis layer release notes
 
+### Multiomics 1.2.1
+
+The RapidGLM pin moves from 1.9.3 to 1.9.4. The options and the results of the
+CPU build do not change. See the [release notes](../docs/RELEASE_NOTES_v1.2.1.md).
+
 ### Multiomics 1.2.0 development
 
 The component pins are RapidGLM 1.9.3, with counted adaptive calibration,
