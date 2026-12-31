@@ -31,6 +31,9 @@ class BarcodeIndex {
   explicit BarcodeIndex(const std::vector<std::string>& barcodes);
   int32_t find(const char* s, size_t n) const;
   int32_t find(const std::string& s) const { return find(s.data(), s.size()); }
+  // The same barcode with or without a "-1" suffix: an equal name first, then the other form. The
+  // suite writes text fragments with the suffix and names the cells of its objects without it.
+  int32_t find_either(const char* s, size_t n) const;
   size_t size() const { return names_.size(); }
 
  private:
@@ -38,16 +41,16 @@ class BarcodeIndex {
   std::vector<std::string> names_;
   std::vector<int32_t> slots_;
   uint64_t mask_ = 0;
+  bool any_with_suffix_ = false, any_without_suffix_ = false;  // names that end in "-1", or do not
 };
 
+// Fragment barcodes, table entries and cell names are compared by BarcodeIndex::find_either, in every
+// input format.
 struct FragmentInputOptions {
   std::string path;                 // fragments TSV(.gz) or sidecar .bin
   std::string translate;            // optional two-column table: fragment barcode -> cell barcode
   bool translate_from_first = true;  // column 1 is the fragment-side barcode
   int threads = 1;
-  // A pooled fragment file names cells <sample>_<barcode>-1, a samplesheet's cells <sample>_<barcode>:
-  // a barcode ending in -1 also names the cell without that suffix (count_fragment_lengths, text input).
-  bool barcodes_may_carry_suffix = false;
 };
 
 struct FragmentStore {

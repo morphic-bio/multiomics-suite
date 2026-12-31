@@ -42,7 +42,7 @@ repository, commit, source tree and contract version, plus a tag label. The
 commit and tree are the pins. The tag is a name that the builder checks but
 that does not enter the build identity.
 
-| Component | Role in the executable | 1.2.1 pin |
+| Component | Role in the executable | 1.2.2 pin |
 |---|---|---|
 | STAR Suite | `libstar_suite.a`: the run, RNA and feature work, permit pool | `v1.15.0`, commit `c510d9745404ee24a4694a0ec3b99eebc5071316`, tree `ab46289fd3225a7cd87614b01caf8f38edcd5c6d` |
 | Chromap Suite | `libchromap.a`: ATAC alignment, barcode correction, AEV1 writer | commit `0cdd390a5dd992c9e307d4caaa8b8dbd4a02afe0`, tree `14d9969520db8da7f8c555d150526b35e1f78396` (after 1.2.1) |
@@ -381,7 +381,8 @@ suite's own parallel work follows `--threads`.
 
 **Processing and analysis are also one command.** `multiomics analyze run`
 reads processing outputs directly (`--rna-mex`, `--fragments` for the AEV1
-sidecar with `--barcode-translate`, `--protein-raw-mex`, `--input-h5mu`), and
+sidecar with `--barcode-translate` or for `fragments.tsv.gz` without it,
+`--protein-raw-mex`, `--input-h5mu`), and
 `multiomics count` runs the whole chain; see the next section.
 
 ## The single-run command

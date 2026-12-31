@@ -1,5 +1,10 @@
 # Analysis layer release notes
 
+### Multiomics 1.2.2
+
+`--fragments` with a text file and `--cells` accept barcodes that differ from the cell names by a `-1`
+suffix, as the binary fragment file always did. See the [release notes](../docs/RELEASE_NOTES_v1.2.2.md).
+
 ### Multiomics 1.2.1
 
 The RapidGLM pin moves from 1.9.3 to 1.9.4. The options and the results of the

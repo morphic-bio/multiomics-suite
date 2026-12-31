@@ -118,6 +118,14 @@ with output_directory(base, 'kept') as temporary:
     assert summary["targets_without_a_tested_pair"] == ["B"]
     opts = json.loads((root / "sites/sites/association_atac/run_record.json").read_text())["params"]
     assert "log_depth" not in opts["resolved"]
+    # The suite's text fragments carry a -1 suffix that its objects' cell names lack.
+    fragments.write_text("".join(f"chr1\t900\t1100\t{c}-1\t1\n" for c in cells[::3]))
+    suffixed = run("sites_suffix", site_options)["results"]
+    assert suffixed["fragments"]["records_in_cells"] == n // 3
+    tables = sorted((root / "sites/sites").rglob("*.tsv*"))
+    assert tables
+    for table in tables:
+        assert table.read_bytes() == (root / "sites_suffix" / table.relative_to(root / "sites")).read_bytes(), table.name
     # The compatibility set adds no detected-feature covariate to the sites family: the sites
     # input holds only the tested windows.
     run("sites_compat", ["--moi", "low"] + site_options[2:] + ["--association-compat", "sceptre"])

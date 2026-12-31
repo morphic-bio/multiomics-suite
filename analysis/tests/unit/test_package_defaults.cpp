@@ -10,6 +10,9 @@
 #include "msa/pipeline.hpp"
 #include "test.hpp"
 
+#include <htslib/bgzf.h>
+#include <htslib/tbx.h>
+
 #include <algorithm>
 #include <cstring>
 #include <filesystem>
@@ -142,17 +145,13 @@ TEST(fragment_lines_as_signac_reads_them) {
     CHECK_EQ(c.records[1], 3);
     CHECK_EQ(c.records[0], 1);
   }
-  // A pooled file's barcodes carry -1 and a samplesheet's cell names do not.
+  // The barcodes of text fragments carry -1 and the cell names of the suite's objects do not.
   {
     const std::string pooled = dir.path + "/pooled.tsv";
     write_tsv(pooled, {{"chr1", 100, 200, "S_AA-1", 1}, {"chr1", 200, 346, "S_CC-1", 1}, {"chr1", 300, 447, "S_AA", 1}, {"chr1", 400, 500, "S_GG-2", 1}});
     FragmentInputOptions fo;
     fo.path = pooled;
     const std::vector<std::string> names = {"S_AA", "S_CC", "S_GG"};
-    const FragmentLengthCounts exact = count_fragment_lengths(fo, names, 0);
-    CHECK_EQ(exact.records[0], 1);
-    CHECK_EQ(exact.records[1], 0);
-    fo.barcodes_may_carry_suffix = true;
     const FragmentLengthCounts either = count_fragment_lengths(fo, names, 0);
     CHECK_EQ(either.records[0], 2);
     CHECK_EQ(either.records[1], 1);
@@ -166,6 +165,65 @@ TEST(fragment_lines_as_signac_reads_them) {
   std::string want;
   for (const auto& r : rows) want += r.chrom + "\t" + std::to_string(r.start) + "\t" + std::to_string(r.end) + "\n";
   CHECK(text_of(bed) == want);
+}
+
+// Fragments with and without a "-1" suffix give the same cells, in every reader of load_fragments.
+TEST(fragment_barcodes_match_cells_with_or_without_suffix) {
+  TempDir dir;
+  ChromSizes chroms;
+  chroms.add("chr1", 1000);
+  auto rows = [](const std::string& a, const std::string& c, const std::string& other) {
+    return std::vector<Row>{{"chr1", 100, 200, a, 1}, {"chr1", 200, 346, c, 2}, {"chr1", 300, 447, a, 1}, {"chr1", 400, 500, other, 1}};
+  };
+  // The text as a bgzip file with its tabix index.
+  auto write_indexed = [](const std::string& path, const std::string& text) {
+    BGZF* f = bgzf_open(path.c_str(), "w");
+    CHECK(f != nullptr);
+    CHECK(bgzf_write(f, text.data(), text.size()) == static_cast<ssize_t>(text.size()));
+    CHECK_EQ(bgzf_close(f), 0);
+    CHECK_EQ(tbx_index_build(path.c_str(), 0, &tbx_conf_bed), 0);
+  };
+  auto check = [&](const std::string& path, const std::vector<std::string>& cells, const std::string& table, const std::string& format) {
+    FragmentInputOptions fo;
+    fo.path = path;
+    fo.translate = table;
+    fo.threads = format == "tsv-tabix" ? 2 : 1;
+    const FragmentStore s = load_fragments(fo, cells, chroms);
+    CHECK_EQ(s.input_format, format);
+    CHECK_EQ(s.records_total, uint64_t(4));
+    CHECK_EQ(s.records_in_cells, uint64_t(3));
+    CHECK_EQ(s.by_chrom[0].size(), size_t(3));
+    const uint32_t cell[3] = {0, 1, 0};
+    for (int i = 0; i < 3; ++i) CHECK_EQ(s.by_chrom[0][i].cell, cell[i]);
+    CHECK_EQ(s.by_chrom[0][1].count, uint16_t(2));
+    const FragmentLengthCounts c = count_fragment_lengths(fo, cells, 0);
+    CHECK_EQ(c.records[0], 2);
+    CHECK_EQ(c.records[1], 1);
+  };
+  const std::string with = dir.path + "/with.tsv", without = dir.path + "/without.tsv", sidecar = dir.path + "/fragments.bin";
+  write_tsv(with, rows("AA-1", "CC-1", "AA-2"));  // -2 is another cell
+  write_tsv(without, rows("AA", "CC", "GG"));
+  write_sidecar(sidecar, rows("AA", "CC", "GG"));
+  write_indexed(with + ".gz", text_of(with));
+  write_indexed(without + ".gz", text_of(without));
+  const std::string table = dir.path + "/table.tsv", table_suffix = dir.path + "/table_suffix.tsv";
+  std::ofstream(table) << "AA\tone\nCC\ttwo\n";
+  std::ofstream(table_suffix) << "AA-1\tone-1\nCC-1\ttwo-1\n";
+  for (const std::string& name : {with, without}) {
+    for (const std::string& suffix : {"", "-1"}) {
+      check(name, {"AA" + suffix, "CC" + suffix}, "", "tsv-stream");
+      check(name + ".gz", {"AA" + suffix, "CC" + suffix}, "", "tsv-tabix");
+      check(name + ".gz", {"one" + suffix, "two" + suffix}, table, "tsv-tabix");
+      check(name + ".gz", {"one" + suffix, "two" + suffix}, table_suffix, "tsv-tabix");
+      check(sidecar, {"AA" + suffix, "CC" + suffix}, "", "sidecar");
+    }
+  }
+  // An equal name comes first when both forms are cells.
+  const BarcodeIndex both({"AA-1", "AA"});
+  CHECK_EQ(both.find_either("AA-1", 4), 0);
+  CHECK_EQ(both.find_either("AA", 2), 1);
+  CHECK_EQ(both.find_either("-1", 2), -1);
+  CHECK_EQ(both.find_either("AA-2", 4), -1);
 }
 
 TEST(peaks_on_every_fragment_of_the_input) {

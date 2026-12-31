@@ -115,6 +115,9 @@ if(BUILD_TESTING)
   target_link_libraries(peak_mex_permit_probe PRIVATE multiomics_integration)
   add_test(NAME peak_mex_permits COMMAND "${Python3_EXECUTABLE}"
     "${CMAKE_SOURCE_DIR}/../tests/test_peak_mex_permits.py" "$<TARGET_FILE:peak_mex_permit_probe>")
+  # What one command writes, every command that reads it must accept.
+  add_test(NAME command_files_fit_together COMMAND "${Python3_EXECUTABLE}"
+    "${CMAKE_SOURCE_DIR}/../tests/test_command_files_fit_together.py" "$<TARGET_FILE:multiomics>")
   if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
     add_library(mkdir_readonly_shim SHARED ../tests/native/mkdir_readonly_shim.c)
     target_link_libraries(mkdir_readonly_shim PRIVATE ${CMAKE_DL_LIBS})

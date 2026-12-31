@@ -52,6 +52,17 @@ std::vector<std::string> split(const std::string& s, char delim);
 bool ends_with(const std::string& s, const std::string& suffix);
 bool starts_with(const std::string& s, const std::string& prefix);
 std::string trim(const std::string& s);
+// The entry of `barcode` in a map keyed by barcodes, which may carry a "-1" suffix on one side only: an
+// equal key first, then the other form. Files of one capture differ in this (the suite writes text
+// fragments and the feature matrix with the suffix, and cell lists and objects without it), so every
+// step that joins two files by barcode uses this rule; BarcodeIndex::find_either is the same for fragments.
+template <class Map>
+typename Map::const_iterator find_barcode(const Map& map, const std::string& barcode) {
+  auto it = map.find(barcode);
+  if (it != map.end()) return it;
+  if (ends_with(barcode, "-1")) return map.find(barcode.substr(0, barcode.size() - 2));
+  return map.find(barcode + "-1");
+}
 std::string to_lower(std::string s);
 std::string format_double(double v, int precision = 6);
 

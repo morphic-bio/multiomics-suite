@@ -35,6 +35,7 @@ BarcodeIndex::BarcodeIndex(const std::vector<std::string>& barcodes) : names_(ba
       h = (h + 1) & mask_;
     }
     slots_[h] = static_cast<int32_t>(i);
+    (ends_with(names_[i], "-1") ? any_with_suffix_ : any_without_suffix_) = true;
   }
 }
 
@@ -56,6 +57,14 @@ int32_t BarcodeIndex::find(const char* s, size_t n) const {
     if (name.size() == n && std::memcmp(name.data(), s, n) == 0) return id;
     h = (h + 1) & mask_;
   }
+}
+
+int32_t BarcodeIndex::find_either(const char* s, size_t n) const {
+  const int32_t id = find(s, n);
+  if (id >= 0) return id;
+  const bool suffix = n > 2 && s[n - 2] == '-' && s[n - 1] == '1';
+  if (suffix) return any_without_suffix_ ? find(s, n - 2) : -1;
+  return any_with_suffix_ ? find(std::string(s, n) + "-1") : -1;
 }
 
 // ---------------------------------------------------------------------------
@@ -103,11 +112,7 @@ struct CellResolver {
     for (const auto& p : read_pairs(opt.translate)) {
       const std::string& from = opt.translate_from_first ? p.first : p.second;
       const std::string& to = opt.translate_from_first ? p.second : p.first;
-      int32_t c = cell_index.find(to);
-      if (c < 0) {
-        // Cell lists often carry a "-1" suffix that translation tables omit.
-        c = cell_index.find(to + "-1");
-      }
+      const int32_t c = cell_index.find_either(to.data(), to.size());
       if (c < 0) continue;
       keys.push_back(from);
       cell_of.push_back(c);
@@ -116,7 +121,7 @@ struct CellResolver {
   }
 
   int32_t find(const char* s, size_t n) const {
-    int32_t k = index->find(s, n);
+    const int32_t k = index->find_either(s, n);
     return k < 0 ? -1 : cell_of[k];
   }
 };
@@ -388,11 +393,7 @@ void load_sidecar(const FragmentInputOptions& opt, const CellResolver& resolver,
       if (it != cache.end()) return it->second;
     }
     const std::string bc = decode_key(key, h.barcode_length);
-    int32_t cell = resolver.find(bc.data(), bc.size());
-    if (cell < 0) {
-      const std::string bc1 = bc + "-1";
-      cell = resolver.find(bc1.data(), bc1.size());
-    }
+    const int32_t cell = resolver.find(bc.data(), bc.size());
     std::lock_guard<std::mutex> lock(cache_mutex);
     cache[key] = cell;
     return cell;
@@ -521,6 +522,10 @@ FragmentStore load_fragments(const FragmentInputOptions& opt, const std::vector<
   log_info("fragments: " + std::to_string(store.records_in_cells) + " of " + std::to_string(store.records_total) +
            " records in " + std::to_string(cells.size()) + " cells (" + store.input_format + ", " +
            format_double(store.seconds, 3) + " s, " + format_double(store.memory_mib(), 4) + " MiB)");
+  if (!cells.empty() && store.records_total > 0 && store.records_in_cells == 0)
+    log_warn("no fragment of " + opt.path + " belongs to a cell; compare its barcodes with the cell names" +
+             (opt.translate.empty() ? " (--barcode-translate links two sets of names)"
+                                    : " (--barcode-translate is for fragments that carry the names in the first column of its table)"));
   return store;
 }
 
@@ -579,10 +584,6 @@ FragmentLengthCounts count_fragment_lengths(const FragmentInputOptions& opt, con
         } else {
           const std::string bc = decode_key(r.barcode_key, h.barcode_length);
           cell = resolver.find(bc.data(), bc.size());
-          if (cell < 0) {
-            const std::string bc1 = bc + "-1";
-            cell = resolver.find(bc1.data(), bc1.size());
-          }
           cache[r.barcode_key] = cell;
         }
         add(cell, static_cast<int64_t>(r.end) - static_cast<int64_t>(r.start));
@@ -610,10 +611,7 @@ FragmentLengthCounts count_fragment_lengths(const FragmentInputOptions& opt, con
       break;
     }
     ++out.records_read;
-    int32_t cell = bc ? resolver.find(bc, bl) : -1;
-    if (cell < 0 && bc && opt.barcodes_may_carry_suffix && bl > 2 && bc[bl - 2] == '-' && bc[bl - 1] == '1')
-      cell = resolver.find(bc, bl - 2);
-    add(cell, en - st);
+    add(bc ? resolver.find(bc, bl) : -1, en - st);
   }
   free(ks.s);
   bgzf_close(fp);

@@ -155,7 +155,6 @@ int run_families(const Args& args, bool validate, const std::string& target_text
     owned.insert({"fragments", "barcode-translate", "sites-width"});
     opt.path = args.require("fragments");
     opt.translate = args.get("barcode-translate", "");
-    opt.barcodes_may_carry_suffix = true;
     opt.threads = args.get_int("threads", 8);
     width = args.get_int("sites-width", 4001);
     if (width < 1 || width > INT32_MAX || !(width % 2)) fail("--sites-width requires a positive odd width");

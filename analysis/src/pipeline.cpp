@@ -3713,7 +3713,7 @@ class Pipeline {
     std::vector<std::string> kept;
     *missing = 0;
     for (const auto& c : wanted) {
-      auto it = pos.find(c);
+      const auto it = find_barcode(pos, c);
       if (it == pos.end()) {
         ++*missing;
         continue;
@@ -3722,6 +3722,7 @@ class Pipeline {
       kept.push_back(c);
     }
     r = subset_obs(r, rows);
+    r.obs.index = kept;  // the names of the list, which every later step uses
     return kept;
   }
 
@@ -3902,17 +3903,10 @@ class Pipeline {
       }
       std::map<std::string, int64_t> cell_pos;
       for (size_t k = 0; k < own[si].size(); ++k) cell_pos[own[si][k]] = static_cast<int64_t>(k);
-      // Barcodes may differ by a "-1" suffix between the raw matrix and the cell list.
-      auto find_cell = [&](const std::string& b) {
-        auto it = cell_pos.find(b);
-        if (it != cell_pos.end()) return it;
-        if (ends_with(b, "-1")) return cell_pos.find(b.substr(0, b.size() - 2));
-        return cell_pos.find(b + "-1");
-      };
       std::vector<int64_t> src_row(own[si].size(), -1);
       std::vector<bool> is_cell(src.barcodes.size(), false);
       for (size_t r = 0; r < src.barcodes.size(); ++r) {
-        auto it = find_cell(src.barcodes[r]);
+        const auto it = find_barcode(cell_pos, src.barcodes[r]);
         if (it != cell_pos.end()) {
           src_row[it->second] = static_cast<int64_t>(r);
           is_cell[r] = true;
@@ -4142,6 +4136,14 @@ class Pipeline {
     if (used.empty()) fail(source + ": none of the modalities " + p_.rna_mod + ", " + p_.atac_mod + ", " + p_.protein_mod);
     std::vector<std::string> order = !p_.cells_path.empty() ? read_barcode_list(p_.cells_path)
                                      : (obs.index.empty() ? used[0]->obs.index : obs.index);
+    if (!p_.cells_path.empty()) {  // the listed cells under the names the object gives them
+      std::map<std::string, int> names;
+      for (const auto& c : used[0]->obs.index) names.emplace(c, 0);
+      for (auto& c : order) {
+        const auto it = find_barcode(names, c);
+        if (it != names.end()) c = it->first;
+      }
+    }
     cells_ = common_cells(order, used);
     rec_.results()["cells_in_all_used_modalities"] = static_cast<int64_t>(cells_.size());
     if (cells_.empty()) fail(source + ": no cells shared by the used modalities");
@@ -4363,7 +4365,6 @@ class Pipeline {
         fo.path = p_.whole_fragment_input();
         // A pooled file holds the cell names themselves.
         if (p_.samples.empty()) fo.translate = p_.translate;
-        else fo.barcodes_may_carry_suffix = true;
         const FragmentLengthCounts c = count_fragment_lengths(fo, cells_, limit);
         int64_t without = 0;
         for (size_t i = 0; i < cells_.size(); ++i) {
@@ -5792,15 +5793,8 @@ class Pipeline {
     // Rows for the cells (absent cells get zero rows).
     std::vector<int64_t> src_row(cells_.size(), -1);
     std::vector<bool> is_cell(src.barcodes.size(), false);
-    // Barcodes may differ by a "-1" suffix between the raw matrix and the cell list.
-    auto find_cell = [&](const std::string& b) {
-      auto it = cell_pos.find(b);
-      if (it != cell_pos.end()) return it;
-      if (ends_with(b, "-1")) return cell_pos.find(b.substr(0, b.size() - 2));
-      return cell_pos.find(b + "-1");
-    };
     for (size_t r = 0; r < src.barcodes.size(); ++r) {
-      auto it = find_cell(src.barcodes[r]);
+      const auto it = find_barcode(cell_pos, src.barcodes[r]);
       if (it != cell_pos.end()) {
         src_row[it->second] = static_cast<int64_t>(r);
         is_cell[r] = true;
@@ -5846,7 +5840,7 @@ class Pipeline {
         const double l = totals[r] > 0 ? std::log10(totals[r]) : -INFINITY;
         if (std::isfinite(l) && l >= p_.dsb_empty_lo && l <= p_.dsb_empty_hi) {
           candidates.push_back(static_cast<int64_t>(r));
-          protein_background_cells_.push_back(find_cell(src.barcodes[r])->first);
+          protein_background_cells_.push_back(find_barcode(cell_pos, src.barcodes[r])->first);
           protein_background_barcodes_.push_back(src.barcodes[r]);
         }
       }

@@ -125,9 +125,11 @@ the no-op when raw empty droplets are present.
   parallel) or the STAR Suite binary sidecar (`atac_fragments.bin` + `.chroms.tsv`). Only
   fragments of the analysed cells are kept, in a per-chromosome store of 12-byte records sorted
   by start. Coordinates are BED-style `[start, end)`. **Tn5 insertion sites are `start` and
-  `end - 1`.**
+  `end - 1`.** A fragment barcode and a cell name that differ only by a `-1` suffix are the same
+  cell, in either direction and for both formats; an equal name comes first.
 - Cells: `--cells`, else the barcodes of the (filtered) RNA matrix. Cell calling is upstream
-  (STAR Suite EmptyDrops_CR, or Cell Ranger).
+  (STAR Suite EmptyDrops_CR, or Cell Ranger). A list may name cells with a `-1` suffix that the matrix or
+  object lacks, or the reverse; an RNA matrix takes the names of the list, an object keeps its own.
 - Several samples: `--samples` takes a samplesheet (columns `sample`, and any of `rna_h5`,
   `rna_mex`, `fragments`, `cells`, `barcode_translate`). Cells are named `<sample>_<barcode>`,
   fragment stores are merged, RNA matrices must share one reference, and `sample` becomes the batch
